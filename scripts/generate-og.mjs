@@ -170,13 +170,17 @@ writeFileSync(join(root, 'public/og-preview.png'), png)
 const indexPath = join(root, 'index.html')
 const cacheVersion = `${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-1`
 const indexHtml = readFileSync(indexPath, 'utf8')
-const cacheVersionPattern = /((?:property="og:image"|name="twitter:image")\s+content="https:\/\/snowlesszito\.com\/og-preview\.png\?v=)[^"]+(")/g
-if ([...indexHtml.matchAll(cacheVersionPattern)].length !== 2) {
-  throw new Error('Expected Open Graph and Twitter image URLs in index.html')
+// Accept the initial image URL with or without a cache-busting query.
+const imageMetaPattern = /(<meta\s+(?:property="og:image"|name="twitter:image")\s+content="https:\/\/snowlesszito\.com\/og-preview\.png)(?:\?v=[^"]*)?(")/g
+const imageMetaMatches = [...indexHtml.matchAll(imageMetaPattern)]
+if (imageMetaMatches.length !== 2) {
+  throw new Error(
+    `Expected exactly 2 Open Graph/Twitter image URLs in index.html; found ${imageMetaMatches.length}`
+  )
 }
 const updatedHtml = indexHtml.replace(
-  cacheVersionPattern,
-  `$1${cacheVersion}$2`
+  imageMetaPattern,
+  `$1?v=${cacheVersion}$2`
 )
 writeFileSync(indexPath, updatedHtml)
 console.log('✓ public/og-preview.png gerado com sucesso!')
