@@ -48,7 +48,7 @@ const CATEGORIES = [
     theme: 'cyan',
     title: 'Promotional',
     subtitle: 'Banners and art for launches and special dates.',
-    path: '/promocional',
+    path: '/promotional',
     linkLabel: 'See all promotional art',
     arts: [
       { src: null, alt: '', fill: 'white' },

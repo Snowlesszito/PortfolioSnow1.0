@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home/Home'
 import ThumbnailsPage from './pages/ThumbnailsPage/ThumbnailsPage.jsx'
 import KeyArtsPage from './pages/KeyArtsPage/KeyArtsPage'
-import PromocionalPage from './pages/PromocionalPage/PromocionalPage'
+import PromotionalPage from './pages/PromotionalPage/PromotionalPage'
 import ProfilePage from './pages/ProfilePage/Profile'
 import TosPage from './pages/TosPage/TosPage'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
@@ -74,7 +74,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/thumbnails" element={<ThumbnailsPage />} />
         <Route path="/keyarts" element={<KeyArtsPage />} />
-        <Route path="/promocional" element={<PromocionalPage />} />
+        <Route path="/promotional" element={<PromotionalPage />} />
+        <Route path="/promocional" element={<Navigate to="/promotional" replace />} />
         <Route path="/tos" element={<TosPage />} />
         <Route path="/profiles" element={<ProfilePage />} />
         <Route path="/bagunça-a7k9x/login" element={<Suspense fallback={<AdminFallback />}><AdminLoginPage /></Suspense>} />

@@ -58,7 +58,7 @@ const website = {
 const SERVICES = [
   { name: 'Minecraft YouTube thumbnails', url: '/thumbnails' },
   { name: 'Minecraft key art for Marketplace add-ons, skin packs and maps', url: '/keyarts' },
-  { name: 'Minecraft promotional art and banners', url: '/promocional' },
+  { name: 'Minecraft promotional art and banners', url: '/promotional' },
   { name: 'Minecraft profile pictures', url: '/profiles' },
 ]
 
@@ -142,8 +142,8 @@ export const ROUTES = [
     },
   },
   {
-    path: '/promocional',
-    file: 'promocional.html',
+    path: '/promotional',
+    file: 'promotional.html',
     title: 'Minecraft Promotional Art & Banners | Snowless',
     description:
       'Minecraft promotional art and banners for launches, updates and special dates. Browse promotional work by Snowless.',

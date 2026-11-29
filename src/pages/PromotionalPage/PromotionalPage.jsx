@@ -6,7 +6,7 @@ import PageHeader from '../../components/PageHeader/PageHeader'
 import GalleryCta from '../../components/GalleryCta/GalleryCta'
 import { artAlt } from '../../seo/artAlt'
 
-export default function PromocionalPage() {
+export default function PromotionalPage() {
   const tab = 'minecraft' // portfólio só de Minecraft
   const [selected, setSelected] = useState(null)
   const [items, setItems] = useState({

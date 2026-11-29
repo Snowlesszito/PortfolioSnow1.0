@@ -32,7 +32,7 @@ const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
 const NAV = [
   { label: 'Thumbnails', to: '/thumbnails' },
   { label: 'Key Arts', to: '/keyarts' },
-  { label: 'Promotional', to: '/promocional' },
+  { label: 'Promotional', to: '/promotional' },
   { label: 'Profiles', to: '/profiles' },
 ]
 

@@ -60,6 +60,17 @@ try {
     console.log(`prerender: ${route.path.padEnd(13)} → dist/${route.file} (${(html.length / 1024).toFixed(1)} KB)`)
   }
 
+  // Redirect da URL antiga /promocional -> /promotional. O GitHub Pages não
+  // faz 301, então servimos uma página estática (HTTP 200) com meta refresh 0,
+  // canonical para a URL nova e redirect por JS. O Google trata como redirect.
+  const oldUrl = `${SITE.url}/promocional`
+  const newUrl = `${SITE.url}/promotional`
+  fs.writeFileSync(
+    path.join(dist, 'promocional.html'),
+    `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<title>Redirecting to ${newUrl}</title>\n<link rel="canonical" href="${newUrl}" />\n<meta http-equiv="refresh" content="0; url=/promotional" />\n<script>location.replace('/promotional' + location.search + location.hash)</script>\n</head>\n<body><a href="/promotional">${newUrl}</a></body>\n</html>\n`
+  )
+  console.log(`prerender: ${oldUrl} → redirect para ${newUrl}`)
+
   // sitemap.xml: só URLs públicas e canônicas. Sem <lastmod> (não temos a
   // data real de modificação de cada página).
   const urls = ROUTES.map(r => `  <url>\n    <loc>${canonicalOf(r)}</loc>\n  </url>`).join('\n')

@@ -6,7 +6,7 @@ import { loadGalleryItems, getStaticGalleryItems } from '../../services/gallery'
 const categories = [
   { title: 'Thumbnails', description: 'Minecraft thumbnails for YouTube videos.', category: 'thumbnails', path: '/thumbnails' },
   { title: 'KEYART', description: 'Minecraft key art for Marketplace addons.', category: 'keyarts', path: '/keyarts' },
-  { title: 'Promotional', description: 'Special occasion artwork, wallpapers and more.', category: 'promocional', path: '/promocional' },
+  { title: 'Promotional', description: 'Special occasion artwork, wallpapers and more.', category: 'promocional', path: '/promotional' },
   { title: 'Profiles', description: 'Profile pictures for various Minecraft characters.', category: 'profiles', path: '/profiles' },
 ]
 
