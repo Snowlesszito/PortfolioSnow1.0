@@ -1,35 +1,48 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { auth, isAdminUser, isAdminConfigured } from '../../firebase-private'
+import { auth, checkAdminAccess } from '../../firebase-private'
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'firebase/auth'
 import '../AdminPage/AdminPage.css'
 
 const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
-const DENIED = 'Esta conta Google não tem acesso ao painel.'
+const DENIED = 'Esta conta não tem permissão para acessar o painel.'
 
 /*
- * Login do painel com Google. Só a conta do dono (VITE_ADMIN_EMAIL, email
- * confirmado) entra; qualquer outra é deslogada na hora.
+ * Login do painel com Google. O site não compara email: quem decide o acesso
+ * são as regras do Firebase. Depois do login, confere se a conta consegue ler
+ * os dados privados; se não consegue, sai na hora com "sem permissão".
  */
 export default function AdminLoginPage() {
-  const [error, setError] = useState(isAdminConfigured ? '' : 'Login indisponível: VITE_ADMIN_EMAIL não está configurado.')
-  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const from = location.state?.from?.pathname || '/bagunça-a7k9x'
+  const [error, setError] = useState(location.state?.denied ? DENIED : '')
+  const [loading, setLoading] = useState(false)
 
-  // sessão que já existe: dono vai ao painel, outra conta sai
+  // qualquer sessão (já existente ou recém-criada pelo popup): confere o acesso
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, user => {
+    let alive = true
+    const unsubscribe = onAuthStateChanged(auth, async user => {
       if (!user) return
-      if (isAdminUser(user)) {
+      setLoading(true)
+      const access = await checkAdminAccess()
+      if (!alive) return
+      if (access === 'ok') {
         navigate(from, { replace: true })
-      } else {
-        signOut(auth)
-        setError(DENIED)
+        return
       }
+      if (access === 'denied') {
+        await signOut(auth)
+        setError(DENIED)
+      } else {
+        setError('Não foi possível conferir o acesso. Confira a internet e tente de novo.')
+      }
+      setLoading(false)
     })
-    return () => unsubscribe()
+    return () => {
+      alive = false
+      unsubscribe()
+    }
   }, [from, navigate])
 
   async function loginWithGoogle() {
@@ -38,14 +51,10 @@ export default function AdminLoginPage() {
     try {
       const provider = new GoogleAuthProvider()
       provider.setCustomParameters({ prompt: 'select_account' })
-      const { user } = await signInWithPopup(auth, provider)
-      if (!isAdminUser(user)) {
-        await signOut(auth)
-        setError(DENIED)
-        return
-      }
-      navigate(from, { replace: true })
+      // a conferência do acesso acontece no onAuthStateChanged acima
+      await signInWithPopup(auth, provider)
     } catch (err) {
+      setLoading(false)
       switch (err?.code) {
         case 'auth/popup-closed-by-user':
         case 'auth/cancelled-popup-request':
@@ -62,8 +71,6 @@ export default function AdminLoginPage() {
         default:
           setError('Não foi possível entrar. Tente de novo.')
       }
-    } finally {
-      setLoading(false)
     }
   }
 
@@ -73,7 +80,7 @@ export default function AdminLoginPage() {
         <img src={LOGO} alt="Snowless" width="678" height="160" />
         <h1>Painel</h1>
         {error && <p className="admin-error" role="alert">{error}</p>}
-        <button type="button" onClick={loginWithGoogle} disabled={loading || !isAdminConfigured}>
+        <button type="button" onClick={loginWithGoogle} disabled={loading}>
           {loading ? 'Entrando…' : 'Entrar com Google'}
         </button>
         <Link to="/" className="admin-login-back">← Voltar ao site</Link>

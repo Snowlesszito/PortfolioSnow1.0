@@ -26,5 +26,6 @@ dist-ssr
 *.sln
 *.sw?
 .claude/
-.vs/.
+.vs/
+graphify-out/
 CLAUDE.md
