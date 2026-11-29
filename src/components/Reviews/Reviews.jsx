@@ -10,12 +10,12 @@ import Reveal from '../Reveal/Reveal'
 const REVIEWS = [
   { name: 'yokasiri', avatar: null, date: 'Nov 2026', text: '', tags: [] },
   {
-    name: null, avatar: null, date: 'Oct 2026',
+    name: 'ZighJace', avatar: null, date: 'Oct 2026',
     text: 'Absolutely will be coming back! I gave what I wanted and they were able to bring what I wanted to life',
     tags: ['Clear communication', 'Proactive updates', 'Very responsive', 'Attentive to details', 'Amazing skills', 'Professional', 'Great value', 'On time delivery'],
   },
   {
-    name: null, avatar: null, date: 'Sep 2026',
+    name: 'Traid', avatar: null, date: 'Sep 2026',
     text: "One of the best Minecraft Renders I've seen! Definitely a go to if you need a thumbnail done.",
     tags: ['On time delivery', 'Professional', 'Amazing skills', 'Great value', 'Clear communication', 'Proactive updates', 'Very responsive', 'Above and beyond'],
   },
@@ -25,7 +25,7 @@ const REVIEWS = [
     tags: ['On time delivery', 'Professional', 'Great value', 'Clear communication', 'Very responsive', 'Proactive updates', 'Above and beyond', 'Attentive to details', 'Amazing skills'],
   },
   {
-    name: null, avatar: null, date: 'Aug 2026',
+    name: 'quartzlegacy', avatar: null, date: 'Aug 2026',
     text: 'I love the results, very much worth the cost!',
     tags: ['Professional', 'Amazing skills', 'Clear communication', 'Very responsive'],
   },

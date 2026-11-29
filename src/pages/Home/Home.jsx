@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink, useNavigationType } from 'react-router-dom'
 import './Home.css'
 import CategoryShowcase from '../../components/CategoryShowcase/CategoryShowcase'
 import BeforeAfterSlider from '../../components/BeforeAfterSlider/BeforeAfterSlider'
@@ -77,12 +77,27 @@ const CONTACTS = [
 ]
 
 function Home() {
+  // Posição da Home: guardada ao sair (por qualquer link) e restaurada só no
+  // voltar/avançar do navegador (POP). Entrando por link, abre no topo.
+  const navType = useNavigationType()
   useLayoutEffect(() => {
-    const y = sessionStorage.getItem('homeScrollY')
-    if (y !== null) {
-      sessionStorage.removeItem('homeScrollY')
-      window.scrollTo({ top: parseInt(y, 10), behavior: 'instant' })
+    const saved = sessionStorage.getItem('homeScrollY')
+    sessionStorage.removeItem('homeScrollY')
+    const y = navType === 'POP' && saved !== null ? parseInt(saved, 10) || 0 : 0
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' })
+
+    // se a altura mudar logo depois (imagens, dados do Firestore), confere de novo
+    const raf = requestAnimationFrame(() => {
+      if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, left: 0, behavior: 'instant' })
+    })
+
+    return () => {
+      cancelAnimationFrame(raf)
+      // roda antes da página nova montar, com a rolagem da Home ainda intacta
+      sessionStorage.setItem('homeScrollY', String(window.scrollY))
     }
+    // só na montagem: o tipo de navegação que trouxe a Home
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const [toast, setToast] = useState(null)
@@ -104,10 +119,9 @@ function Home() {
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }
 
-  const rememberScroll = () => sessionStorage.setItem('homeScrollY', String(window.scrollY))
-
   return (
     <div className="home">
+      <main>
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="sunburst" aria-hidden="true" />
 
@@ -118,14 +132,14 @@ function Home() {
           <nav aria-label="Main">
             <ul>
               {NAV.map(n => (
-                <li key={n.to}><Link to={n.to} onClick={rememberScroll}>{n.label}</Link></li>
+                <li key={n.to}><NavLink to={n.to}>{n.label}</NavLink></li>
               ))}
             </ul>
           </nav>
           <a href="#contact" className="home-nav-cta" onClick={scrollToSection('contact')}>Work with me</a>
         </header>
 
-        <div className="hero-inner">
+        <div className="hero-inner" id="content" tabIndex={-1}>
           <div className="hero-copy">
             {/* cada palavra sobe de trás de uma máscara, em sequência, na abertura */}
             <h1 id="hero-title" className="hero-title" aria-label={HERO_TITLE}>
@@ -150,31 +164,37 @@ function Home() {
             </div>
             <div className="hero-actions">
               <a href="#categories" className="btn btn-primary" onClick={scrollToSection('categories')}>See my work</a>
-              <Link to="/tos" className="btn btn-on-blue" onClick={rememberScroll}>Commission terms</Link>
+              <Link to="/tos" className="btn btn-on-blue">Commission terms</Link>
             </div>
           </div>
 
           <div className="hero-stage">
             {/* render em duas camadas: corpo atrás, braço na frente (animadas no CSS) */}
             <div className="hero-render" role="img" aria-label="Snowless's Minecraft character, a 3D render waving">
-              <img
-                className="hero-render-layer hero-render-body"
-                src={`${HERO_DIR}render-body.webp`} alt="" width="1100" height="835"
-                fetchPriority="high" decoding="async" draggable={false}
-              />
-              {/* braço + pincel se movem juntos; a tinta sai da ponta das cerdas */}
-              <div className="hero-render-hand">
+              {/* personagem + pincel juntos: a sombra dura segue o contorno do conjunto */}
+              <div className="hero-render-figure">
                 <img
-                  className="hero-render-layer"
-                  src={`${HERO_DIR}render-arm.webp`} alt="" width="1100" height="835"
+                  className="hero-render-layer hero-render-body"
+                  src={`${HERO_DIR}render-body.webp`} alt="" width="1100" height="835"
                   fetchPriority="high" decoding="async" draggable={false}
                 />
-                <img
-                  className="hero-render-layer"
-                  src={`${HERO_DIR}render-brush.webp`} alt="" width="1100" height="835"
-                  fetchPriority="high" decoding="async" draggable={false}
-                />
-                <span className="hero-paint" aria-hidden="true">
+                {/* braço + pincel se movem juntos */}
+                <div className="hero-render-hand">
+                  <img
+                    className="hero-render-layer"
+                    src={`${HERO_DIR}render-arm.webp`} alt="" width="1100" height="835"
+                    fetchPriority="high" decoding="async" draggable={false}
+                  />
+                  <img
+                    className="hero-render-layer"
+                    src={`${HERO_DIR}render-brush.webp`} alt="" width="1100" height="835"
+                    fetchPriority="high" decoding="async" draggable={false}
+                  />
+                </div>
+              </div>
+              {/* a tinta sai da ponta das cerdas: mesma animação do braço, fora da sombra */}
+              <div className="hero-render-hand" aria-hidden="true">
+                <span className="hero-paint">
                   {PAINT.map((p, i) => (
                     <span
                       key={i}
@@ -208,9 +228,12 @@ function Home() {
       <Reviews />
 
       <HowToCommission />
+      </main>
 
       <footer id="contact" className="home-footer">
         <div className="footer-inner">
+          <div className="footer-cta">
+          <div className="footer-cta-copy">
           <Reveal as="h2" variant="text">Need art for your next Minecraft project?</Reveal>
           <Reveal as="p" delay={120}>Add me on Discord and send your idea and deadline, or reach out on any of these.</Reveal>
           <Reveal as="ul" delay={220} className="home-contacts">
@@ -244,6 +267,18 @@ function Home() {
               </li>
             ))}
           </Reveal>
+          </div>
+          {/* foto de perfil (a mesma do hero), ao lado do texto */}
+          <Reveal className="footer-avatar" delay={300}>
+            <img
+              src={`${AVATAR_DIR}avatar-288.webp`}
+              srcSet={`${AVATAR_DIR}avatar-144.webp 144w, ${AVATAR_DIR}avatar-216.webp 216w, ${AVATAR_DIR}avatar-288.webp 288w, ${AVATAR_DIR}avatar-432.webp 432w, ${AVATAR_DIR}avatar-576.webp 576w`}
+              sizes="(max-width: 700px) 160px, (max-width: 1100px) 220px, 288px"
+              alt="Snowless's profile picture: a Minecraft character with white hair, yellow glasses and a blue coat"
+              width="288" height="288" loading="lazy" decoding="async"
+            />
+          </Reveal>
+          </div>
           <small>© {new Date().getFullYear()} Snowless. <Link to="/tos">Terms of service</Link></small>
         </div>
       </footer>

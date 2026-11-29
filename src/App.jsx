@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home/Home'
 import ThumbnailsPage from './pages/ThumbnailsPage/ThumbnailsPage.jsx'
@@ -30,9 +30,11 @@ function AdminFallback() {
 function ScrollToTop() {
   const location = useLocation()
 
-  useEffect(() => {
+  // páginas internas abrem no topo (antes de pintar, sem herdar a rolagem da Home);
+  // a Home cuida da própria posição (ver Home.jsx)
+  useLayoutEffect(() => {
     if (location.pathname === '/') return
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [location.pathname])
 
   return null
@@ -66,8 +68,20 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
+  // "Pular para o conteúdo": foca o início do conteúdo sem pôr #hash no endereço
+  const skipToContent = e => {
+    // #content quando a página marca o início do conteúdo; senão, o <main>
+    const target = document.getElementById('content') || document.querySelector('main')
+    if (!target) return
+    e.preventDefault()
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'start' })
+  }
+
   return (
     <>
+      <a href="#content" className="skip-link" onClick={skipToContent}>Skip to content</a>
       <ScrollToTop />
 
       <Routes>

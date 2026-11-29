@@ -1,7 +1,7 @@
 /* ── Worked with: faixa azul, texto branco, cards brancos blocky ── */
 .ww-section {
   --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
-  background: var(--cyan);
+  background: var(--blue-bg);
   padding: clamp(4rem, 8vw, 7rem) 0;
 }
 
@@ -27,8 +27,8 @@
   margin-top: 0.9rem;
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   font-weight: 600;
-  color: var(--white);
-  text-shadow: var(--on-blue-shadow);
+  /* texto pequeno sobre azul: navy (contraste AA) */
+  color: var(--navy);
 }
 
 .ww-grid {
@@ -75,7 +75,7 @@
 .ww-avatar--initial {
   display: grid;
   place-items: center;
-  background: var(--cyan);
+  background: var(--blue-bg);
   color: var(--white);
   font-family: var(--font-display);
   font-weight: 800;
@@ -153,7 +153,7 @@
 }
 
 .ww-section :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 

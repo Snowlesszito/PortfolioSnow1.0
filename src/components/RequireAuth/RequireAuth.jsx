@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { auth } from '../../firebase-private'
-import { onAuthStateChanged } from 'firebase/auth'
+import { auth, isAdminUser } from '../../firebase-private'
+import { onAuthStateChanged, signOut } from 'firebase/auth'
 
 export default function RequireAuth({ children }) {
   const [status, setStatus] = useState('pending')
@@ -9,7 +9,9 @@ export default function RequireAuth({ children }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, user => {
-      setStatus(user ? 'authenticated' : 'unauthenticated')
+      // só a conta Google do dono abre o painel; qualquer outra é deslogada
+      if (user && !isAdminUser(user)) signOut(auth)
+      setStatus(isAdminUser(user) ? 'authenticated' : 'unauthenticated')
     })
     return () => unsubscribe()
   }, [])

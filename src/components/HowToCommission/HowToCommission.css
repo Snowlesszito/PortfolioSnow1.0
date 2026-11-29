@@ -1,7 +1,7 @@
 /* ── Como encomendar: faixa azul entre as Reviews (branco) e o rodapé (navy) ── */
 .htc-section {
   --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
-  background: var(--cyan);
+  background: var(--blue-bg);
   padding: clamp(4rem, 8vw, 7rem) 0;
 }
 
@@ -25,8 +25,8 @@
   margin-top: 0.9rem;
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   font-weight: 600;
-  color: var(--white);
-  text-shadow: var(--on-blue-shadow);
+  /* texto pequeno sobre azul: navy (contraste AA) */
+  color: var(--navy);
 }
 
 .htc-steps {
@@ -78,11 +78,10 @@
   display: inline-flex;
   margin-top: 2rem;
   padding: 0.9rem 1.4rem;
-  border: 2px solid var(--white);
-  color: var(--white);
+  border: 2px solid var(--navy);
+  color: var(--navy);
   font-weight: 800;
   text-decoration: none;
-  text-shadow: var(--on-blue-shadow);
   box-shadow: 3px 3px 0 var(--navy);
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
 }
@@ -90,13 +89,12 @@
 .htc-section .htc-link:hover {
   background: var(--white);
   color: var(--navy);
-  text-shadow: none;
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--navy);
 }
 
 .htc-section .htc-link:focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 

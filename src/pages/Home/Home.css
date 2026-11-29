@@ -25,13 +25,8 @@
 }
 
 .home :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 6px;
-}
-
-.home-footer :focus-visible {
-  outline-color: var(--white);
 }
 
 /* ── Botões (1 dourado por tela) ──
@@ -73,18 +68,16 @@
   color: var(--white) !important;
 }
 
-/* secundário sobre o azul: borda branca e texto branco, como o "Portfolio" da ref. Marke */
+/* secundário sobre o azul: borda e texto navy (branco pequeno no azul não passa no AA) */
 .btn-on-blue {
-  border-color: var(--white);
-  color: var(--white) !important;
+  border-color: var(--navy);
+  color: var(--navy) !important;
   font-weight: 700;
-  text-shadow: var(--on-blue-shadow);
 }
 
 .btn-on-blue:hover {
   background: var(--white);
   color: var(--navy) !important;
-  text-shadow: none;
 }
 
 .btn-on-navy {
@@ -194,12 +187,12 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: var(--cyan);
-  /* céu: ciano mais claro no alto, como na ref. 2 */
+  /* azul mais fundo (--blue-bg) para o título branco passar no AA (3:1) */
+  background-color: var(--blue-bg);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(120% 80% at 70% 0%, rgba(251, 254, 255, 0.14), transparent 60%),
-    linear-gradient(180deg, #5FB1CC 0%, var(--cyan) 60%, #66B5CF 100%);
+    linear-gradient(180deg, var(--blue-bg), var(--blue-bg));
   overflow: hidden;
   isolation: isolate;
 }
@@ -267,12 +260,13 @@
   font-size: 1rem;
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
-  text-shadow: var(--on-blue-shadow);
+  color: var(--navy);
   transition: border-color 0.2s;
 }
 
-.home-nav nav a:hover {
-  border-color: var(--white);
+.home-nav nav a:hover,
+.home-nav nav a[aria-current='page'] {
+  border-color: var(--navy);
 }
 
 /* "Work with me": bloco branco sólido com sombra dura, o item mais forte do menu
@@ -373,8 +367,8 @@
   font-size: clamp(1.05rem, 1.2vw, 1.2rem);
   font-weight: 600;
   line-height: 1.55;
-  color: var(--white) !important;
-  text-shadow: var(--on-blue-shadow);
+  /* texto pequeno sobre azul: navy (contraste AA) */
+  color: var(--navy) !important;
 }
 
 /* ── Render: duas camadas flutuando em ritmos diferentes ──
@@ -392,7 +386,20 @@
   /* mesma proporção das imagens (1100×835); limitado pela altura da tela */
   max-width: calc(62vh * 1100 / 835);
   aspect-ratio: 1100 / 835;
-  filter: drop-shadow(0 24px 36px rgba(12, 45, 66, 0.28));
+}
+
+/* sombra dura igual à dos botões (navy, sem blur), seguindo o contorno do PNG.
+   Fica no conjunto personagem + pincel; a tinta dourada está fora dela. */
+.hero-render-figure {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(8px 8px 0 var(--navy));
+}
+
+@media (max-width: 600px) {
+  .hero-render-figure {
+    filter: drop-shadow(5px 5px 0 var(--navy));
+  }
 }
 
 .hero-render-layer {
@@ -473,7 +480,7 @@
   padding: 0.9rem 0.5rem;
   border-radius: 0;
   /* azul escurecido só aqui, para o rótulo branco pequeno ler bem */
-  background: rgba(12, 45, 66, 0.28);
+  background: rgba(12, 45, 66, 0.32);
   text-decoration: none;
 }
 
@@ -510,7 +517,7 @@
   bottom: -1px;
   width: 100%;
   height: var(--wave-h);
-  fill: var(--cyan); /* mesma cor do bloco 01 de categorias, que vem logo abaixo */
+  fill: var(--blue-bg); /* mesma cor do bloco 01 de categorias, que vem logo abaixo */
   pointer-events: none;
 }
 
@@ -654,6 +661,51 @@
   opacity: 0.85;
 }
 
+/* texto à esquerda, foto de perfil à direita (no celular, a foto vai para cima) */
+.footer-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+/* centrada no espaço vazio à direita do texto */
+.footer-avatar {
+  justify-self: center;
+  line-height: 0;
+}
+
+.footer-avatar img {
+  display: block;
+  width: clamp(220px, 22vw, 288px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+  border: 6px solid var(--white);
+  /* sombra dura, ciano como a do botão dourado no rodapé */
+  box-shadow: 10px 10px 0 var(--cyan);
+}
+
+@media (max-width: 700px) {
+  .footer-cta {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer-avatar {
+    order: -1;
+    justify-self: start;
+  }
+
+  .footer-avatar img {
+    width: 160px;
+    border-width: 5px;
+    box-shadow: 6px 6px 0 var(--cyan);
+  }
+}
+
 .home-contacts {
   list-style: none;
   display: flex;
@@ -735,6 +787,26 @@
 
   .keyart-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* celular: alvos de toque de pelo menos 44px */
+@media (max-width: 900px) {
+  .home-brand {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .home-nav nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .home-footer small a {
+    display: inline-block;
+    padding-block: 0.9rem;
   }
 }
 

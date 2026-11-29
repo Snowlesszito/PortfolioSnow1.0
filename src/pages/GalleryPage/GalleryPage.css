@@ -127,7 +127,7 @@
 
 .gallery-lightbox-close:focus-visible {
   outline: 3px solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 @keyframes lightbox-in {
@@ -152,6 +152,9 @@
   .gallery-lightbox-close {
     top: -14px;
     right: -6px;
+    /* alvo de toque de 44px no celular */
+    width: 44px;
+    height: 44px;
   }
 }
 

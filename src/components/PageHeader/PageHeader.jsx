@@ -11,14 +11,14 @@ const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
 export default function PageHeader({ title, subtitle, children }) {
   return (
     <header className="ph">
-      <div className="ph-bar">
+      <nav className="ph-bar" aria-label="Site">
         <Link to="/" className="ph-logo" aria-label="Snowless, home">
           <img src={LOGO} alt="Snowless" width="678" height="160" />
         </Link>
         <Link to="/" className="ph-back">
           <span aria-hidden="true">←</span> Back to home
         </Link>
-      </div>
+      </nav>
 
       <div className="ph-inner">
         <Reveal as="h1" variant="text" className="ph-title">{title}</Reveal>

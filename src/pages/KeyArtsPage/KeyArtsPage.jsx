@@ -4,6 +4,7 @@ import { loadGalleryItems, getStaticGalleryItems } from '../../services/gallery'
 import SkeletonImage from '../../components/SkeletonImage/SkeletonImage'
 import PageHeader from '../../components/PageHeader/PageHeader'
 import GalleryCta from '../../components/GalleryCta/GalleryCta'
+import GalleryLightbox from '../../components/GalleryLightbox/GalleryLightbox'
 import { artAlt } from '../../seo/artAlt'
 
 export default function KeyArtsPage() {
@@ -50,12 +51,11 @@ export default function KeyArtsPage() {
       </main>
 
       {selected && (
-        <div className="gallery-lightbox" onClick={() => setSelected(null)}>
-          <div className="gallery-lightbox-content" onClick={e => e.stopPropagation()}>
-            <img src={selected.src ?? selected.url} alt={artAlt('keyarts', selected, works.indexOf(selected))} />
-            <button type="button" className="gallery-lightbox-close" onClick={() => setSelected(null)} aria-label="Close">✕</button>
-          </div>
-        </div>
+        <GalleryLightbox
+          src={selected.src ?? selected.url}
+          alt={artAlt('keyarts', selected, works.indexOf(selected))}
+          onClose={() => setSelected(null)}
+        />
       )}
     </div>
   )

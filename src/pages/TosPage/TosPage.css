@@ -147,7 +147,7 @@
 }
 
 .tos-btn:focus-visible {
-  outline: 2px solid var(--white);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 

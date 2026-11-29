@@ -185,7 +185,7 @@ export default function CategoryShowcase() {
   }, [inView])
 
   const goTo = index => {
-    blockRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    blockRefs.current[index]?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (

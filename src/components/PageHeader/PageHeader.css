@@ -3,10 +3,8 @@
   --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
   --wave-h: clamp(40px, 6vw, 90px);
   position: relative;
-  background-color: var(--cyan);
-  background-image:
-    radial-gradient(120% 80% at 70% 0%, rgba(251, 254, 255, 0.14), transparent 60%),
-    linear-gradient(180deg, #5FB1CC 0%, var(--cyan) 70%);
+  /* azul mais fundo (--blue-bg): título branco passa no AA (3:1) */
+  background-color: var(--blue-bg);
   color: var(--white);
   padding-bottom: calc(var(--wave-h) + 1.5rem);
   overflow: hidden;
@@ -30,27 +28,29 @@
   width: auto;
 }
 
-/* secundário sobre o azul: borda branca, texto branco */
+/* secundário sobre o azul: borda e texto navy (contraste AA) */
 .ph .ph-back {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.2rem;
-  border: 2px solid var(--white);
-  color: var(--white);
+  border: 2px solid var(--navy);
+  color: var(--navy);
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;
-  text-shadow: var(--on-blue-shadow);
   box-shadow: 3px 3px 0 var(--navy);
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.ph .ph-back span {
+  color: inherit; /* a seta segue a cor do botão (a regra global de span é mais clara) */
 }
 
 .ph .ph-back:hover {
   background: var(--white);
   color: var(--navy);
-  text-shadow: none;
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--navy);
 }
@@ -75,8 +75,8 @@
   font-size: clamp(1.05rem, 1.3vw, 1.25rem);
   font-weight: 600;
   line-height: 1.5;
-  color: var(--white);
-  text-shadow: var(--on-blue-shadow);
+  /* texto pequeno sobre azul: navy (contraste AA) */
+  color: var(--navy);
 }
 
 .ph-wave {
@@ -102,8 +102,17 @@
 }
 
 .ph :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+/* celular: alvo de toque de 44px no logo */
+@media (max-width: 900px) {
+  .ph-logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

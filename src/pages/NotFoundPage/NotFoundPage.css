@@ -6,10 +6,8 @@
   display: flex;
   flex-direction: column;
   padding: 1.4rem clamp(1.25rem, 4vw, 4rem) 3rem;
-  background-color: var(--cyan);
-  background-image:
-    radial-gradient(120% 80% at 70% 0%, rgba(251, 254, 255, 0.14), transparent 60%),
-    linear-gradient(180deg, #5FB1CC 0%, var(--cyan) 70%);
+  /* azul mais fundo (--blue-bg): título branco passa no AA (3:1) */
+  background-color: var(--blue-bg);
   color: var(--white);
 }
 
@@ -61,8 +59,8 @@
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.5;
-  color: var(--white);
-  text-shadow: var(--on-blue-shadow);
+  /* texto pequeno sobre azul: navy (contraste AA) */
+  color: var(--navy);
 }
 
 .nf-page .nf-btn {
@@ -88,8 +86,17 @@
 }
 
 .nf-page :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+/* celular: alvo de toque de 44px no logo */
+@media (max-width: 900px) {
+  .nf-logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

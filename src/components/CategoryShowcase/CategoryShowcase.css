@@ -4,9 +4,11 @@
    borda da tela também fica legível durante a transição. */
 
 .cat-showcase {
-  /* azul: texto branco (ref. Marke), navy só em bordas e sombras duras */
-  --bg: var(--cyan);
+  /* azul: título branco sobre o azul mais fundo (--blue-bg, AA texto grande);
+     texto pequeno (--ink-small) em navy */
+  --bg: var(--blue-bg);
   --ink: var(--white);
+  --ink-small: var(--navy);
   --ink-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
   --num: var(--white);
   --num-shadow: var(--navy);
@@ -23,6 +25,7 @@
 .cat-theme-white {
   --bg: var(--white);
   --ink: var(--navy);
+  --ink-small: var(--navy);
   --ink-shadow: none;
   --num: var(--navy);
   --num-shadow: var(--cyan);
@@ -31,6 +34,7 @@
 .cat-theme-navy {
   --bg: var(--navy);
   --ink: var(--white);
+  --ink-small: var(--white);
   --ink-shadow: none;
   --num: var(--gold);
   --num-shadow: var(--cyan);
@@ -44,12 +48,15 @@
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  /* a arte de cada categoria é o destaque: coluna das artes maior que a do texto */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(4rem, 8vw, 7rem);
-  padding-inline: max(clamp(1.25rem, 5vw, 6rem), calc((100% - 1500px) / 2));
-  padding-right: max(clamp(3.5rem, 6vw, 7rem), calc((100% - 1500px) / 2));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  /* margem vertical em vh: o bloco inteiro (com as artes) cabe em 100vh */
+  --cat-pad: clamp(2.5rem, 7vh, 5rem);
+  padding-block: var(--cat-pad);
+  padding-inline: max(clamp(1.25rem, 5vw, 6rem), calc((100% - 1600px) / 2));
+  padding-right: max(clamp(3.5rem, 6vw, 7rem), calc((100% - 1600px) / 2));
   overflow: clip;
 }
 
@@ -79,8 +86,8 @@
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: var(--ink);
-  text-shadow: var(--ink-shadow);
+  color: var(--ink-small);
+  transition: color 0.6s ease;
 }
 
 .cat-showcase .cat-title {
@@ -108,8 +115,8 @@
   font-size: clamp(1.05rem, 1.3vw, 1.25rem);
   font-weight: 600;
   line-height: 1.45;
-  color: var(--ink);
-  text-shadow: var(--ink-shadow);
+  color: var(--ink-small);
+  transition: color 0.6s ease;
 }
 
 /* ── Botão blocky (único dourado da tela) ── */
@@ -145,27 +152,34 @@
 
 .cat-showcase .cat-btn:focus-visible,
 .cat-showcase .cat-dots button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
   border-radius: 0;
 }
 
-/* ── Palco com as 3 artes ── */
+/* ── Palco com as 3 artes ──
+   Largura limitada pela altura da tela: altura do palco = 100vh menos as
+   margens do bloco e a sombra das molduras (--cat-room), para todas as
+   artes aparecerem de uma vez sem rolar dentro do bloco. */
 .cat-stage {
+  --cat-room: calc(100vh - 2 * var(--cat-pad) - 24px);
+  --cat-room: calc(100svh - 2 * var(--cat-pad) - 24px);
   position: relative;
-  width: 100%;
+  width: min(100%, calc(var(--cat-room) * var(--cat-ratio)));
+  justify-self: center;
 }
 
-.cat-block--thumbnail .cat-stage { aspect-ratio: 6 / 5; }
-.cat-block--keyart .cat-stage    { aspect-ratio: 1 / 0.95; }
-.cat-block--promotional .cat-stage { aspect-ratio: 1 / 0.9; }
+/* --cat-ratio = largura / altura do palco */
+.cat-block--thumbnail .cat-stage   { aspect-ratio: 6 / 5;    --cat-ratio: 1.2; }
+.cat-block--keyart .cat-stage      { aspect-ratio: 1 / 0.95; --cat-ratio: 1.0526; }
+.cat-block--promotional .cat-stage { aspect-ratio: 1 / 0.9;  --cat-ratio: 1.1111; }
 
 /* key art e promotional ganham mais espaço para as artes */
 .cat-block--keyart,
 .cat-block--promotional {
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
 }
-.cat-block--profile .cat-stage   { aspect-ratio: 1 / 1; }
+.cat-block--profile .cat-stage   { aspect-ratio: 1 / 1; --cat-ratio: 1; }
 
 .cat-art {
   position: absolute;
@@ -198,7 +212,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* a arte inteira, sem corte (a moldura já tem a proporção da arte) */
+  object-fit: contain;
   display: block;
   opacity: 0;
   transition: opacity 1.4s ease;
@@ -235,27 +250,27 @@
 
 /* Thumbnail: 16:9 */
 .cat-block--thumbnail .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--thumbnail .cat-art--1 { width: 64%; top: 4%;  right: 6%; }
-.cat-block--thumbnail .cat-art--2 { width: 36%; top: 50%; left: 0;   z-index: 2; }
-.cat-block--thumbnail .cat-art--3 { width: 54%; top: 56%; right: 0;  z-index: 3; }
+.cat-block--thumbnail .cat-art--1 { width: 74%; top: 2%;  right: 4%; }
+.cat-block--thumbnail .cat-art--2 { width: 44%; top: 50%; left: 0;   z-index: 2; }
+.cat-block--thumbnail .cat-art--3 { width: 60%; top: 56%; right: 0;  z-index: 3; }
 
 /* Key art: 16:9 grandes (as key arts reais são horizontais) */
 .cat-block--keyart .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--keyart .cat-art--1 { width: 72%; top: 0;   left: 0; }
-.cat-block--keyart .cat-art--2 { width: 58%; top: 33%; right: 0; z-index: 2; }
-.cat-block--keyart .cat-art--3 { width: 52%; top: 62%; left: 6%; z-index: 3; }
+.cat-block--keyart .cat-art--1 { width: 80%; top: 0;   left: 0; }
+.cat-block--keyart .cat-art--2 { width: 66%; top: 33%; right: 0; z-index: 2; }
+.cat-block--keyart .cat-art--3 { width: 58%; top: 61%; left: 4%; z-index: 3; }
 
 /* Promotional: uma arte bem grande + duas menores */
 .cat-block--promotional .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--promotional .cat-art--1 { width: 84%; top: 0;   left: 0; }
-.cat-block--promotional .cat-art--2 { width: 44%; top: 44%; right: 0; z-index: 2; }
-.cat-block--promotional .cat-art--3 { width: 40%; top: 64%; left: 10%; z-index: 3; }
+.cat-block--promotional .cat-art--1 { width: 92%; top: 0;   left: 0; }
+.cat-block--promotional .cat-art--2 { width: 52%; top: 44%; right: 0; z-index: 2; }
+.cat-block--promotional .cat-art--3 { width: 48%; top: 63%; left: 6%; z-index: 3; }
 
 /* Perfil: quadrado */
 .cat-block--profile .cat-art { aspect-ratio: 1; }
-.cat-block--profile .cat-art--1 { width: 38%; top: 0;   left: 10%; }
-.cat-block--profile .cat-art--2 { width: 38%; top: 18%; left: 54%; z-index: 2; }
-.cat-block--profile .cat-art--3 { width: 38%; top: 54%; left: 28%; z-index: 3; }
+.cat-block--profile .cat-art--1 { width: 44%; top: 0;   left: 6%; }
+.cat-block--profile .cat-art--2 { width: 44%; top: 18%; left: 52%; z-index: 2; }
+.cat-block--profile .cat-art--3 { width: 44%; top: 52%; left: 27%; z-index: 3; }
 
 /* ── Pontos de navegação ── */
 .cat-dots {
@@ -296,17 +311,40 @@
   background: var(--gold);
 }
 
-/* ── Celular: artes empilham ── */
+/* tablet deitado / notebook pequeno: um pouco mais de espaço para o título */
+@media (max-width: 1200px) {
+  .cat-block { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .cat-block--keyart,
+  .cat-block--promotional { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+}
+
+/* ── Tablet: texto em cima, artes embaixo (mesma composição do desktop),
+   com o palco limitado ao que sobra da altura da tela ── */
 @media (max-width: 900px) {
   .cat-block,
   .cat-block--keyart,
   .cat-block--promotional {
     grid-template-columns: 1fr;
+    align-content: center;
     padding-right: clamp(1.25rem, 5vw, 6rem);
   }
 
+  .cat-stage {
+    /* desconta também a altura do texto (~20rem) e o espaço entre eles */
+    --cat-room: max(18rem, calc(100vh - 2 * var(--cat-pad) - 20rem - 3rem));
+    --cat-room: max(18rem, calc(100svh - 2 * var(--cat-pad) - 20rem - 3rem));
+  }
+
+  .cat-dots {
+    display: none;
+  }
+}
+
+/* ── Celular: artes empilham ── */
+@media (max-width: 600px) {
   .cat-block .cat-stage {
     aspect-ratio: auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     padding: 0 12px 12px 0;
@@ -324,14 +362,10 @@
   .cat-block .cat-art:nth-child(odd)  { align-self: flex-start; }
   .cat-block .cat-art:nth-child(even) { align-self: flex-end; }
 
-  .cat-block--thumbnail .cat-art { width: 82%; }
-  .cat-block--keyart .cat-art    { width: 90%; }
-  .cat-block--promotional .cat-art { width: 90%; }
-  .cat-block--profile .cat-art   { width: 60%; }
-
-  .cat-dots {
-    display: none;
-  }
+  .cat-block--thumbnail .cat-art { width: 92%; }
+  .cat-block--keyart .cat-art    { width: 94%; }
+  .cat-block--promotional .cat-art { width: 94%; }
+  .cat-block--profile .cat-art   { width: 72%; }
 }
 
 /* ── Entrada do texto de cada bloco (junto com as artes) ──
