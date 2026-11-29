@@ -16,15 +16,38 @@ function toDataUri(path) {
 }
 const profileSrc = existsSync(profilePath) ? toDataUri(profilePath) : null
 
-const fontPaths = process.platform === 'win32'
-  ? ['C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/segoeuib.ttf']
-  : ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
-const [fontPath, fontBoldPath] = fontPaths
-if (!existsSync(fontPath) || !existsSync(fontBoldPath)) {
-  throw new Error(`Open Graph fonts not found: ${fontPath}, ${fontBoldPath}`)
+// Fontes do site, já instanciadas nos eixos usados no hero
+// (Bricolage Grotesque wght 800 / wdth 100 / opsz 96, Instrument Sans 400 e 700).
+// Ficam em scripts/fonts/ para o OG sair idêntico ao site em qualquer máquina.
+const bundledFonts = {
+  display: join(__dir, 'fonts/bricolage-site-800.ttf'),
+  body: join(__dir, 'fonts/instrument-site-400.ttf'),
+  bodyBold: join(__dir, 'fonts/instrument-site-700.ttf'),
 }
-const fontData = readFileSync(fontPath)
-const fontBold = readFileSync(fontBoldPath)
+const hasBundled = Object.values(bundledFonts).every(existsSync)
+
+let fonts
+if (hasBundled) {
+  fonts = [
+    { name: 'Bricolage Grotesque', data: readFileSync(bundledFonts.display), weight: 800, style: 'normal' },
+    { name: 'Instrument Sans', data: readFileSync(bundledFonts.body), weight: 400, style: 'normal' },
+    { name: 'Instrument Sans', data: readFileSync(bundledFonts.bodyBold), weight: 700, style: 'normal' },
+  ]
+} else {
+  console.warn('Fontes do site não encontradas em scripts/fonts/; usando fontes do sistema (o OG vai sair com cara diferente do site).')
+  const fontPaths = process.platform === 'win32'
+    ? ['C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/segoeuib.ttf']
+    : ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
+  const [fontPath, fontBoldPath] = fontPaths
+  if (!existsSync(fontPath) || !existsSync(fontBoldPath)) {
+    throw new Error(`Open Graph fonts not found: ${fontPath}, ${fontBoldPath}`)
+  }
+  fonts = [
+    { name: 'Bricolage Grotesque', data: readFileSync(fontBoldPath), weight: 800, style: 'normal' },
+    { name: 'Instrument Sans', data: readFileSync(fontPath), weight: 400, style: 'normal' },
+    { name: 'Instrument Sans', data: readFileSync(fontBoldPath), weight: 700, style: 'normal' },
+  ]
+}
 
 // Try to read the About bio from the React component to keep OG in sync
 let aboutBio = ''
@@ -39,14 +62,26 @@ try {
 let ogTagline = ''
 if (aboutBio) {
   const aMatch = aboutBio.match(/A\s+([^\.]+)\./)
-  if (aMatch) ogTagline = aMatch[1].trim()
+  if (aMatch) ogTagline = aMatch[1].trim().replace(/\s+with\s+\d+\+?\s+years?.*/i, '')
   else ogTagline = (aboutBio.split('.').map(s => s.trim()).find(s => /thumbmaker|keyartist|thumbnail|thumbnails/i.test(s)) || aboutBio.split('.')[0]).trim()
 }
 if (!ogTagline) ogTagline = 'Minecraft thumbmaker and keyartist'
 
 function el(tag, props, ...children) {
-  return { type: tag, props: { ...props, children: children.length === 1 ? children[0] : children.flat() } }
+  const p = { ...props }
+  if (children.length) p.children = children.length === 1 ? children[0] : children.flat()
+  return { type: tag, props: p }
 }
+
+// Paleta atual do site (src/App.css)
+const CYAN = '#57ACC8'
+const CYAN_TOP = '#5FB1CC'
+const CYAN_BOTTOM = '#66B5CF'
+const WHITE = '#FBFEFF'
+const GOLD = '#F5B82E'
+const GOLD_LIGHT = '#FFD25A'
+const NAVY = '#0C2D42'
+const TEXT_SECONDARY = '#24475E'
 
 const stats = [
   { num: '+3',  label: 'YEARS OF\nEXPERIENCE' },
@@ -95,60 +130,108 @@ if (apiKey && projectId) {
   }
 }
 
+// paint dots como os quadradinhos que sobem no hero: borda navy, preenchimento dourado
+function paintDot(left, top, size, fill, deg) {
+  return el('div', {
+    style: {
+      position: 'absolute', left, top,
+      width: size, height: size,
+      background: fill,
+      border: `2px solid ${NAVY}`,
+      transform: `rotate(${deg}deg)`,
+    }
+  })
+}
+
 const image = el('div', {
   style: {
     width: '100%', height: '100%',
-    display: 'flex', alignItems: 'center',
-    background: 'linear-gradient(135deg, #ddeef9 0%, #f2f7fb 60%, #e8f4ff 100%)',
-    padding: '52px 60px',
-    gap: '52px',
-    fontFamily: 'Inter',
+    display: 'flex',
+    background: `linear-gradient(180deg, ${CYAN_TOP} 0%, ${CYAN} 60%, ${CYAN_BOTTOM} 100%)`,
+    fontFamily: 'Instrument Sans',
     position: 'relative',
   }
 },
-  profileSrc ? el('img', {
-    src: profileSrc,
+  // luz do céu no topo, igual ao hero
+  el('div', {
     style: {
-      width: 280, height: 280,
-      borderRadius: 24,
-      border: '6px solid #66a4db',
-      objectFit: 'cover',
-      flexShrink: 0,
-      boxShadow: '0 12px 40px rgba(102,164,219,0.3)',
+      position: 'absolute', inset: 0,
+      background: 'radial-gradient(120% 80% at 70% 0%, rgba(251,254,255,0.18), rgba(251,254,255,0) 60%)',
     }
-  }) : el('div', {
+  }),
+
+  // retoques amarelos
+  paintDot(1098, 64, 30, GOLD, 12),
+  paintDot(1152, 170, 16, GOLD_LIGHT, -8),
+  paintDot(1148, 500, 20, GOLD_LIGHT, 20),
+  paintDot(1082, 545, 12, GOLD, 45),
+  paintDot(418, 572, 18, GOLD, -14),
+  paintDot(452, 60, 14, GOLD_LIGHT, 30),
+
+  el('div', {
     style: {
-      width: 280, height: 280,
-      borderRadius: 24,
-      background: '#e9f2fb',
-      border: '6px solid #66a4db',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      color: '#66a4db', fontSize: 64, fontWeight: 800,
-      flexShrink: 0,
+      position: 'relative',
+      width: '100%', height: '100%',
+      display: 'flex', alignItems: 'center',
+      padding: '50px 56px',
+      gap: '56px',
     }
-  }, 'S'),
+  },
+    // foto em moldura reta: borda navy e sombra dura, como os cards do site
+    profileSrc ? el('img', {
+      src: profileSrc,
+      style: {
+        width: 330, height: 330,
+        border: `3px solid ${NAVY}`,
+        borderRadius: 0,
+        objectFit: 'cover',
+        flexShrink: 0,
+        boxShadow: `9px 9px 0 ${NAVY}`,
+      }
+    }) : el('div', {
+      style: {
+        width: 330, height: 330,
+        border: `3px solid ${NAVY}`,
+        borderRadius: 0,
+        background: WHITE,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: NAVY, fontSize: 120, fontWeight: 800, fontFamily: 'Bricolage Grotesque',
+        flexShrink: 0,
+        boxShadow: `9px 9px 0 ${NAVY}`,
+      }
+    }, 'S'),
 
-  el('div', { style: { display: 'flex', flexDirection: 'column', gap: 18, flex: 1 } },
-    el('div', { style: { fontSize: 96, fontWeight: 800, color: '#66a4db', lineHeight: 1 } }, 'Snowless'),
+    el('div', { style: { display: 'flex', flexDirection: 'column', gap: 18, flex: 1 } },
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: 14 } },
+        el('div', { style: { width: 18, height: 18, background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD})`, border: `2px solid ${NAVY}` } }),
+        el('div', { style: { fontSize: 20, fontWeight: 700, color: WHITE, letterSpacing: '0.14em', whiteSpace: 'nowrap', textShadow: '0 1px 2px rgba(12,45,66,0.35)' } },
+          'MINECRAFT THUMBNAILS · KEY ART · 3D RENDERS'
+        )
+      ),
 
-    el('div', { style: { fontSize: 26, color: '#555', lineHeight: 1.55 } },
-      ogTagline
-    ),
+      el('div', { style: { fontSize: 128, fontWeight: 800, fontFamily: 'Bricolage Grotesque', color: WHITE, lineHeight: 0.95, letterSpacing: '-0.025em', textShadow: '0 3px 0 rgba(12,45,66,0.22)', textTransform: 'uppercase' } },
+        'Snowless'
+      ),
 
-    el('div', { style: { display: 'flex', gap: 16, marginTop: 12 } },
-      ...stats.map(s =>
-        el('div', {
-          style: {
-            display: 'flex', flexDirection: 'column', alignItems: 'center',
-            padding: '16px 34px',
-            background: 'rgba(255,255,255,0.9)',
-            borderRadius: 16,
-            border: '2px solid rgba(102,164,219,0.3)',
-            boxShadow: '0 4px 20px rgba(102,164,219,0.1)',
-          }
-        },
-          el('span', { style: { fontSize: 52, fontWeight: 800, color: '#66a4db', lineHeight: 1 } }, s.num),
-          el('span', { style: { fontSize: 14, color: '#888', letterSpacing: '0.1em', textAlign: 'center', marginTop: 8, whiteSpace: 'pre' } }, s.label)
+      el('div', { style: { fontSize: 34, color: WHITE, lineHeight: 1.35, textShadow: '0 1px 2px rgba(12,45,66,0.3)' } },
+        ogTagline
+      ),
+
+      el('div', { style: { display: 'flex', gap: 20, marginTop: 14 } },
+        ...stats.map(s =>
+          el('div', {
+            style: {
+              display: 'flex', flexDirection: 'column', alignItems: 'center',
+              padding: '18px 34px',
+              background: WHITE,
+              borderRadius: 0,
+              border: `2px solid ${NAVY}`,
+              boxShadow: `6px 6px 0 ${NAVY}`,
+            }
+          },
+            el('span', { style: { fontSize: 58, fontWeight: 800, fontFamily: 'Bricolage Grotesque', color: NAVY, lineHeight: 1 } }, s.num),
+            el('span', { style: { fontSize: 15, fontWeight: 700, color: TEXT_SECONDARY, letterSpacing: '0.12em', textAlign: 'center', marginTop: 9, whiteSpace: 'pre' } }, s.label)
+          )
         )
       )
     )
@@ -159,10 +242,7 @@ console.log('Gerando imagem...')
 const svg = await satori(image, {
   width: 1200,
   height: 630,
-  fonts: [
-    { name: 'Inter', data: fontData, weight: 400, style: 'normal' },
-    { name: 'Inter', data: fontBold, weight: 800, style: 'normal' },
-  ],
+  fonts,
 })
 
 const png = new Resvg(svg).render().asPng()
