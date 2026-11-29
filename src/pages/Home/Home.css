@@ -454,7 +454,7 @@
   0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.6); }
   15%  { opacity: 1; }
   70%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--x), calc(-1 * var(--h))) rotate(90deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--x), calc(-1 * var(--h) * var(--paint-rise, 1))) rotate(90deg) scale(1); }
 }
 
 @keyframes render-float-body {
@@ -807,6 +807,96 @@
   .home-footer small a {
     display: inline-block;
     padding-block: 0.9rem;
+  }
+}
+
+/* celular: logo e "Work with me" lado a lado numa linha só, menu inteiro
+   embaixo (sem item cortado na borda) e o hero mais compacto */
+@media (max-width: 600px) {
+  .home-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    padding: 1rem 1.25rem 0.5rem;
+  }
+
+  .home-brand img {
+    height: auto;
+    width: 100%;
+    max-width: 150px;
+  }
+
+  .home-nav nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow: visible;
+  }
+
+  .home-nav ul {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    row-gap: 0;
+  }
+
+  .home-nav nav a {
+    font-size: clamp(0.85rem, 3.8vw, 1rem);
+  }
+
+  .home-nav-cta {
+    margin-left: 0;
+    gap: 0.45rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--navy);
+  }
+
+  .home-nav-cta::before {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hero-inner {
+    padding-top: 1.25rem;
+    gap: 1rem;
+  }
+
+  .home .hero-title {
+    font-size: clamp(2.1rem, 11vw, 3.2rem);
+    max-width: none;
+  }
+
+  /* avatar menor, alinhado ao topo do texto (não no meio do parágrafo) */
+  .hero-intro {
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .hero-avatar {
+    width: 52px;
+    height: 52px;
+    border-width: 3px;
+  }
+
+  .hero-intro p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* os dois botões dividem a largura e ficam do mesmo tamanho */
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 1.1rem;
+    white-space: nowrap;
+  }
+
+  /* a tinta dourada sobe menos, para não passar por cima dos botões */
+  .hero-paint {
+    --paint-rise: 0.4;
   }
 }
 

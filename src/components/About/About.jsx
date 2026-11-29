@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { db } from '../../firebase'
 import { doc, onSnapshot } from 'firebase/firestore'
 import './About.css'
@@ -7,7 +7,6 @@ import { loadDecorationAsset } from '../../services/decorations'
 import { STATIC_DECORATION_URLS } from '../../services/staticUrls'
 
 function About() {
-  const navigate = useNavigate()
   const [stats, setStats] = useState({ clientsCount: 15, completedCount: 40 })
   const [loadedStats, setLoadedStats] = useState(false)
   const [skinSrc, setSkinSrc] = useState(STATIC_DECORATION_URLS['outros/decoracoes/Perfil_About.png'] || '')

@@ -62,7 +62,9 @@ function extractHandle(url) {
     if (parts[0] === 'channel') return { type: 'id', value: parts[1] }
     if (parts[0]?.startsWith('@')) return { type: 'handle', value: parts[0] }
     if (parts[0]) return { type: 'handle', value: '@' + parts[0] }
-  } catch (_) {}
+  } catch {
+    // URL inválida: sem handle
+  }
   return null
 }
 
@@ -71,7 +73,7 @@ function extractVideoId(url) {
     const u = new URL(url)
     if (u.hostname.includes('youtu.be')) return u.pathname.slice(1)
     return u.searchParams.get('v')
-  } catch (_) {
+  } catch {
     return null
   }
 }
@@ -91,13 +93,10 @@ function fetchChannelName(channelUrl) {
 // ─── ChannelCard ──────────────────────────────────────────────────────────────
 
 function ChannelCard({ channel }) {
-  const [name, setName] = useState('')
+  // nome derivado direto da URL do canal (não precisa de estado nem efeito)
+  const name = fetchChannelName(channel.channelUrl)
   const [avatarError, setAvatarError] = useState(false)
   const avatarUrl = getAvatarUrl(channel.channelUrl)
-
-  useEffect(() => {
-    setName(fetchChannelName(channel.channelUrl))
-  }, [channel.channelUrl])
 
   const initials   = name ? name.slice(0, 2).toUpperCase() : '?'
   const validWorks = (channel.works ?? []).filter(w => w.videoUrl || w.label)

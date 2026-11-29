@@ -102,8 +102,22 @@
   }
 }
 
+/* celular: continua 2×2 (os números são curtos), só com cartão mais enxuto */
 @media (max-width: 420px) {
-  .cp-grid {
-    grid-template-columns: 1fr;
+  .cp-card {
+    padding: 1rem;
+    box-shadow: 4px 4px 0 var(--navy);
+  }
+
+  .cp-number {
+    font-size: 2.2rem;
+  }
+
+  .cp-number-skel {
+    height: 2.2rem;
+  }
+
+  .cp-section .cp-label {
+    font-size: 0.9rem;
   }
 }
