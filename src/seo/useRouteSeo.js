@@ -24,7 +24,7 @@ export default function useRouteSeo() {
 
     document.title = title
     setMeta('meta[name="description"]', 'content', description)
-    setMeta('meta[name="robots"]', 'content', route ? 'index, follow, max-image-preview:large' : 'noindex, follow')
+    setMeta('meta[name="robots"]', 'content', route ? 'index, follow, max-image-preview:large' : isAdmin ? 'noindex, nofollow' : 'noindex, follow')
     if (route) {
       const url = canonicalOf(route)
       setMeta('link[rel="canonical"]', 'href', url)
