@@ -1,0 +1,443 @@
+import { useState, useEffect, useRef } from 'react'
+import { storage } from '../../firebase-private'
+import { ref as sRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
+import { loadGalleryItems, saveGalleryItems, getStaticGalleryItems } from '../../services/gallery'
+import { GALLERY_CATEGORIES, GALLERY_CATEGORY_LABELS, GALLERY_PLATFORMS } from './adminShared'
+
+// ─── image compression ────────────────────────────────────────────────────────
+
+function compressImage(file, maxW = 1920, maxH = 1080, quality = 0.88) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    const objectUrl = URL.createObjectURL(file)
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl)
+      let { width, height } = img
+      if (width > maxW || height > maxH) {
+        const scale = Math.min(maxW / width, maxH / height)
+        width  = Math.round(width  * scale)
+        height = Math.round(height * scale)
+      }
+      const canvas = document.createElement('canvas')
+      canvas.width  = width
+      canvas.height = height
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height)
+      canvas.toBlob(
+        blob => blob ? resolve(blob) : reject(new Error(`Falha ao comprimir ${file.name}`)),
+        'image/jpeg',
+        quality
+      )
+    }
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error(`Erro ao ler ${file.name}`)) }
+    img.src = objectUrl
+  })
+}
+
+function fmtBytes(bytes) {
+  if (bytes < 1024) return `${bytes}B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)}KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)}MB`
+}
+
+// ─── upload ───────────────────────────────────────────────────────────────────
+
+const UPLOAD_LIMIT    = 10
+const UPLOAD_COOLDOWN = 60 * 60 * 1000  // 1 hora
+
+function getLastUploadTime()    { return parseInt(localStorage.getItem('adminLastUpload') ?? '0') }
+function getRemainingCooldown() { return Math.max(0, UPLOAD_COOLDOWN - (Date.now() - getLastUploadTime())) }
+function fmtCooldown(ms)        { const m = Math.floor(ms / 60000); const s = Math.floor((ms % 60000) / 1000); return `${m}:${s.toString().padStart(2, '0')}` }
+
+// ─── estado inicial da galeria (tudo vazio, carregado depois) ─────────────────
+
+function makeEmptyGallery() {
+  return Object.fromEntries(
+    GALLERY_CATEGORIES.map(cat => [
+      cat,
+      Object.fromEntries(GALLERY_PLATFORMS.map(plt => [plt, getStaticGalleryItems(cat, plt)])),
+    ])
+  )
+}
+
+// ─── aba Artes: galerias do site (upload, URL, reordenar, remover) ────────────
+
+export default function ArtsSection({ hidden }) {
+  const [gallery,        setGallery]        = useState(makeEmptyGallery)
+  const [galleryLoading, setGalleryLoading] = useState(true)
+  const [galleryError,   setGalleryError]   = useState('')
+  const [galleryCategory,setGalleryCategory]= useState('thumbnails')
+  const [galleryPlatform,setGalleryPlatform]= useState('minecraft')
+  const [dragFrom,       setDragFrom]       = useState(null)
+  const [dragOver,       setDragOver]       = useState(null)
+
+  // ── upload ──
+  const [uploading,    setUploading]    = useState(false)
+  const [uploadError,  setUploadError]  = useState('')
+  const [uploadMsg,    setUploadMsg]    = useState('')
+  const [cooldown,     setCooldown]     = useState(getRemainingCooldown)
+  const [newUrl,       setNewUrl]       = useState('')
+  const [newUrls,      setNewUrls]      = useState('')
+  const [newUrlError,  setNewUrlError]  = useState('')
+  const [newUrlMsg,    setNewUrlMsg]    = useState('')
+  const fileRef     = useRef(null)
+  const cooldownRef = useRef(null)
+
+  // ── load gallery ──
+  useEffect(() => {
+    let active = true
+    async function load() {
+      try {
+        const loaded = makeEmptyGallery()
+        await Promise.all(
+          GALLERY_CATEGORIES.flatMap(cat =>
+            GALLERY_PLATFORMS.map(async plt => {
+              const items = await loadGalleryItems(cat, plt)
+              loaded[cat][plt] = items
+            })
+          )
+        )
+        if (active) setGallery(loaded)
+      } catch (err) {
+        console.warn('[admin] gallery load failed', err)
+        if (active) setGalleryError('Falha ao carregar a galeria.')
+      } finally {
+        if (active) setGalleryLoading(false)
+      }
+    }
+    load()
+    return () => { active = false }
+  }, [])
+
+  // ── cooldown timer ──
+  useEffect(() => {
+    if (getRemainingCooldown() <= 0) return
+    cooldownRef.current = setInterval(() => {
+      const r = getRemainingCooldown()
+      setCooldown(r)
+      if (r <= 0) clearInterval(cooldownRef.current)
+    }, 1000)
+    return () => clearInterval(cooldownRef.current)
+  }, [])
+
+  function startCooldown() {
+    localStorage.setItem('adminLastUpload', Date.now().toString())
+    setCooldown(UPLOAD_COOLDOWN)
+    if (cooldownRef.current) clearInterval(cooldownRef.current)
+    cooldownRef.current = setInterval(() => {
+      const r = getRemainingCooldown()
+      setCooldown(r)
+      if (r <= 0) clearInterval(cooldownRef.current)
+    }, 1000)
+  }
+
+  // ─── helpers da galeria ────────────────────────────────────────────────────
+
+  const currentItems = gallery[galleryCategory]?.[galleryPlatform] ?? []
+
+  function setCurrentItems(items) {
+    setGallery(prev => ({
+      ...prev,
+      [galleryCategory]: {
+        ...prev[galleryCategory],
+        [galleryPlatform]: items,
+      },
+    }))
+  }
+
+  async function persistCurrent(items) {
+    await saveGalleryItems(galleryCategory, galleryPlatform, items)
+  }
+
+  // ── reordenar via drag ──
+  function onDragStart(i) { setDragFrom(i); setDragOver(i) }
+  function onDragOver(e, i) { e.preventDefault(); setDragOver(i) }
+  async function onDrop(toIndex) {
+    if (dragFrom === null || dragFrom === toIndex) {
+      setDragFrom(null); setDragOver(null)
+      return
+    }
+    const list = [...currentItems]
+    const [moved] = list.splice(dragFrom, 1)
+    list.splice(toIndex, 0, moved)
+    setCurrentItems(list)
+    setDragFrom(null)
+    setDragOver(null)
+    try { await persistCurrent(list) }
+    catch (err) { console.error('[admin] reorder save failed', err) }
+  }
+  function onDragEnd() { setDragFrom(null); setDragOver(null) }
+
+  // ── upload de arquivo ──
+  async function handleUpload(e) {
+    const files = Array.from(e.target.files ?? [])
+    if (!files.length) return
+
+    if (cooldown > 0) {
+      setUploadError(`Cooldown ativo. Aguarde ${fmtCooldown(cooldown)}.`)
+      if (fileRef.current) fileRef.current.value = ''
+      return
+    }
+    if (files.length > UPLOAD_LIMIT) {
+      setUploadError(`Máximo ${UPLOAD_LIMIT} imagens por envio.`)
+      if (fileRef.current) fileRef.current.value = ''
+      return
+    }
+    const oversized = files.filter(f => f.size > 20 * 1024 * 1024)
+    if (oversized.length) {
+      setUploadError(`Imagens acima de 20MB: ${oversized.map(f => f.name).join(', ')}`)
+      if (fileRef.current) fileRef.current.value = ''
+      return
+    }
+
+    setUploading(true); setUploadError(''); setUploadMsg('')
+
+    try {
+      let totalOrig = 0, totalComp = 0
+      const newItems = []
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i]
+        setUploadMsg(`Comprimindo ${i + 1}/${files.length}…`)
+        totalOrig += file.size
+        const blob = await compressImage(file)
+        totalComp += blob.size
+
+        const baseName = file.name.replace(/\.[^.]+$/, '') + '.jpg'
+        const path     = `galleries/${galleryCategory}/${galleryPlatform}/${Date.now()}_${baseName}`
+        const fileRef2 = sRef(storage, path)
+        await uploadBytes(fileRef2, blob)
+        const url = await getDownloadURL(fileRef2)
+
+        newItems.push({ id: `upload_${Date.now()}_${i}`, url, src: url, label: baseName, path })
+      }
+
+      const updated = [...currentItems, ...newItems]
+      setCurrentItems(updated)
+      await persistCurrent(updated)
+      startCooldown()
+
+      const saved2  = totalOrig - totalComp
+      const pct     = Math.round((saved2 / totalOrig) * 100)
+      setUploadMsg(`${files.length} imagem(ns) enviada(s). ${fmtBytes(totalOrig)} → ${fmtBytes(totalComp)} (−${pct}%)`)
+      setTimeout(() => setUploadMsg(''), 6000)
+    } catch (err) {
+      setUploadError(`Erro ao enviar: ${err.message}`)
+    } finally {
+      setUploading(false)
+      if (fileRef.current) fileRef.current.value = ''
+    }
+  }
+
+  // ── deletar item ──
+  async function deleteItem(index) {
+    const item = currentItems[index]
+    // tenta remover do Storage se tiver path
+    if (item.path) {
+      try { await deleteObject(sRef(storage, item.path)) } catch { /* ignora */ }
+    }
+    const updated = currentItems.filter((_, i) => i !== index)
+    setCurrentItems(updated)
+    await persistCurrent(updated)
+  }
+
+  // ── adicionar URL ──
+  function validateUrl(url) {
+    if (!url) return 'Informe uma URL.'
+    if (!/^https?:\/\//i.test(url)) return 'A URL deve começar com http:// ou https://.'
+    if (!/\.(jpe?g|png|webp|gif|avif|svg)(\?.*)?$/i.test(url)) return 'Use uma URL de imagem (jpg, png, webp, gif, avif ou svg).'
+    return ''
+  }
+
+  async function addUrl() {
+    const url = newUrl.trim()
+    const err = validateUrl(url)
+    if (err) { setNewUrlError(err); setNewUrlMsg(''); return }
+
+    setNewUrlError(''); setNewUrlMsg('')
+    const label = url.split('/').pop().split('?')[0] || `image-${Date.now()}`
+    const item  = { id: `url_${Date.now()}`, url, src: url, label }
+    const updated = [...currentItems, item]
+
+    try {
+      setCurrentItems(updated)
+      await persistCurrent(updated)
+      setNewUrl('')
+      setNewUrlMsg('Imagem adicionada com sucesso.')
+      setTimeout(() => setNewUrlMsg(''), 4000)
+    } catch (err2) {
+      console.error('[admin] addUrl failed', err2)
+      setNewUrlError('Falha ao salvar. Tente novamente.')
+    }
+  }
+
+  async function addUrls() {
+    const urls = [...new Set(newUrls.split(/[\s,]+/).map(url => url.trim()).filter(Boolean))]
+    if (!urls.length) {
+      setNewUrlError('Cole pelo menos uma URL.')
+      setNewUrlMsg('')
+      return
+    }
+
+    const invalid = urls.find(url => validateUrl(url))
+    if (invalid) {
+      setNewUrlError(`URL inválida: ${invalid}`)
+      setNewUrlMsg('')
+      return
+    }
+
+    const existingUrls = new Set(currentItems.map(item => item.url ?? item.src).filter(Boolean))
+    const newItems = urls
+      .filter(url => !existingUrls.has(url))
+      .map((url, index) => ({
+        id: `url_${Date.now()}_${index}`,
+        url,
+        src: url,
+        label: url.split('/').pop().split('?')[0] || `image-${Date.now()}-${index}`,
+      }))
+
+    if (!newItems.length) {
+      setNewUrlError('Todas essas URLs já estão nesta galeria.')
+      setNewUrlMsg('')
+      return
+    }
+
+    try {
+      const updated = [...currentItems, ...newItems]
+      setCurrentItems(updated)
+      await persistCurrent(updated)
+      setNewUrls('')
+      setNewUrlError('')
+      setNewUrlMsg(`${newItems.length} imagem(ns) adicionada(s) com sucesso.`)
+      setTimeout(() => setNewUrlMsg(''), 4000)
+    } catch (err) {
+      console.error('[admin] addUrls failed', err)
+      setNewUrlError('Falha ao salvar as imagens. Tente novamente.')
+      setNewUrlMsg('')
+    }
+  }
+
+  return (
+    <div className="admin-page" hidden={hidden}>
+      <div className="admin-header">
+        <h1>Artes</h1>
+      </div>
+
+      <div className="admin-section">
+        <h2>Galeria</h2>
+
+        {/* categoria */}
+        <div className="admin-thumb-tabs">
+          {GALLERY_CATEGORIES.map(cat => (
+            <button
+              key={cat}
+              className={`admin-status-btn ${galleryCategory === cat ? 'active' : ''}`}
+              onClick={() => { setGalleryCategory(cat); setUploadError(''); setUploadMsg('') }}
+            >
+              {GALLERY_CATEGORY_LABELS[cat] ?? cat}
+            </button>
+          ))}
+        </div>
+
+        {/* plataforma */}
+        <div className="admin-thumb-tabs">
+          {GALLERY_PLATFORMS.map(plt => (
+            <button
+              key={plt}
+              className={`admin-status-btn ${galleryPlatform === plt ? 'active' : ''}`}
+              onClick={() => { setGalleryPlatform(plt); setUploadError(''); setUploadMsg('') }}
+            >
+              {plt.charAt(0).toUpperCase() + plt.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        {/* upload de arquivo */}
+        <label className={`admin-thumb-label ${uploading || cooldown > 0 ? 'disabled' : ''}`}>
+          {uploading
+            ? 'Enviando...'
+            : cooldown > 0
+              ? `Cooldown: ${fmtCooldown(cooldown)}`
+              : `Adicionar imagens (máx. ${UPLOAD_LIMIT}, até 20MB cada)`}
+          <input
+            type="file" multiple accept="image/jpeg,image/jpg,image/png"
+            ref={fileRef} onChange={handleUpload}
+            disabled={uploading || cooldown > 0}
+            style={{ display: 'none' }}
+          />
+        </label>
+
+        {/* mensagens */}
+        {galleryError  && <p className="admin-error">{galleryError}</p>}
+        {uploadError   && <p className="admin-error">{uploadError}</p>}
+        {uploadMsg     && <p className="admin-success">{uploadMsg}</p>}
+
+        {/* adicionar por URL */}
+        <div className="admin-section admin-url-input-section">
+          <h3>Adicionar imagem via URL</h3>
+          <div className="admin-url-input-row">
+            <input
+              type="url" placeholder="Cole a URL da imagem aqui"
+              value={newUrl}
+              onChange={e => { setNewUrl(e.target.value); setNewUrlError(''); setNewUrlMsg('') }}
+              onKeyDown={e => e.key === 'Enter' && addUrl()}
+            />
+            <button onClick={addUrl}>Adicionar URL</button>
+          </div>
+          <textarea
+            className="admin-url-bulk-input"
+            placeholder="Cole várias URLs aqui, uma por linha"
+            value={newUrls}
+            onChange={e => { setNewUrls(e.target.value); setNewUrlError(''); setNewUrlMsg('') }}
+            rows={5}
+          />
+          <button className="admin-url-bulk-button" onClick={addUrls}>Adicionar várias URLs</button>
+          {newUrlError && <p className="admin-error">{newUrlError}</p>}
+          {newUrlMsg   && <p className="admin-success">{newUrlMsg}</p>}
+        </div>
+
+        <p className="admin-info-text">Arraste para reordenar. A ordem é salva automaticamente no Firestore.</p>
+
+        {/* grid */}
+        <div className="admin-thumb-grid">
+          {/* skeleton no lugar dos cards enquanto a galeria carrega */}
+          {galleryLoading && Array.from({ length: 8 }, (_, i) => (
+            <div key={`skel-${i}`} className="admin-thumb-item skeleton" aria-hidden="true" />
+          ))}
+
+          {!galleryLoading && currentItems.length === 0 && (
+            <p className="admin-info-text">Nenhuma imagem nesta categoria/plataforma.</p>
+          )}
+
+          {!galleryLoading && currentItems.map((item, i) => {
+            const url = item.src ?? item.url
+            if (!url) return null
+
+            return (
+              <div
+                key={item.id ?? i}
+                className={[
+                  'admin-thumb-item',
+                  dragFrom === i ? 'dragging-thumb' : '',
+                  dragOver === i && dragFrom !== i ? 'drag-over' : '',
+                ].filter(Boolean).join(' ')}
+                draggable
+                onDragStart={() => onDragStart(i)}
+                onDragOver={e => onDragOver(e, i)}
+                onDrop={() => onDrop(i)}
+                onDragEnd={onDragEnd}
+              >
+                <img src={url} alt={item.label ?? ''} draggable={false} />
+                <button
+                  className="admin-thumb-delete"
+                  onClick={() => deleteItem(i)}
+                  title="Remover"
+                >✕</button>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
