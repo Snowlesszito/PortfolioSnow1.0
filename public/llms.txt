@@ -1,0 +1,36 @@
+# Snowless
+
+> Snowless is a Minecraft artist who creates YouTube thumbnails, 3D renders and key art in Blender for Minecraft content creators and Minecraft Marketplace developers. Portfolio and commissions at https://snowlesszito.com.
+
+This file is a short, plain-text guide to the site for AI assistants and other readers. The pages listed below are the source of truth; start with the home page for an overview and the Terms of Service for how commissions work.
+
+## Services
+
+- Minecraft YouTube thumbnails: custom 3D renders composed to stand out on YouTube.
+- Minecraft key art: art for Minecraft Marketplace add-ons, skin packs and maps.
+- Minecraft promotional art: banners and art for launches, updates and special dates.
+- Minecraft profile pictures: avatars for YouTube, Discord and social media.
+
+Experience: 3 years making Minecraft art. Tools: Blender for 3D renders.
+
+## Portfolio
+
+- [Home](https://snowlesszito.com/): overview, featured work by category, before and after example, commission status, YouTube channels worked with, and client reviews.
+- [Thumbnails](https://snowlesszito.com/thumbnails): Minecraft YouTube thumbnail portfolio.
+- [Key art](https://snowlesszito.com/keyarts): Minecraft Marketplace key art portfolio.
+- [Promotional art](https://snowlesszito.com/promocional): promotional art and banners.
+- [Profile pictures](https://snowlesszito.com/profiles): Minecraft profile pictures and avatars.
+
+## Commissions
+
+- [Terms of Service](https://snowlesszito.com/tos): full commission terms.
+- Process: the client sends the idea and references, receives a draft for approval, and gets up to 3 revisions during drafting at no extra cost.
+- Standard delivery: 2 to 7 business days, depending on complexity and the waiting list.
+- Delivery formats: PNG or JPG. Original project files are not provided.
+- Current availability (open, limited or closed) is shown live on the home page.
+
+## Contact
+
+- Discord: ssnowlesss (preferred for commissions)
+- X / Twitter: https://x.com/Snowlesszito
+- YTJobs: https://ytjobs.co/talent/profile/414383

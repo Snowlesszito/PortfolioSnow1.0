@@ -1,57 +1,844 @@
-.hero-highlight {
-  width: 100%;
-  height: 55px;
-  background: linear-gradient(180deg, rgba(102,164,219,0.22), rgba(255,255,255,0.96));
-  margin-top: -6px;
-}
-
-@media (max-width: 900px) {
-  .hero-highlight {
-    height: 36px;
-  }
-}
-
-.home-tagline {
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #555;
-  line-height: 1.8;
-  letter-spacing: 0.02em;
-  margin: 2rem auto 0;
-}
-
-.home-grande {
-  display: block;
-  width: 700px;
-  max-width: 90%;
-  margin: -10rem auto 0;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 32px rgba(102, 164, 219, 0.15));
-}
-
-@media (max-width: 900px) {
-  .home-grande {
-    display: none;
-  }
-}
-
-.cc-about-wrap {
+/* ── Home ─────────────────────────────────────────────────────────────── */
+.home {
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --max: 1320px;
   position: relative;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.home a,
+.home p,
+.home li,
+.home span,
+.home small {
+  color: inherit;
+}
+
+.home h1,
+.home h2 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.home :focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.home-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ── Botões (1 dourado por tela) ──
+   Retos e blocky: nada de pílula, nada de brilho no hover.
+   O hover sobe o botão e aumenta a sombra dura. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.6rem;
+  border-radius: 0;
+  border: 2px solid var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #FFD25A, var(--gold));
+  color: var(--navy) !important;
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--navy);
+}
+
+.btn-secondary {
+  color: var(--navy) !important;
+}
+
+.btn-secondary:hover {
+  background: var(--navy);
+  color: var(--white) !important;
+}
+
+/* secundário sobre o azul: borda branca e texto branco, como o "Portfolio" da ref. Marke */
+.btn-on-blue {
+  border-color: var(--white);
+  color: var(--white) !important;
+  font-weight: 700;
+  text-shadow: var(--on-blue-shadow);
+}
+
+.btn-on-blue:hover {
+  background: var(--white);
+  color: var(--navy) !important;
+  text-shadow: none;
+}
+
+.btn-on-navy {
+  border-color: var(--white);
+  color: var(--white) !important;
+}
+
+.btn-on-navy:hover {
+  background: var(--white);
+  color: var(--navy) !important;
+}
+
+/* no rodapé navy, a sombra do botão dourado é ciano para aparecer */
+.home-footer .btn-primary {
+  box-shadow: 4px 4px 0 var(--cyan);
+}
+
+.home-footer .btn-primary:hover {
+  box-shadow: 6px 6px 0 var(--cyan);
+}
+
+.home-footer .btn-primary:active {
+  box-shadow: 2px 2px 0 var(--cyan);
+}
+
+/* botões de contato com ícone.
+   .btn-reveal: só o ícone; no hover/foco o ícone vai para o lado e surge o texto */
+.btn-with-icon {
+  gap: 0.6rem;
+}
+
+.btn-reveal {
+  gap: 0;
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.btn-icon {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex: none;
+}
+
+.btn-reveal-text {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.2s ease;
+}
+
+.btn-reveal:hover .btn-reveal-text,
+.btn-reveal:focus-visible .btn-reveal-text {
+  max-width: 12rem;
+  margin-left: 0.65rem;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-reveal-text { transition: none; }
+}
+
+/* toast blocky de confirmação */
+.home-toast-region {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.home-toast {
+  padding: 0.85rem 1.25rem;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-toast { animation: none; }
+}
+
+/* ── Hero: ocupa a tela inteira, de ponta a ponta ── */
+.home-hero {
+  /* sobre o azul, todo texto é branco; a sombra navy sutil ajuda a leitura */
+  --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  color: var(--white);
+  --wave-h: clamp(48px, 7vw, 110px);
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background-color: var(--cyan);
+  /* céu: ciano mais claro no alto, como na ref. 2 */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 70% 0%, rgba(251, 254, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #5FB1CC 0%, var(--cyan) 60%, #66B5CF 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Sunburst: raios brancos bem suaves, só para puxar o olhar para o render */
+.sunburst {
+  position: absolute;
+  z-index: 0;
+  width: max(160vmax, 1800px);
+  aspect-ratio: 1;
+  left: 72%;
+  top: 55%;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(251, 254, 255, 0.16) 0deg 6deg,
+    rgba(251, 254, 255, 0) 6deg 12deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 4%, rgba(0, 0, 0, 0.6) 18%, transparent 42%);
+          mask-image: radial-gradient(circle, #000 4%, rgba(0, 0, 0, 0.6) 18%, transparent 42%);
+  animation: sunburst-spin 120s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sunburst-spin {
+  to { rotate: 360deg; }
+}
+
+/* ── Nav ── */
+.home-nav {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 1.4rem clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
   gap: 2rem;
 }
 
-@media (max-width: 768px) {
-  .home-tagline {
-    font-size: 0.95rem;
-    padding: 0 1rem;
-    margin-top: 1.2rem;
+.home-brand {
+  display: block;
+  line-height: 0;
+}
+
+/* logo (versão recortada do Banner.png) */
+.home-brand img {
+  display: block;
+  height: clamp(36px, 4vw, 52px);
+  width: auto;
+}
+
+.home-nav nav {
+  margin-left: auto;
+}
+
+.home-nav ul {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.home-nav nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  text-shadow: var(--on-blue-shadow);
+  transition: border-color 0.2s;
+}
+
+.home-nav nav a:hover {
+  border-color: var(--white);
+}
+
+/* "Work with me": bloco branco sólido com sombra dura, o item mais forte do menu
+   (o dourado fica reservado para o "See my work", 1 por tela) */
+.home-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.8rem 1.35rem;
+  border: 2px solid var(--navy);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--navy) !important;
+  box-shadow: 4px 4px 0 var(--navy);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+/* quadradinho dourado: detalhe de destaque (forma, não texto) */
+.home-nav-cta::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  flex: none;
+}
+
+.home-nav-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.home-nav-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--navy);
+}
+
+/* ── Conteúdo do hero ── */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  /* reserva o espaço da onda para o texto e os botões nunca ficarem por baixo dela */
+  padding-bottom: calc(var(--wave-h) + 1.5rem);
+}
+
+.hero-copy {
+  padding-block: 1rem;
+}
+
+.home .hero-title {
+  /* extra bold e bem larga, branca sobre o azul (ref. Marke) */
+  color: var(--white);
+  /* limitado também pela ALTURA da tela (vh): em notebook o título não empurra
+     os botões para fora da primeira tela */
+  font-size: clamp(2.4rem, min(6vw, 8.6vh), 7rem);
+  line-height: 0.92;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100, 'opsz' 96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 13ch;
+  text-shadow: 0 2px 0 rgba(12, 45, 66, 0.12);
+}
+
+.hero-intro {
+  margin-top: clamp(1.25rem, 3.5vh, 3rem);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+
+.hero-avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+  border: 4px solid var(--white);
+  box-shadow: 0 10px 24px rgba(12, 45, 66, 0.18);
+}
+
+.hero-intro p {
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--white) !important;
+  text-shadow: var(--on-blue-shadow);
+}
+
+/* ── Render: duas camadas flutuando em ritmos diferentes ──
+   corpo atrás (lento), braço na frente (mais rápido, gira um pouco no ombro) */
+.hero-stage {
+  position: relative;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-render {
+  position: relative;
+  width: min(100%, 720px);
+  /* mesma proporção das imagens (1100×835); limitado pela altura da tela */
+  max-width: calc(62vh * 1100 / 835);
+  aspect-ratio: 1100 / 835;
+  filter: drop-shadow(0 24px 36px rgba(12, 45, 66, 0.28));
+}
+
+.hero-render-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+.hero-render-body {
+  animation: render-float-body 5.6s ease-in-out infinite;
+}
+
+.hero-render-hand {
+  position: absolute;
+  inset: 0;
+  /* ponto de giro no encontro do braço com o corpo */
+  transform-origin: 45% 63%;
+  animation: render-float-arm 3.8s ease-in-out -0.9s infinite;
+  will-change: transform;
+}
+
+/* ── tinta dourada subindo da ponta do pincel ── */
+.hero-paint {
+  position: absolute;
+  /* ponta das cerdas, no mesmo recorte das imagens */
+  left: 84%;
+  top: 20%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hero-paint-dot {
+  position: absolute;
+  left: var(--o);
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  border: 2px solid var(--navy);
+  opacity: 0;
+  animation: paint-rise var(--t) ease-out var(--d) infinite;
+}
+
+.hero-paint-dot--gold  { background: var(--gold); }
+.hero-paint-dot--light { background: #FFD25A; }
+.hero-paint-dot--white { background: var(--white); }
+
+@keyframes paint-rise {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.6); }
+  15%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(-1 * var(--h))) rotate(90deg) scale(1); }
+}
+
+@keyframes render-float-body {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes render-float-arm {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-16px) rotate(-3deg); }
+}
+
+/* indicador de scroll, como na ref. 1 */
+.hero-scroll {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1rem, 2.5vw, 2.5rem);
+  bottom: clamp(4.5rem, 9vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 0;
+  /* azul escurecido só aqui, para o rótulo branco pequeno ler bem */
+  background: rgba(12, 45, 66, 0.28);
+  text-decoration: none;
+}
+
+.hero-scroll span {
+  writing-mode: vertical-rl;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.hero-scroll::after {
+  content: '';
+  width: 2px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--white);
+  animation: scroll-hint 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scroll-hint {
+  0%   { transform: scaleY(0); opacity: 1; }
+  60%  { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* borda de nuvem que leva o céu para a página branca, ref. 2 */
+.hero-wave {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: var(--wave-h);
+  fill: var(--cyan); /* mesma cor do bloco 01 de categorias, que vem logo abaixo */
+  pointer-events: none;
+}
+
+/* ── Showcase: faixas alternadas branco / ciano ── */
+.showcase {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.showcase--white {
+  background: var(--white);
+}
+
+.showcase--cyan {
+  background: var(--cyan);
+}
+
+.showcase-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.showcase-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.showcase-head h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
+  line-height: 1;
+}
+
+.showcase-head a {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.showcase--white .showcase-head a:hover {
+  color: var(--cyan-dark);
+}
+
+/* sobre ciano o ciano escuro some; o hover só engrossa o sublinhado */
+.showcase--cyan .showcase-head a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+/* cards brancos: borda navy fina + sombra suave */
+.thumb-tile,
+.keyart-tile {
+  display: block;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid rgba(12, 45, 66, 0.14);
+  box-shadow: 0 6px 18px rgba(12, 45, 66, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.showcase--cyan .keyart-tile {
+  border-color: rgba(12, 45, 66, 0.2);
+  box-shadow: 0 10px 24px rgba(12, 45, 66, 0.14);
+}
+
+.thumb-tile:hover,
+.keyart-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(12, 45, 66, 0.16);
+}
+
+.thumb-tile img,
+.keyart-tile img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 11px;
+}
+
+.thumb-tile--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: 22px;
+}
+
+.thumb-tile--lead img {
+  border-radius: 17px;
+}
+
+.keyart-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+/* ── Footer navy ── */
+.home-footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0 2.5rem;
+}
+
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.home .home-footer h2 {
+  color: var(--white);
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  max-width: 18ch;
+}
+
+.home-footer p {
+  margin-top: 1.1rem;
+  max-width: 48ch;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.home-contacts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2.25rem 0 4.5rem;
+}
+
+.home-footer small {
+  display: block;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(251, 254, 255, 0.15);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.home-footer small a {
+  color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.hero-actions {
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .home-nav {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
   }
 
-  .cc-about-wrap {
-    gap: 1.5rem;
+  .home-nav nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-nav ul {
+    gap: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .home-nav-cta {
+    margin-left: auto;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .hero-copy {
+    padding-block: 0;
+  }
+
+  .hero-render {
+    width: min(100%, 520px);
+    max-width: none;
+  }
+
+  .sunburst {
+    left: 50%;
+    top: 75%;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keyart-row {
+    grid-template-columns: 1fr;
   }
 }
 
+@media (max-width: 520px) {
+  .showcase-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunburst,
+  .hero-scroll::after,
+  .hero-render-body,
+  .hero-render-hand {
+    animation: none;
+  }
+
+  .hero-paint { display: none; }
+
+  .thumb-tile,
+  .keyart-tile,
+  .btn,
+  .home-nav-cta {
+    transition: none;
+  }
+}
+
+/* scroll suave para as âncoras da home (#categories, #contact) */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* ── Abertura do hero: uma sequência só, quando a página carrega ──
+   (começa depois da tela de skeleton sumir, ~0,35s) */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-word > span {
+  display: inline-block;
+  animation: hero-word-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.35s + var(--i) * 0.07s);
+}
+
+@keyframes hero-word-in {
+  from { translate: 0 105%; }
+  to   { translate: 0 0; }
+}
+
+.home-nav,
+.hero-intro,
+.hero-actions {
+  animation: hero-fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.home-nav     { animation-name: hero-fade-down; animation-delay: 0.3s; }
+.hero-intro   { animation-delay: 0.85s; }
+.hero-actions { animation-delay: 1s; }
+
+@keyframes hero-fade-up {
+  from { opacity: 0; translate: 0 20px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-fade-down {
+  from { opacity: 0; translate: 0 -14px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* o render sobe de dentro da nuvem */
+.hero-stage > * {
+  animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s both;
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; translate: 0 18%; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* o sunburst acende devagar, mantendo o giro (que usa rotate) */
+.sunburst {
+  animation: sunburst-spin 120s linear infinite, sunburst-in 1.6s ease 0.4s both;
+}
+
+@keyframes sunburst-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word > span,
+  .home-nav,
+  .hero-intro,
+  .hero-actions,
+  .hero-stage > *,
+  .sunburst {
+    animation: none;
+  }
+}

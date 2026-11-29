@@ -13,7 +13,7 @@
   gap: 1.2rem;
   font-size: 2rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -23,7 +23,7 @@
   display: block;
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #66a4db);
+  background: linear-gradient(90deg, transparent, #57ACC8);
   flex-shrink: 0;
 }
 
@@ -32,7 +32,7 @@
   display: block;
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, #66a4db, transparent);
+  background: linear-gradient(90deg, #57ACC8, transparent);
   flex-shrink: 0;
 }
 
@@ -85,12 +85,12 @@
   top: 10px;
   right: 10px;
   background: rgba(0, 0, 0, 0.55);
-  color: #66a4db;
+  color: #57ACC8;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid rgba(102, 164, 219, 0.45);
+  border: 1px solid rgba(87, 172, 200, 0.45);
   letter-spacing: 0.06em;
   z-index: 5;
   backdrop-filter: blur(4px);
@@ -103,7 +103,7 @@
   width: 100%;
   aspect-ratio: 3/2;
   border-radius: 14px;
-  border: 10px solid #66a4db;
+  border: 10px solid #57ACC8;
   overflow: hidden;
   background: #111;
 }
@@ -126,7 +126,7 @@
 .categories-section .cat-overlay {
   position: absolute;
   inset: -10px;                    /* ← importante: compensa a borda */
-  background: rgba(102, 164, 219, 0.92);
+  background: rgba(87, 172, 200, 0.92);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -161,7 +161,7 @@
 .cat-label {
   font-size: 2rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }

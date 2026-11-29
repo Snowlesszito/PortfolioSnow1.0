@@ -33,7 +33,7 @@ function BeforeAfter() {
 
         <div className="ba-arrow">
           <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 12 H40 M30 4 L40 12 L30 20" stroke="#66a4db" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M0 12 H40 M30 4 L40 12 L30 20" stroke="#57ACC8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span>process</span>
         </div>
@@ -49,7 +49,7 @@ function BeforeAfter() {
 
         <div className="ba-arrow">
           <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 12 H40 M30 4 L40 12 L30 20" stroke="#66a4db" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M0 12 H40 M30 4 L40 12 L30 20" stroke="#57ACC8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span>result</span>
         </div>

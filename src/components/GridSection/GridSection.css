@@ -9,7 +9,7 @@
 .grid-title {
   font-size: 1.4rem;
   font-weight: 400;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -39,7 +39,7 @@
 }
 
 .grid-item:hover {
-  border-color: #66a4db;
+  border-color: #57ACC8;
   transform: scale(1.02);
 }
 

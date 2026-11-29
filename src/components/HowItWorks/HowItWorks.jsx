@@ -4,7 +4,6 @@ import { loadDecorationAssets } from '../../services/decorations'
 import DiscordChat from '../DiscordChat/DiscordChat'
 
 const defaultStepImages = {
-  'outros/decoracoes/roblox.png': '',
   'outros/decoracoes/Etapa1.png': '',
   'outros/decoracoes/Etapa2.png': '',
   'outros/decoracoes/Etapa3.png': '',
@@ -48,7 +47,6 @@ const steps = [
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
   const [decorSrc, setDecorSrc] = useState(defaultStepImages)
-  const [robloxSrc, setRobloxSrc] = useState('')
   const timerRef = useRef(null)
 
   const resetTimer = () => {
@@ -66,14 +64,12 @@ export default function HowItWorks() {
   useEffect(() => {
     let active = true
     loadDecorationAssets([
-      'outros/decoracoes/roblox.png',
       'outros/decoracoes/Etapa1.png',
       'outros/decoracoes/Etapa2.png',
       'outros/decoracoes/Etapa3.png',
       'outros/decoracoes/grande.png',
     ]).then(result => {
       if (!active) return
-      setRobloxSrc(result['outros/decoracoes/roblox.png'] || '')
       setDecorSrc(result)
     }).catch(() => {})
     return () => { active = false }
@@ -87,7 +83,6 @@ export default function HowItWorks() {
 
   return (
     <section className="hiw-section">
-      {robloxSrc && <img src={robloxSrc} alt="" className="hiw-render-left" aria-hidden="true" />}
       <h2 className="hiw-title">How it works</h2>
       <p className="hiw-subtitle">Simple, transparent and collaborative from start to finish.</p>
 

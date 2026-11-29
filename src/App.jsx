@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home/Home'
 import ThumbnailsPage from './pages/ThumbnailsPage/ThumbnailsPage.jsx'
@@ -6,10 +6,26 @@ import KeyArtsPage from './pages/KeyArtsPage/KeyArtsPage'
 import PromocionalPage from './pages/PromocionalPage/PromocionalPage'
 import ProfilePage from './pages/ProfilePage/Profile'
 import TosPage from './pages/TosPage/TosPage'
-import AdminPage from './pages/AdminPage/AdminPage'
-import AdminLoginPage from './pages/AdminLoginPage/AdminLoginPage'
-import RequireAuth from './components/RequireAuth/RequireAuth'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
+import './App.css'
+import useRouteSeo from './seo/useRouteSeo'
+
+// Admin e login só são baixados quando alguém acessa essas rotas
+// (tira o painel, as finanças e o login do Firebase do pacote dos visitantes).
+const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage'))
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage/AdminLoginPage'))
+const RequireAuth = lazy(() => import('./components/RequireAuth/RequireAuth'))
+
+function AdminFallback() {
+  return (
+    <div className="auth-skeleton" aria-busy="true" aria-label="Loading">
+      <div className="skeleton auth-skeleton-bar" />
+      <div className="auth-skeleton-grid">
+        {Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton auth-skeleton-card" />)}
+      </div>
+    </div>
+  )
+}
 
 function ScrollToTop() {
   const location = useLocation()
@@ -23,6 +39,9 @@ function ScrollToTop() {
 }
 
 function App() {
+  // título, descrição e canonical certos ao navegar sem recarregar
+  useRouteSeo()
+
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
@@ -49,13 +68,6 @@ function App() {
 
   return (
     <>
-      <div className="aurora-bg">
-        <div className="aurora-blob aurora-blob-1" />
-        <div className="aurora-blob aurora-blob-2" />
-        <div className="aurora-blob aurora-blob-3" />
-        <div className="aurora-blob aurora-blob-4" />
-      </div>
-
       <ScrollToTop />
 
       <Routes>
@@ -65,8 +77,8 @@ function App() {
         <Route path="/promocional" element={<PromocionalPage />} />
         <Route path="/tos" element={<TosPage />} />
         <Route path="/profiles" element={<ProfilePage />} />
-        <Route path="/bagunça-a7k9x/login" element={<AdminLoginPage />} />
-        <Route path="/bagunça-a7k9x" element={<RequireAuth><AdminPage /></RequireAuth>} />
+        <Route path="/bagunça-a7k9x/login" element={<Suspense fallback={<AdminFallback />}><AdminLoginPage /></Suspense>} />
+        <Route path="/bagunça-a7k9x" element={<Suspense fallback={<AdminFallback />}><RequireAuth><AdminPage /></RequireAuth></Suspense>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

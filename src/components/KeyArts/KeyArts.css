@@ -9,7 +9,7 @@
 .ka-title {
   font-size: 1.4rem;
   font-weight: 400;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -28,7 +28,7 @@
   max-width: 900px;
   aspect-ratio: 16/9;
   border-radius: 8px;
-  border: 2px solid #66a4db;
+  border: 2px solid #57ACC8;
   overflow: hidden;
   background: #111;
 }
@@ -45,7 +45,7 @@
   bottom: 10px;
   right: 14px;
   background: rgba(0,0,0,0.6);
-  color: #66a4db;
+  color: #57ACC8;
   font-size: 0.85rem;
   padding: 3px 10px;
   border-radius: 4px;
@@ -54,8 +54,8 @@
 
 .ka-btn {
   background: transparent;
-  border: 2px solid #66a4db;
-  color: #66a4db;
+  border: 2px solid #57ACC8;
+  color: #57ACC8;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -66,7 +66,7 @@
 }
 
 .ka-btn:hover {
-  background: #66a4db;
+  background: #57ACC8;
   color: #000;
 }
 

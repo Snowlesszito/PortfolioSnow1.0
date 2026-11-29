@@ -1,0 +1,170 @@
+/* ── Worked with: faixa azul, texto branco, cards brancos blocky ── */
+.ww-section {
+  --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  background: var(--cyan);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.ww-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.ww-head {
+  margin-bottom: 2.25rem;
+}
+
+.ww-section .ww-head h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.ww-section .ww-head p {
+  margin-top: 0.9rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.ww-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.ww-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.1rem;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.ww-section .ww-channel {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--navy);
+}
+
+/* .ww-card na frente: ganha do .skel-img genérico do App.css */
+.ww-card .ww-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--navy);
+  overflow: hidden;
+}
+
+.ww-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ww-avatar--initial {
+  display: grid;
+  place-items: center;
+  background: var(--cyan);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.ww-channel-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ww-section .ww-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ww-section .ww-channel:hover .ww-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.ww-section .ww-subs {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.ww-thumbs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ww-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--navy);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.ww-thumb:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.ww-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ww-section .ww-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.ww-tag {
+  padding: 0.15rem 0.55rem;
+  border: 2px solid var(--navy);
+}
+
+.ww-section :focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .ww-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .ww-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-thumb { transition: none; }
+}

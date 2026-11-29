@@ -8,9 +8,13 @@ const __dir = dirname(fileURLToPath(import.meta.url))
 const root = join(__dir, '..')
 
 const profilePath = join(root, 'public/site-assets/profile/Perfil-About.png')
-const profileSrc = existsSync(profilePath)
-  ? `data:image/png;base64,${readFileSync(profilePath).toString('base64')}`
-  : null
+// o arquivo pode ser JPEG mesmo com extensão .png: detecta pelo conteúdo
+function toDataUri(path) {
+  const buf = readFileSync(path)
+  const mime = buf[0] === 0xff && buf[1] === 0xd8 ? 'image/jpeg' : 'image/png'
+  return `data:${mime};base64,${buf.toString('base64')}`
+}
+const profileSrc = existsSync(profilePath) ? toDataUri(profilePath) : null
 
 const fontPaths = process.platform === 'win32'
   ? ['C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/segoeuib.ttf']
@@ -38,14 +42,14 @@ if (aboutBio) {
   if (aMatch) ogTagline = aMatch[1].trim()
   else ogTagline = (aboutBio.split('.').map(s => s.trim()).find(s => /thumbmaker|keyartist|thumbnail|thumbnails/i.test(s)) || aboutBio.split('.')[0]).trim()
 }
-if (!ogTagline) ogTagline = 'Minecraft & Roblox thumbmaker and keyartist'
+if (!ogTagline) ogTagline = 'Minecraft thumbmaker and keyartist'
 
 function el(tag, props, ...children) {
   return { type: tag, props: { ...props, children: children.length === 1 ? children[0] : children.flat() } }
 }
 
 const stats = [
-  { num: '+2',  label: 'YEARS OF\nEXPERIENCE' },
+  { num: '+3',  label: 'YEARS OF\nEXPERIENCE' },
   { num: '+40', label: 'COMPLETED\nARTWORKS' },
   { num: '+13', label: 'SATISFIED\nCLIENTS' },
 ]

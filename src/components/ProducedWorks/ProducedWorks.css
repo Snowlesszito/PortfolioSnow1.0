@@ -10,7 +10,7 @@
 .pw-title {
   font-size: 1.4rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -27,7 +27,7 @@
   aspect-ratio: 16/9;
   overflow: hidden;
   border-radius: 6px;
-  border: 2px solid #66a4db;
+  border: 2px solid #57ACC8;
   background: #111;
   cursor: pointer;
   transition: border-color 0.2s, transform 0.2s;
@@ -82,7 +82,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #66a4db;
+  background: #57ACC8;
   border: none;
   color: #000;
   font-size: 1rem;
@@ -101,8 +101,8 @@
   margin-top: 1rem;
   padding: 0.75rem 2.5rem;
   background: transparent;
-  border: 1px solid #66a4db;
-  color: #66a4db;
+  border: 1px solid #57ACC8;
+  color: #57ACC8;
   font-size: 0.95rem;
   letter-spacing: 0.1em;
   border-radius: 4px;
@@ -111,7 +111,7 @@
 }
 
 .pw-load-more:hover {
-  background: #66a4db;
+  background: #57ACC8;
   color: #000;
 }
 

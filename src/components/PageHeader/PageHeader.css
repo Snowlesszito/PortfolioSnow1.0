@@ -1,0 +1,111 @@
+/* ── Cabeçalho das páginas internas (mesmo tema do hero) ── */
+.ph {
+  --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  --wave-h: clamp(40px, 6vw, 90px);
+  position: relative;
+  background-color: var(--cyan);
+  background-image:
+    radial-gradient(120% 80% at 70% 0%, rgba(251, 254, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #5FB1CC 0%, var(--cyan) 70%);
+  color: var(--white);
+  padding-bottom: calc(var(--wave-h) + 1.5rem);
+  overflow: hidden;
+}
+
+.ph-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem clamp(1.25rem, 4vw, 4rem);
+}
+
+.ph-logo {
+  display: block;
+  line-height: 0;
+}
+
+.ph-logo img {
+  height: clamp(36px, 4vw, 52px);
+  width: auto;
+}
+
+/* secundário sobre o azul: borda branca, texto branco */
+.ph .ph-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border: 2px solid var(--white);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: var(--on-blue-shadow);
+  box-shadow: 3px 3px 0 var(--navy);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.ph .ph-back:hover {
+  background: var(--white);
+  color: var(--navy);
+  text-shadow: none;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+
+.ph-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 4vw, 4rem) 0;
+}
+
+.ph .ph-title {
+  font-size: clamp(3rem, min(9vw, 13vh), 8rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 2px 0 rgba(12, 45, 66, 0.12);
+}
+
+.ph .ph-subtitle {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.ph-wave {
+  position: absolute;
+  left: 0;
+  /* bottom 0 (não -1px): o overflow do cabeçalho cortaria o pixel e deixaria uma linha azul */
+  bottom: 0;
+  width: 100%;
+  height: var(--wave-h);
+  fill: var(--white);
+  pointer-events: none;
+}
+
+/* cobre a sobra de subpixel na base da onda (evita a linha azul fina) */
+.ph::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--white);
+}
+
+.ph :focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph .ph-back { transition: none; }
+}

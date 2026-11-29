@@ -1,0 +1,109 @@
+/* ── Painel de comissões: faixa branca entre as categorias (navy) e o rodapé (navy) ── */
+.cp-section {
+  background: var(--white);
+  color: var(--navy);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.cp-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.cp-section h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* selo de status: bloco reto com sombra dura */
+.cp-section .cp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.1rem;
+  border: 2px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+  background: var(--white);
+}
+
+.cp-badge-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--navy);
+}
+
+.cp-badge--open .cp-badge-dot    { background: var(--gold); }
+.cp-badge--limited .cp-badge-dot { background: var(--cyan); }
+.cp-badge--closed .cp-badge-dot  { background: transparent; }
+
+.cp-badge-skel {
+  display: inline-block;
+  width: 220px;
+  height: 48px;
+}
+
+.cp-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.cp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.cp-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+
+.cp-number-skel {
+  display: block;
+  width: 60%;
+  height: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.cp-section .cp-label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+@media (max-width: 900px) {
+  .cp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .cp-grid {
+    grid-template-columns: 1fr;
+  }
+}

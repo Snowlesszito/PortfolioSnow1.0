@@ -1,5 +1,6 @@
-import { useNavigate } from 'react-router-dom'
 import './TosPage.css'
+import PageHeader from '../../components/PageHeader/PageHeader'
+import Reveal from '../../components/Reveal/Reveal'
 
 const sections = [
   {
@@ -101,45 +102,45 @@ const sections = [
 ]
 
 function TosPage() {
-  const navigate = useNavigate()
-
   return (
     <div className="tos-page">
-      <button className="tos-back" onClick={() => navigate('/')}>Back</button>
-      <h1 className="tos-title">Terms of Service</h1>
-      <p className="tos-subtitle">Please read carefully before placing an order.</p>
+      <PageHeader title="Terms of Service" subtitle="Please read carefully before placing an order." />
 
-      <div className="tos-sections">
-        {sections.map((section, i) => {
-          const name = section.title.split(' — ')[1] || section.title
-          return (
-            <div key={i} className="tos-section">
-              <h2 className="tos-section-title">
-                <span className="tos-num">{String(i + 1).padStart(2, '0')}</span>
-                {name}
-              </h2>
-              <ul className="tos-list">
-                {section.items.map((item, j) => (
-                  <li key={j}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )
-        })}
-      </div>
+      <main className="tos-main">
+        <ol className="tos-sections">
+          {sections.map((section, i) => {
+            const name = section.title.split(' — ')[1] || section.title
+            return (
+              <Reveal as="li" key={i} className="tos-section" delay={Math.min(i, 2) * 80}>
+                <h2 className="tos-section-title">
+                  <span className="tos-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {name}
+                </h2>
+                <ul className="tos-list">
+                  {section.items.map((item, j) => (
+                    <li key={j}>{item}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            )
+          })}
+        </ol>
+      </main>
 
-      <div className="tos-sign">
-        <p>Ready to commission?</p>
-        <div className="tos-sign-buttons">
-          <a href="https://forms.gle/xEzpdD53bQWxVXAE6" target="_blank" rel="noreferrer" className="tos-btn">
-            Sign Agreement (PT-BR)
-          </a>
-          <a href="https://forms.gle/NTSsAXuvMmpjzW1z6" target="_blank" rel="noreferrer" className="tos-btn">
-            Sign Agreement (EN)
-          </a>
-           <button className="tos-back" onClick={() => navigate('/')}>Back</button>
+      <section className="tos-sign" aria-labelledby="tos-sign-title">
+        <div className="tos-sign-inner">
+          <Reveal as="h2" variant="text" id="tos-sign-title">Ready to commission?</Reveal>
+          <p>Sign the agreement in your language to place your order.</p>
+          <div className="tos-sign-buttons">
+            <a href="https://forms.gle/NTSsAXuvMmpjzW1z6" target="_blank" rel="noreferrer" className="tos-btn tos-btn--primary">
+              Sign agreement (EN)
+            </a>
+            <a href="https://forms.gle/xEzpdD53bQWxVXAE6" target="_blank" rel="noreferrer" className="tos-btn tos-btn--secondary">
+              Sign agreement (PT-BR)
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

@@ -50,7 +50,7 @@ function About() {
           <div className="about-text">
             <h2 className="about-name">Snowless</h2>
             <p className="about-bio">
-              Hey! I'm Snowless! A Minecraft & Roblox thumbmaker and keyartist with over 2 years of
+              Hey! I'm Snowless! A Minecraft thumbmaker and keyartist with 3 years of
               experience. I create high-quality thumbnails, key art, banners and profile pictures
               that make your content stand out. Whether you're a small creator or a Marketplace
               developer, I'm here to bring your vision to life.

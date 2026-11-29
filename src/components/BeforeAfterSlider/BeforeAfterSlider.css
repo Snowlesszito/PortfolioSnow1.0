@@ -1,0 +1,186 @@
+/* ── Antes/depois: faixa azul entre as categorias (navy) e o painel (branco) ── */
+.bas-section {
+  --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  background: var(--cyan);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.bas-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  /* arte vertical: texto à esquerda, quadro à direita */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.bas-head {
+  margin-bottom: 0;
+}
+
+.bas-section .bas-head h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.bas-section .bas-head p {
+  margin-top: 0.9rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.bas-frame {
+  position: relative;
+  width: 100%;
+  max-width: min(560px, calc(78vh * 0.8)); /* cabe inteiro na tela */
+  justify-self: center;
+  aspect-ratio: 16 / 9; /* sobrescrito pelo ASPECT do componente */
+  border: 3px solid var(--navy);
+  box-shadow: 10px 10px 0 var(--navy);
+  background: var(--white);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.bas-skeleton {
+  position: absolute;
+  inset: 0;
+}
+
+.bas-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bas-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bas-layer--before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* placeholders enquanto as imagens não chegam */
+.bas-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+}
+
+/* cada rótulo fica no seu lado, longe do puxador do meio */
+.bas-placeholder--before { justify-content: flex-start; }
+.bas-placeholder--after  { justify-content: flex-end; }
+
+.bas-placeholder span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  text-transform: uppercase;
+  color: var(--navy);
+  opacity: 0.55;
+}
+
+.bas-placeholder--before {
+  background:
+    repeating-linear-gradient(45deg, rgba(12, 45, 66, 0.06) 0 16px, transparent 16px 32px),
+    #D5E8EF;
+}
+
+.bas-placeholder--after {
+  background: var(--white);
+}
+
+/* rótulos nos cantos */
+.bas-tag {
+  position: absolute;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--navy);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.bas-section .bas-tag--before { left: 1rem; background: var(--white); color: var(--navy); }
+.bas-section .bas-tag--after  { right: 1rem; background: var(--navy); color: var(--white); }
+
+/* puxador */
+.bas-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 3;
+  width: 4px;
+  translate: -50% 0;
+  background: var(--navy);
+  pointer-events: none;
+}
+
+.bas-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  transition: scale 0.15s;
+}
+
+.bas-knob svg {
+  width: 26px;
+  height: auto;
+  fill: var(--navy);
+}
+
+.bas-range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.bas-frame:hover .bas-knob,
+.bas-range:focus-visible ~ .bas-handle .bas-knob {
+  scale: 1.1;
+}
+
+/* foco do teclado: contorno em volta do quadro */
+.bas-frame:has(.bas-range:focus-visible) {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bas-knob { transition: none; }
+}
+
+@media (max-width: 820px) {
+  .bas-inner {
+    grid-template-columns: 1fr;
+  }
+}

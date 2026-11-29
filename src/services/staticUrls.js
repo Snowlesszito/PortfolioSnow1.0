@@ -21,20 +21,6 @@ export const STATIC_GALLERY_URLS = {
       'T19.jpg': 'https://i.postimg.cc/LshPfxgs/T19.jpg',
       'T20.jpg': 'https://i.postimg.cc/MGXBR9fn/T20.jpg',
     },
-    roblox: {
-      'T1.jpg': 'https://i.postimg.cc/Kjh36Fqr/T1.jpg',
-      'T2.jpg': 'https://i.postimg.cc/GtnTWr7P/T2.jpg',
-      'T3.jpg': 'https://i.postimg.cc/sxCGky64/T3.jpg',
-      'T4.jpg': 'https://i.postimg.cc/D0349Fjc/T4.jpg',
-      'T5.jpg': 'https://i.postimg.cc/T1v5zG74/T5.jpg',
-      'T6.jpg': 'https://i.postimg.cc/Rh1J98yp/T6.jpg',
-      'T7.jpg': 'https://i.postimg.cc/Hn08HKRR/T7.jpg',
-      'T8.jpg': 'https://i.postimg.cc/ZnPvZg2g/T8.jpg',
-      'T9.jpg': 'https://i.postimg.cc/br0S8MWK/T9.jpg',
-      'T10.png': 'https://i.postimg.cc/ZY6drBny/T10.png',
-      'T11.jpg': 'https://i.postimg.cc/MZ1QyMH0/T11.jpg',
-      'T12.jpg': 'https://i.postimg.cc/Wp0kMFzM/T12.jpg',
-    },
   },
   keyarts: {
     minecraft: {
@@ -42,7 +28,6 @@ export const STATIC_GALLERY_URLS = {
       'Key2.jpg': 'https://i.postimg.cc/TwCBSYY9/Key2.jpg',
       'Key3.jpg': 'https://i.postimg.cc/xCtB7TT3/Key3.jpg',
     },
-    roblox: {},
   },
   promocional: {
     minecraft: {
@@ -60,7 +45,6 @@ export const STATIC_GALLERY_URLS = {
       'Promo12.jpg': 'https://i.postimg.cc/7YCjs48k/Promo12.jpg',
       'Promo13.jpg': 'https://i.postimg.cc/9F4s8252/Promo13.jpg',
     },
-    roblox: {},
   },
   profiles: {
     minecraft: {
@@ -68,12 +52,10 @@ export const STATIC_GALLERY_URLS = {
       'Profile2.jpg': 'https://i.postimg.cc/mrSnz2MR/Profile2.jpg',
       'profile3.jpg': 'https://i.postimg.cc/pdBShX8v/profile3.jpg',
     },
-    roblox: {},
   },
 }
 
 export const STATIC_DECORATION_URLS = {
-  'outros/decoracoes/roblox.png': `${import.meta.env.BASE_URL}site-assets/decorations/roblox.png`,
   'outros/decoracoes/sentado.png': `${import.meta.env.BASE_URL}site-assets/decorations/sentado.png`,
   'outros/decoracoes/Perfil_About.png': `${import.meta.env.BASE_URL}site-assets/profile/Perfil-About.png`,
   'outros/decoracoes/Etapa1.png': `${import.meta.env.BASE_URL}site-assets/decorations/Etapa1.png`,

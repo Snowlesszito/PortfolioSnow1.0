@@ -2,7 +2,7 @@
  * gallery.js — sistema unificado de galeria
  *
  * Estrutura no Firestore:
- *   galleries/{category}  →  { platforms: { minecraft: [...], roblox: [...] } }
+ *   galleries/{category}  →  { platforms: { minecraft: [...] } }  (dados antigos de roblox no Firestore são ignorados)
  *
  * Cada item salvo tem a forma:  { id, url, label }
  *
@@ -15,7 +15,7 @@ import { db } from '../firebase'
 import { STATIC_GALLERY_URLS } from './staticUrls'
 
 export const GALLERY_CATEGORIES = ['thumbnails', 'keyarts', 'promocional', 'profiles']
-export const GALLERY_PLATFORMS   = ['minecraft', 'roblox']
+export const GALLERY_PLATFORMS   = ['minecraft']
 
 // ─── helpers estáticos ────────────────────────────────────────────────────────
 

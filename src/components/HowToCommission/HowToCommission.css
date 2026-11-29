@@ -1,0 +1,109 @@
+/* ── Como encomendar: faixa azul entre as Reviews (branco) e o rodapé (navy) ── */
+.htc-section {
+  --on-blue-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  background: var(--cyan);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.htc-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.htc-head { margin-bottom: 2.25rem; }
+
+.htc-section .htc-head h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.htc-section .htc-head p {
+  margin-top: 0.9rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  color: var(--white);
+  text-shadow: var(--on-blue-shadow);
+}
+
+.htc-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.htc-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.htc-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+
+.htc-section .htc-step h3 {
+  margin-top: 0.4rem;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.htc-section .htc-step p {
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--navy);
+}
+
+.htc-section .htc-link {
+  display: inline-flex;
+  margin-top: 2rem;
+  padding: 0.9rem 1.4rem;
+  border: 2px solid var(--white);
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+  text-shadow: var(--on-blue-shadow);
+  box-shadow: 3px 3px 0 var(--navy);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.htc-section .htc-link:hover {
+  background: var(--white);
+  color: var(--navy);
+  text-shadow: none;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+
+.htc-section .htc-link:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .htc-steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htc-section .htc-link { transition: none; }
+}

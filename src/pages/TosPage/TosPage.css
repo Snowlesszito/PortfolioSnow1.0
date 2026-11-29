@@ -1,221 +1,156 @@
+/* ── Terms of Service: mesmo tema da home ──
+   cabeçalho azul (PageHeader), cláusulas em cards brancos blocky,
+   faixa navy no fim com o único botão dourado da tela. */
 .tos-page {
   min-height: 100vh;
-  padding: 3rem 4rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  max-width: 900px;
+  background: var(--white);
+  color: var(--navy);
+}
+
+.tos-main {
+  max-width: 980px;
   margin: 0 auto;
-}
-
-.tos-back {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(102, 164, 219, 0.07);
-  border: 1px solid rgba(102, 164, 219, 0.22);
-  color: #66a4db;
-  padding: 0.4rem 1rem 0.4rem 0.75rem;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: background 0.22s, border-color 0.22s, transform 0.22s, box-shadow 0.22s;
-}
-
-.tos-back:hover {
-  background: rgba(102, 164, 219, 0.15);
-  border-color: rgba(102, 164, 219, 0.5);
-  transform: translateX(-4px);
-  box-shadow: 0 2px 12px rgba(102, 164, 219, 0.15);
-}
-
-.tos-title {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #66a4db;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.tos-title::before {
-  content: '';
-  display: block;
-  width: 50px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #66a4db);
-  flex-shrink: 0;
-}
-
-.tos-title::after {
-  content: '';
-  display: block;
-  width: 50px;
-  height: 2px;
-  background: linear-gradient(90deg, #66a4db, transparent);
-  flex-shrink: 0;
-}
-
-.tos-subtitle {
-  color: #888;
-  font-size: 0.95rem;
-  text-align: center;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
 }
 
 .tos-sections {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .tos-section {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(102, 164, 219, 0.15);
-  border-radius: 14px;
-  padding: 1.35rem 1.6rem;
-  transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
 }
 
-.tos-section:hover {
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 24px rgba(102, 164, 219, 0.09);
-  border-color: rgba(102, 164, 219, 0.28);
-}
-
-.tos-section-title {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #1a2a4a;
-  margin-bottom: 1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.tos-page .tos-section-title {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.85rem;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--navy);
 }
 
+/* número da cláusula num bloco dourado (dourado como forma; o texto é navy) */
 .tos-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  height: 24px;
-  padding: 0 0.5rem;
-  border-radius: 6px;
-  background: rgba(102, 164, 219, 0.1);
-  border: 1px solid rgba(102, 164, 219, 0.28);
-  font-size: 0.68rem;
-  font-weight: 900;
-  color: #66a4db;
-  letter-spacing: 0.05em;
-  flex-shrink: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+  font-size: 1rem;
+  color: var(--navy);
 }
 
 .tos-list {
   list-style: none;
+  margin-top: 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
-.tos-list li {
-  color: #4a5568;
-  font-size: 0.9rem;
-  line-height: 1.75;
-  padding-left: 1.2rem;
+.tos-page .tos-list li {
   position: relative;
-}
-
-.tos-list li::before {
-  content: '·';
-  position: absolute;
-  left: 0.3rem;
-  color: #66a4db;
-  font-weight: 900;
-  font-size: 1.1rem;
+  padding-left: 1.4rem;
+  font-size: 1.02rem;
+  font-weight: 500;
   line-height: 1.55;
+  color: var(--navy);
 }
 
+/* marcador quadradinho azul */
+.tos-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border: 1.5px solid var(--navy);
+}
+
+/* ── Faixa final para assinar ── */
 .tos-sign {
-  margin-top: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  text-align: center;
-  width: 100%;
-  padding: 2rem 2.5rem;
-  background: rgba(102, 164, 219, 0.04);
-  border: 1.5px solid rgba(102, 164, 219, 0.18);
-  border-radius: 18px;
+  background: var(--navy);
+  color: var(--white);
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-.tos-sign p {
-  color: #1a2a4a;
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.tos-sign-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.tos-page .tos-sign h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.tos-page .tos-sign p {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--white);
+  opacity: 0.9;
 }
 
 .tos-sign-buttons {
+  margin-top: 2rem;
   display: flex;
-  gap: 0.85rem;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+  gap: 0.85rem;
 }
 
 .tos-btn {
-  padding: 0.8rem 2rem;
-  background: transparent;
-  border: 1.5px solid #66a4db;
-  color: #66a4db;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  padding: 0.95rem 1.6rem;
+  border: 2px solid var(--navy);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
 }
 
-.tos-btn:hover {
-  background: #66a4db;
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(102, 164, 219, 0.3);
-  transform: translateY(-2px);
+.tos-page .tos-btn--primary {
+  background: linear-gradient(180deg, #FFD25A, var(--gold));
+  color: var(--navy);
+  box-shadow: 4px 4px 0 var(--cyan);
 }
 
-@media (max-width: 600px) {
-  .tos-page {
-    padding: 2rem 1.2rem;
-  }
+.tos-page .tos-btn--primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--cyan);
+}
 
-  .tos-sign {
-    padding: 1.5rem 1.2rem;
-  }
+.tos-page .tos-btn--secondary {
+  border-color: var(--white);
+  color: var(--white);
+}
 
-  .tos-title {
-    font-size: 1.5rem;
-    letter-spacing: 0.06em;
-    gap: 0.6rem;
-  }
+.tos-page .tos-btn--secondary:hover {
+  background: var(--white);
+  color: var(--navy);
+}
 
-  .tos-title::before,
-  .tos-title::after {
-    width: 28px;
-  }
+.tos-btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tos-btn { transition: none; }
 }

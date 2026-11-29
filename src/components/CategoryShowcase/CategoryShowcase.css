@@ -1,0 +1,405 @@
+/* ── Categorias: 3 blocos em tela cheia, fundo muda com o scroll ──
+   O tema vem do bloco ativo (classe .cat-theme-*), e tudo dentro da
+   seção lê dessas variáveis, então o bloco vizinho que aparece na
+   borda da tela também fica legível durante a transição. */
+
+.cat-showcase {
+  /* azul: texto branco (ref. Marke), navy só em bordas e sombras duras */
+  --bg: var(--cyan);
+  --ink: var(--white);
+  --ink-shadow: 0 1px 2px rgba(12, 45, 66, 0.25);
+  --num: var(--white);
+  --num-shadow: var(--navy);
+  --edge: var(--navy);
+  --shadow: var(--navy);
+  --focus: var(--navy);
+
+  position: relative;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.cat-theme-white {
+  --bg: var(--white);
+  --ink: var(--navy);
+  --ink-shadow: none;
+  --num: var(--navy);
+  --num-shadow: var(--cyan);
+}
+
+.cat-theme-navy {
+  --bg: var(--navy);
+  --ink: var(--white);
+  --ink-shadow: none;
+  --num: var(--gold);
+  --num-shadow: var(--cyan);
+  --edge: var(--gold);
+  --shadow: var(--cyan);
+  --focus: var(--white);
+}
+
+/* ── Bloco ── */
+.cat-block {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-inline: max(clamp(1.25rem, 5vw, 6rem), calc((100% - 1500px) / 2));
+  padding-right: max(clamp(3.5rem, 6vw, 7rem), calc((100% - 1500px) / 2));
+  overflow: clip;
+}
+
+.cat-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.cat-number {
+  display: block;
+  width: clamp(96px, 10vw, 150px);
+  height: auto;
+}
+
+.cat-number-face {
+  fill: var(--num);
+  transition: fill 0.6s ease;
+}
+
+.cat-number-shadow {
+  fill: var(--num-shadow);
+  transition: fill 0.6s ease;
+}
+
+.cat-showcase .cat-counter {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  text-shadow: var(--ink-shadow);
+}
+
+.cat-showcase .cat-title {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.4vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 100;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: var(--ink-shadow);
+  transition: color 0.6s ease;
+}
+
+/* palavra mais longa: um degrau menor para não invadir as artes */
+.cat-showcase .cat-block--promotional .cat-title {
+  font-size: clamp(2.4rem, 4.2vw, 5rem); /* cabe na coluna de 1100px a 1920px */
+}
+
+.cat-showcase .cat-subtitle {
+  margin-top: 1.25rem;
+  max-width: 30ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  text-shadow: var(--ink-shadow);
+}
+
+/* ── Botão blocky (único dourado da tela) ── */
+.cat-showcase .cat-btn {
+  margin-top: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.8rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--navy);
+  background: linear-gradient(180deg, #FFD25A, var(--gold));
+  border: 2px solid var(--navy);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* hover blocky: sobe e a sombra dura cresce, sem brilho */
+.cat-showcase .cat-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.cat-showcase .cat-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.cat-showcase .cat-btn:focus-visible,
+.cat-showcase .cat-dots button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+/* ── Palco com as 3 artes ── */
+.cat-stage {
+  position: relative;
+  width: 100%;
+}
+
+.cat-block--thumbnail .cat-stage { aspect-ratio: 6 / 5; }
+.cat-block--keyart .cat-stage    { aspect-ratio: 1 / 0.95; }
+.cat-block--promotional .cat-stage { aspect-ratio: 1 / 0.9; }
+
+/* key art e promotional ganham mais espaço para as artes */
+.cat-block--keyart,
+.cat-block--promotional {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+.cat-block--profile .cat-stage   { aspect-ratio: 1 / 1; }
+
+.cat-art {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 5px solid var(--edge);
+  box-shadow: 12px 12px 0 var(--shadow);
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.cat-block.is-seen .cat-art {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cat-block.is-seen .cat-art--2 { transition-delay: 0.12s; }
+.cat-block.is-seen .cat-art--3 { transition-delay: 0.24s; }
+
+.cat-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+/* fade leve entre as artes de cada moldura (só depois de carregar) */
+.cat-art img.is-current.is-loaded {
+  opacity: 1;
+}
+
+.cat-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cat-fill-white { background: var(--white); }
+.cat-fill-cyan  { background: var(--cyan); }
+.cat-fill-gold  { background: var(--gold); }
+.cat-fill-navy  { background: var(--navy); }
+
+.cat-placeholder {
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  opacity: 0.55;
+}
+
+.cat-fill-navy .cat-placeholder {
+  color: var(--white);
+}
+
+/* Thumbnail: 16:9 */
+.cat-block--thumbnail .cat-art { aspect-ratio: 16 / 9; }
+.cat-block--thumbnail .cat-art--1 { width: 64%; top: 4%;  right: 6%; }
+.cat-block--thumbnail .cat-art--2 { width: 36%; top: 50%; left: 0;   z-index: 2; }
+.cat-block--thumbnail .cat-art--3 { width: 54%; top: 56%; right: 0;  z-index: 3; }
+
+/* Key art: 16:9 grandes (as key arts reais são horizontais) */
+.cat-block--keyart .cat-art { aspect-ratio: 16 / 9; }
+.cat-block--keyart .cat-art--1 { width: 72%; top: 0;   left: 0; }
+.cat-block--keyart .cat-art--2 { width: 58%; top: 33%; right: 0; z-index: 2; }
+.cat-block--keyart .cat-art--3 { width: 52%; top: 62%; left: 6%; z-index: 3; }
+
+/* Promotional: uma arte bem grande + duas menores */
+.cat-block--promotional .cat-art { aspect-ratio: 16 / 9; }
+.cat-block--promotional .cat-art--1 { width: 84%; top: 0;   left: 0; }
+.cat-block--promotional .cat-art--2 { width: 44%; top: 44%; right: 0; z-index: 2; }
+.cat-block--promotional .cat-art--3 { width: 40%; top: 64%; left: 10%; z-index: 3; }
+
+/* Perfil: quadrado */
+.cat-block--profile .cat-art { aspect-ratio: 1; }
+.cat-block--profile .cat-art--1 { width: 38%; top: 0;   left: 10%; }
+.cat-block--profile .cat-art--2 { width: 38%; top: 18%; left: 54%; z-index: 2; }
+.cat-block--profile .cat-art--3 { width: 38%; top: 54%; left: 28%; z-index: 3; }
+
+/* ── Pontos de navegação ── */
+.cat-dots {
+  position: fixed;
+  z-index: 20;
+  right: clamp(0.9rem, 2vw, 2rem);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cat-dots.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cat-dots button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.6s;
+}
+
+.cat-dots button:hover {
+  background: rgba(245, 184, 46, 0.4);
+}
+
+.cat-dots button.is-active {
+  background: var(--gold);
+}
+
+/* ── Celular: artes empilham ── */
+@media (max-width: 900px) {
+  .cat-block,
+  .cat-block--keyart,
+  .cat-block--promotional {
+    grid-template-columns: 1fr;
+    padding-right: clamp(1.25rem, 5vw, 6rem);
+  }
+
+  .cat-block .cat-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 12px 0;
+  }
+
+  .cat-block .cat-art {
+    position: relative;
+    inset: auto;
+  }
+
+  .cat-block .cat-art + .cat-art {
+    margin-top: -6%;
+  }
+
+  .cat-block .cat-art:nth-child(odd)  { align-self: flex-start; }
+  .cat-block .cat-art:nth-child(even) { align-self: flex-end; }
+
+  .cat-block--thumbnail .cat-art { width: 82%; }
+  .cat-block--keyart .cat-art    { width: 90%; }
+  .cat-block--promotional .cat-art { width: 90%; }
+  .cat-block--profile .cat-art   { width: 60%; }
+
+  .cat-dots {
+    display: none;
+  }
+}
+
+/* ── Entrada do texto de cada bloco (junto com as artes) ──
+   número pixelado "carimba", depois contador, título (de trás da máscara),
+   subtítulo e botão, em sequência */
+/* .cat-showcase na frente para ganhar das transições próprias do título e do botão */
+.cat-showcase .cat-copy > * {
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    clip-path 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.6s ease,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.cat-block:not(.is-seen) .cat-copy > * {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+.cat-block:not(.is-seen) .cat-number {
+  scale: 0.6;
+  translate: 0 0;
+}
+
+.cat-showcase .cat-title {
+  /* folga larga à direita para a máscara nunca cortar a última letra */
+  clip-path: inset(-0.2em -1em -0.3em -0.2em);
+}
+
+.cat-showcase .cat-block:not(.is-seen) .cat-title {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  translate: 0 0.35em;
+}
+
+.cat-block.is-seen .cat-copy > :nth-child(2) { transition-delay: 0.08s; }
+.cat-block.is-seen .cat-copy > :nth-child(3) { transition-delay: 0.14s; }
+.cat-block.is-seen .cat-copy > :nth-child(4) { transition-delay: 0.26s; }
+.cat-block.is-seen .cat-copy > :nth-child(5) { transition-delay: 0.36s; }
+
+/* depois de entrar, o hover do botão não espera o atraso da entrada */
+.cat-block.is-seen .cat-copy > .cat-btn:hover { transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-showcase,
+  .cat-number-face,
+  .cat-number-shadow,
+  .cat-showcase .cat-title,
+  .cat-art,
+  .cat-art img,
+  .cat-showcase .cat-btn,
+  .cat-copy > * {
+    transition: none;
+  }
+
+  .cat-block:not(.is-seen) .cat-copy > *,
+  .cat-showcase .cat-block:not(.is-seen) .cat-title {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    clip-path: none;
+  }
+
+  .cat-art {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

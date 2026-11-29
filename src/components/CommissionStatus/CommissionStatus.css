@@ -15,7 +15,7 @@
   transform: translateX(-50%);
   width: 60%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(102, 164, 219, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(87, 172, 200, 0.3), transparent);
 }
 
 .cs-title {
@@ -24,7 +24,7 @@
   gap: 1.2rem;
   font-size: 1.8rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -34,7 +34,7 @@
   display: block;
   width: 50px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #66a4db);
+  background: linear-gradient(90deg, transparent, #57ACC8);
   flex-shrink: 0;
 }
 
@@ -43,7 +43,7 @@
   display: block;
   width: 50px;
   height: 2px;
-  background: linear-gradient(90deg, #66a4db, transparent);
+  background: linear-gradient(90deg, #57ACC8, transparent);
   flex-shrink: 0;
 }
 
@@ -95,7 +95,7 @@
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(102, 164, 219, 0.22);
+  border: 1px solid rgba(87, 172, 200, 0.22);
   border-radius: 14px;
   padding: 1.8rem 2.6rem;
   display: flex;
@@ -103,7 +103,7 @@
   align-items: center;
   gap: 0.4rem;
   min-width: 140px;
-  box-shadow: 0 4px 18px rgba(102, 164, 219, 0.08);
+  box-shadow: 0 4px 18px rgba(87, 172, 200, 0.08);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   position: relative;
   overflow: hidden;
@@ -116,7 +116,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(102, 164, 219, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(87, 172, 200, 0.5), transparent);
   opacity: 0;
   transition: opacity 0.22s ease;
 }
@@ -132,9 +132,9 @@
 .cs-number {
   font-size: 3rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   line-height: 1;
-  text-shadow: 0 0 24px rgba(102, 164, 219, 0.25);
+  text-shadow: 0 0 24px rgba(87, 172, 200, 0.25);
 }
 
 .cs-label {
@@ -152,7 +152,7 @@
   bottom: 0;
   width: 420px;
   pointer-events: none;
-  filter: drop-shadow(0 8px 32px rgba(102, 164, 219, 0.18));
+  filter: drop-shadow(0 8px 32px rgba(87, 172, 200, 0.18));
 }
 
 @media (max-width: 1100px) {

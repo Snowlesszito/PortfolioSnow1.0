@@ -15,7 +15,7 @@
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 24px 64px rgba(31, 68, 124, 0.13);
-  border: 1px solid rgba(102, 164, 219, 0.2);
+  border: 1px solid rgba(87, 172, 200, 0.2);
   min-height: 400px;
 }
 
@@ -61,7 +61,7 @@
 .about-name {
   font-size: clamp(2.8rem, 3.5vw, 4.2rem);
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: -0.02em;
 }
 
@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(102, 164, 219, 0.18);
+  border-top: 1px solid rgba(87, 172, 200, 0.18);
 }
 
 .about-stat-item {
@@ -88,7 +88,7 @@
 .about-stat-divider {
   width: 1px;
   height: 44px;
-  background: rgba(102, 164, 219, 0.22);
+  background: rgba(87, 172, 200, 0.22);
   margin: 0 1.75rem;
   flex-shrink: 0;
 }
@@ -96,7 +96,7 @@
 .about-stat-number {
   font-size: 2.4rem;
   font-weight: 900;
-  color: #66a4db;
+  color: #57ACC8;
   line-height: 1;
 }
 
@@ -114,7 +114,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: 1rem;
-  border: 1.5px solid rgba(102, 164, 219, 0.22);
+  border: 1.5px solid rgba(87, 172, 200, 0.22);
   border-radius: 22px;
   padding: 1.75rem 2rem;
   width: 100%;
@@ -125,7 +125,7 @@
 .about-contact-title {
   font-size: 0.75rem;
   font-weight: 800;
-  color: #66a4db;
+  color: #57ACC8;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   margin: 0 0 0.15rem;
@@ -144,7 +144,7 @@
   padding: 0.9rem 1rem;
   border-radius: 14px;
   text-decoration: none;
-  border: 1.5px solid rgba(102, 164, 219, 0.13);
+  border: 1.5px solid rgba(87, 172, 200, 0.13);
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(8px);
   transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s, background 0.22s;
@@ -203,7 +203,7 @@
 
 .about-contact-card:hover .acc-arrow {
   transform: translateX(3px);
-  color: #66a4db;
+  color: #57ACC8;
 }
 
 .about-tos-strip {
@@ -211,16 +211,16 @@
   align-items: center;
   gap: 1rem;
   padding: 1.1rem 1.25rem;
-  background: rgba(102, 164, 219, 0.07);
-  border: 1.5px solid rgba(102, 164, 219, 0.35);
-  border-left: 4px solid #66a4db;
+  background: rgba(87, 172, 200, 0.07);
+  border: 1.5px solid rgba(87, 172, 200, 0.35);
+  border-left: 4px solid #57ACC8;
   border-radius: 12px;
   transition: box-shadow 0.2s, background 0.2s;
 }
 
 
 .about-tos-strip-icon {
-  color: #66a4db;
+  color: #57ACC8;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -251,7 +251,7 @@
   font-size: 0.78rem;
   font-weight: 800;
   color: #fff;
-  background: #66a4db;
+  background: #57ACC8;
   text-decoration: none;
   white-space: nowrap;
   padding: 0.5rem 1rem;

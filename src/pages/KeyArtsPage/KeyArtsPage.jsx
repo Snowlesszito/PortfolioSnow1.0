@@ -1,15 +1,16 @@
 import '../GalleryPage/GalleryPage.css'
-import { useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { loadGalleryItems, getStaticGalleryItems } from '../../services/gallery'
+import SkeletonImage from '../../components/SkeletonImage/SkeletonImage'
+import PageHeader from '../../components/PageHeader/PageHeader'
+import GalleryCta from '../../components/GalleryCta/GalleryCta'
+import { artAlt } from '../../seo/artAlt'
 
 export default function KeyArtsPage() {
-  const navigate = useNavigate()
-  const [tab, setTab] = useState('minecraft')
+  const tab = 'minecraft' // portfólio só de Minecraft
   const [selected, setSelected] = useState(null)
   const [items, setItems] = useState({
     minecraft: getStaticGalleryItems('keyarts', 'minecraft'),
-    roblox:    getStaticGalleryItems('keyarts', 'roblox'),
   })
 
   useEffect(() => {
@@ -20,7 +21,6 @@ export default function KeyArtsPage() {
       setItems(prev => ({ ...prev, [platform]: loaded }))
     }
     load('minecraft')
-    load('roblox')
     return () => { active = false }
   }, [])
 
@@ -28,52 +28,32 @@ export default function KeyArtsPage() {
 
   return (
     <div className="gallery-page">
-      <button className="gallery-back" onClick={() => navigate('/')}>← Back</button>
-      <h1 className="gallery-title">Key Arts</h1>
+      <PageHeader title="Key Arts" subtitle="Key art for add-ons, skin packs and maps." />
 
-      <div className="gallery-tabs">
-        <button
-          className={`gallery-tab ${tab === 'minecraft' ? 'gallery-tab-active' : ''}`}
-          onClick={() => setTab('minecraft')}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}minecraft.svg`}
-            width={18} height={18} alt=""
-            style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }}
-          />
-          Minecraft
-        </button>
-        <button
-          className={`gallery-tab ${tab === 'roblox' ? 'gallery-tab-active' : ''}`}
-          onClick={() => setTab('roblox')}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}roblox.svg`}
-            width={18} height={18} alt=""
-            style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }}
-          />
-          Roblox
-        </button>
-      </div>
-
+      <main className="gallery-main">
+      <p className="gallery-intro">Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D to show what your release is about at a glance on the store page.</p>
       <div className="gallery-grid" key={tab}>
         {works.map((w, i) => (
-          <div
+          <button
+            type="button"
             key={w.id ?? i}
             className="gallery-item"
-            style={{ animationDelay: `${i * 0.04}s` }}
+            style={{ animationDelay: `${Math.min(i, 12) * 0.04}s` }}
             onClick={() => setSelected(w)}
+            aria-label={`Open in full size: ${artAlt('keyarts', w, i)}`}
           >
-            <img src={w.src ?? w.url} alt={w.label} draggable={false} loading="lazy" />
-          </div>
+            <SkeletonImage src={w.src ?? w.url} alt={artAlt('keyarts', w, i)} draggable={false} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+          </button>
         ))}
       </div>
+      <GalleryCta what="key art for your next release" />
+      </main>
 
       {selected && (
         <div className="gallery-lightbox" onClick={() => setSelected(null)}>
           <div className="gallery-lightbox-content" onClick={e => e.stopPropagation()}>
-            <img src={selected.src ?? selected.url} alt={selected.label} />
-            <button className="gallery-lightbox-close" onClick={() => setSelected(null)}>✕</button>
+            <img src={selected.src ?? selected.url} alt={artAlt('keyarts', selected, works.indexOf(selected))} />
+            <button type="button" className="gallery-lightbox-close" onClick={() => setSelected(null)} aria-label="Close">✕</button>
           </div>
         </div>
       )}

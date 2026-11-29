@@ -1,11 +1,32 @@
 import { useState, useEffect, useRef } from 'react'
-import { db, auth, storage } from '../../firebase'
+import { db } from '../../firebase'
+import { auth, storage } from '../../firebase-private'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { ref as sRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
 import { signOut } from 'firebase/auth'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { loadGalleryItems, saveGalleryItems, getStaticGalleryItems } from '../../services/gallery'
+import { addEntry, fmtBRL, todayISO } from '../../services/finance'
 import './AdminPage.css'
+// depois do AdminPage.css, para as cores do painel de finanças prevalecerem
+import FinancePanel from './FinancePanel'
+
+const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
+
+// ícones pixelados (16×16) da barra lateral
+const ICONS = {
+  commissions: 'M2 2h12v12H2zM4 4v2h8V4zm0 3v2h8V7zm0 3v2h5v-2z',
+  finance: 'M1 3h14v10H1zm2 2v6h10V5zm4 1h2v1h1v1H8v1h2v3H9v1H7v-1H6v-1h2V9H6V6h1z',
+  arts: 'M1 2h14v12H1zm2 2v6l3-3 2 2 2-3 3 4V4zm8 1h2v2h-2z',
+  channels: 'M1 3h14v10H1zm5 3v4l4-2z',
+}
+
+const SECTIONS = [
+  { id: 'commissions', label: 'Comissões' },
+  { id: 'finance', label: 'Finanças' },
+  { id: 'arts', label: 'Artes' },
+  { id: 'channels', label: 'Canais' },
+]
 
 // ─── canais: fallback estático ────────────────────────────────────────────────
 const STATIC_CHANNELS = [
@@ -53,14 +74,6 @@ const STATIC_CHANNELS = [
     ],
   },
 ]
-
-function extractVideoId(url) {
-  try {
-    const u = new URL(url)
-    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1)
-    return u.searchParams.get('v')
-  } catch { return null }
-}
 
 // ─── image compression ────────────────────────────────────────────────────────
 
@@ -125,7 +138,7 @@ const GALLERY_CATEGORY_LABELS = {
   promocional:'Promocionais',
   profiles:   'Profiles',
 }
-const GALLERY_PLATFORMS = ['minecraft', 'roblox']
+const GALLERY_PLATFORMS = ['minecraft']
 
 const UPLOAD_LIMIT    = 10
 const UPLOAD_COOLDOWN = 60 * 60 * 1000  // 1 hora
@@ -148,8 +161,12 @@ function makeEmptyGallery() {
 // ─── componente principal ─────────────────────────────────────────────────────
 
 export default function AdminPage() {
-  const navigate = useNavigate()
   const [section, setSection] = useState('commissions')
+
+  // ── pagamento opcional ao adicionar comissão (vai para Finanças) ──
+  const [payment, setPayment] = useState({ amount: '', currency: 'USD', date: todayISO() })
+  const [paymentMsg, setPaymentMsg] = useState({ type: '', text: '' })
+  const [financeRefresh, setFinanceRefresh] = useState(0)
 
   // ── commissions ──
   const [commissions, setCommissions] = useState(INITIAL_COMMISSIONS)
@@ -200,7 +217,7 @@ export default function AdminPage() {
   // ── load commissions ──
   useEffect(() => {
     getDoc(doc(db, 'commissions', 'status')).then(snap => {
-      if (snap.exists()) setCommissions(prev => ({ ...INITIAL_COMMISSIONS, ...snap.data() }))
+      if (snap.exists()) setCommissions({ ...INITIAL_COMMISSIONS, ...snap.data() })
     })
   }, [])
 
@@ -590,6 +607,22 @@ export default function AdminPage() {
     setCommissions(updated)
     setInput(prev => ({ ...prev, [field]: { name: '', qty: '1' } }))
     await saveCommissions(updated)
+
+    // se informou valor, registra o recebimento nas Finanças (coleção privada)
+    if (Number(payment.amount) > 0) {
+      try {
+        const entry = await addEntry({
+          date: payment.date, client: clientName, service: serviceKey,
+          description: qty > 1 ? `${qty}x ${itemName}` : itemName,
+          currency: payment.currency, amount: payment.amount,
+        })
+        setPayment(p => ({ ...p, amount: '' }))
+        setFinanceRefresh(n => n + 1)
+        setPaymentMsg({ type: 'ok', text: `Recebimento de ${fmtBRL(entry.amountBRL)} registrado em Finanças.` })
+      } catch (err) {
+        setPaymentMsg({ type: 'error', text: `A comissão foi adicionada, mas o recebimento não foi salvo: ${err.message}. Registre em Finanças.` })
+      }
+    }
   }
 
   function removeItem(field, index) {
@@ -647,31 +680,38 @@ export default function AdminPage() {
 
       {/* Sidebar */}
       <aside className="admin-sidebar">
-        <button className="admin-sidebar-back" onClick={() => navigate('/')}>← Back</button>
-        <nav className="admin-sidebar-nav">
-          <button
-            className={`admin-sidebar-item ${section === 'commissions' ? 'active' : ''}`}
-            onClick={() => setSection('commissions')}
-          >
-            <span className="admin-sidebar-icon">📋</span>Comissões
-          </button>
-          <button
-            className={`admin-sidebar-item ${section === 'arts' ? 'active' : ''}`}
-            onClick={() => setSection('arts')}
-          >
-            <span className="admin-sidebar-icon">🖼</span>Artes
-          </button>
-          <button
-            className={`admin-sidebar-item ${section === 'channels' ? 'active' : ''}`}
-            onClick={() => setSection('channels')}
-          >
-            <span className="admin-sidebar-icon">📺</span>Canais
-          </button>
+        <Link to="/" className="admin-sidebar-logo" aria-label="Ver o site">
+          <img src={LOGO} alt="Snowless" width="678" height="160" />
+        </Link>
+        <p className="admin-sidebar-tag">Painel</p>
+        <nav className="admin-sidebar-nav" aria-label="Seções do painel">
+          {SECTIONS.map(s => (
+            <button
+              key={s.id}
+              type="button"
+              className={`admin-sidebar-item ${section === s.id ? 'active' : ''}`}
+              aria-current={section === s.id ? 'page' : undefined}
+              onClick={() => setSection(s.id)}
+            >
+              <svg className="admin-sidebar-icon" viewBox="0 0 16 16" aria-hidden="true" shapeRendering="crispEdges">
+                <path fillRule="evenodd" d={ICONS[s.id]} />
+              </svg>
+              {s.label}
+            </button>
+          ))}
         </nav>
-        <button className="admin-sidebar-logout" onClick={() => signOut(auth)}>Logout</button>
+        <div className="admin-sidebar-foot">
+          <Link to="/" className="admin-sidebar-back">← Ver o site</Link>
+          <button type="button" className="admin-sidebar-logout" onClick={() => signOut(auth)}>Sair</button>
+        </div>
       </aside>
 
       <main className="admin-main">
+
+        {/* ─── FINANCE ─────────────────────────────────────────────────────── */}
+        {section === 'finance' && (
+          <FinancePanel clients={commissions.clients ?? []} refreshKey={financeRefresh} />
+        )}
 
         {/* ─── COMMISSIONS ─────────────────────────────────────────────────── */}
         {section === 'commissions' && (
@@ -783,8 +823,35 @@ export default function AdminPage() {
                   </select>
                 </label>
 
+                <label className="admin-pay-field">
+                  <span>Valor recebido (opcional)</span>
+                  <span className="admin-pay-inputs">
+                    <select
+                      value={payment.currency}
+                      onChange={e => setPayment(p => ({ ...p, currency: e.target.value }))}
+                      aria-label="Moeda"
+                    >
+                      <option value="USD">US$</option>
+                      <option value="BRL">R$</option>
+                    </select>
+                    <input
+                      type="number" min="0" step="0.01" inputMode="decimal" placeholder="0,00"
+                      value={payment.amount}
+                      onChange={e => { setPayment(p => ({ ...p, amount: e.target.value })); setPaymentMsg({ type: '', text: '' }) }}
+                    />
+                    <input
+                      type="date" max={todayISO()} value={payment.date}
+                      onChange={e => setPayment(p => ({ ...p, date: e.target.value }))}
+                      aria-label="Data do recebimento"
+                    />
+                  </span>
+                </label>
+
                 <button className="admin-add-stage-btn" onClick={() => addItem(selectedStage)}>Adicionar na etapa selecionada</button>
               </div>
+              {paymentMsg.text && (
+                <p className={paymentMsg.type === 'ok' ? 'admin-success' : 'admin-error'}>{paymentMsg.text}</p>
+              )}
               <div className="admin-kanban">
               
               {COLUMNS.map(field => (
@@ -932,7 +999,10 @@ export default function AdminPage() {
 
               {/* grid */}
               <div className="admin-thumb-grid">
-                {galleryLoading && <p className="admin-info-text">Carregando galeria…</p>}
+                {/* skeleton no lugar dos cards enquanto a galeria carrega */}
+                {galleryLoading && Array.from({ length: 8 }, (_, i) => (
+                  <div key={`skel-${i}`} className="admin-thumb-item skeleton" aria-hidden="true" />
+                ))}
 
                 {!galleryLoading && currentItems.length === 0 && (
                   <p className="admin-info-text">Nenhuma imagem nesta categoria/plataforma.</p>
@@ -1065,7 +1135,7 @@ export default function AdminPage() {
                               <div key={vIndex} className="admin-thumb-item" style={{ position: 'relative' }}>
                                 {thumb
                                   ? <img src={thumb} alt={work.label ?? `Vídeo ${vIndex + 1}`} draggable={false} />
-                                  : <div style={{ background: '#222', width: '100%', aspectRatio: '16/9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#66a4db', fontSize: '0.75rem', padding: '0.5rem', textAlign: 'center' }}>{work.label ?? 'badge'}</div>
+                                  : <div className="admin-badge-thumb">{work.label ?? 'badge'}</div>
                                 }
                                 <button
                                   className="admin-thumb-delete"

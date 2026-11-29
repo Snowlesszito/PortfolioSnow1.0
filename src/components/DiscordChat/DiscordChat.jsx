@@ -5,9 +5,9 @@ const perfilSnowless = `${import.meta.env.BASE_URL}site-assets/profile/Perfil-Ab
 
 const messages = [
   { id: 1, user: 'You',      avatar: 'Y', color: '#7289da', text: 'Hey! I\'d like to order a thumbnail 👋',          delay: 0.2 },
-  { id: 2, user: 'Snowless', avatar: null, color: '#66a4db', text: 'Hey! Of course, I\'d love to help 🎨',           delay: 1.1 },
+  { id: 2, user: 'Snowless', avatar: null, color: '#57ACC8', text: 'Hey! Of course, I\'d love to help 🎨',           delay: 1.1 },
   { id: 3, user: 'You',      avatar: 'Y', color: '#7289da', text: 'It\'s for a Minecraft video, epic style!',        delay: 2.0 },
-  { id: 4, user: 'Snowless', avatar: null, color: '#66a4db', text: 'Perfect! Let\'s talk details and get started 🔥', delay: 2.9 },
+  { id: 4, user: 'Snowless', avatar: null, color: '#57ACC8', text: 'Perfect! Let\'s talk details and get started 🔥', delay: 2.9 },
 ]
 
 export default function DiscordChat() {
