@@ -8,7 +8,7 @@ const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
  * Cabeçalho das páginas internas, no mesmo tema do hero da home:
  * faixa azul, logo, voltar, título branco gigante e a onda que leva ao branco.
  */
-export default function PageHeader({ title, subtitle, children }) {
+export default function PageHeader({ title, eyebrow, subtitle, children }) {
   return (
     <header className="ph">
       <nav className="ph-bar" aria-label="Site">
@@ -21,7 +21,11 @@ export default function PageHeader({ title, subtitle, children }) {
       </nav>
 
       <div className="ph-inner">
-        <Reveal as="h1" variant="text" className="ph-title">{title}</Reveal>
+        <Reveal as="h1" variant="text" className="ph-title">
+          {/* eyebrow: contexto do serviço dentro do H1 (ex.: "Minecraft YouTube Thumbnails") */}
+          {eyebrow && <><span className="ph-eyebrow">{eyebrow}</span>{' '}</>}
+          {title}
+        </Reveal>
         {subtitle && <Reveal as="p" delay={120} className="ph-subtitle">{subtitle}</Reveal>}
         {children}
       </div>

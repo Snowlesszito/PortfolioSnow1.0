@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
   return (
     <div className="gallery-page gallery-page--square">
-      <PageHeader title="Profiles" subtitle="Avatars with personality." />
+      <PageHeader eyebrow="Minecraft" title="Profiles" subtitle="Avatars with personality." />
 
       <main className="gallery-main">
       <p className="gallery-intro">Custom Minecraft profile pictures, posed and lit in 3D, ready for YouTube, Discord and social media.</p>
@@ -47,7 +47,7 @@ export default function ProfilePage() {
           </button>
         ))}
       </div>
-      <GalleryCta what="a custom profile picture" />
+      <GalleryCta what="a custom profile picture" current="/profiles" />
       </main>
 
       {selected && (

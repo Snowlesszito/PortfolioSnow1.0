@@ -29,7 +29,7 @@ export default function KeyArtsPage() {
 
   return (
     <div className="gallery-page">
-      <PageHeader title="Key Arts" subtitle="Key art for add-ons, skin packs and maps." />
+      <PageHeader eyebrow="Minecraft Marketplace" title="Key Arts" subtitle="Key art for add-ons, skin packs and maps." />
 
       <main className="gallery-main">
       <p className="gallery-intro">Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D to show what your release is about at a glance on the store page.</p>
@@ -47,7 +47,7 @@ export default function KeyArtsPage() {
           </button>
         ))}
       </div>
-      <GalleryCta what="key art for your next release" />
+      <GalleryCta what="key art for your next release" current="/keyarts" />
       </main>
 
       {selected && (

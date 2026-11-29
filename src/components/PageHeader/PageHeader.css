@@ -69,6 +69,19 @@
   text-shadow: 0 2px 0 rgba(12, 45, 66, 0.12);
 }
 
+/* linha pequena acima do título, dentro do H1: texto pequeno sobre azul é navy */
+.ph .ph-title .ph-eyebrow {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  text-shadow: none;
+}
+
 .ph .ph-subtitle {
   margin-top: 1rem;
   max-width: 46ch;

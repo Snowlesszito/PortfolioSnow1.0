@@ -73,3 +73,56 @@
 @media (prefers-reduced-motion: reduce) {
   .gcta .gcta-btn { transition: none; }
 }
+
+/* Links para as outras galerias: blocos brancos com borda navy e sombra dura */
+.gnav {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.gnav .gnav-title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.gnav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.gnav .gnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.2rem;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.gnav .gnav-link span {
+  color: inherit;
+}
+
+.gnav .gnav-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+
+.gnav .gnav-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gnav .gnav-link { transition: none; }
+}

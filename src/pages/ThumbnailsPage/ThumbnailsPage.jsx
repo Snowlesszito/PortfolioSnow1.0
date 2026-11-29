@@ -33,7 +33,7 @@ export default function ThumbnailsPage() {
 
   return (
     <div className="gallery-page">
-      <PageHeader title="Thumbnails" subtitle="Thumbnails that get clicks." />
+      <PageHeader eyebrow="Minecraft YouTube" title="Thumbnails" subtitle="Thumbnails that get clicks." />
 
       <main className="gallery-main">
       <p className="gallery-intro">Minecraft YouTube thumbnails built around custom 3D renders: characters, poses and scenes composed so the idea reads instantly, even at the small size people see while scrolling.</p>
@@ -51,7 +51,7 @@ export default function ThumbnailsPage() {
           </button>
         ))}
       </div>
-      <GalleryCta what="a thumbnail for your channel" />
+      <GalleryCta what="a thumbnail for your channel" current="/thumbnails" />
       </main>
 
       {selected && (

@@ -29,7 +29,7 @@ export default function PromotionalPage() {
 
   return (
     <div className="gallery-page">
-      <PageHeader title="Promotional" subtitle="Banners and art for launches and special dates." />
+      <PageHeader eyebrow="Minecraft" title="Promotional" subtitle="Banners and art for launches and special dates." />
 
       <main className="gallery-main">
       <p className="gallery-intro">Minecraft promotional art and banners for launches, updates, events and special dates, made to match the look of your channel or project.</p>
@@ -47,7 +47,7 @@ export default function PromotionalPage() {
           </button>
         ))}
       </div>
-      <GalleryCta what="promotional art for your launch" />
+      <GalleryCta what="promotional art for your launch" current="/promotional" />
       </main>
 
       {selected && (

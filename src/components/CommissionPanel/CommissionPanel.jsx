@@ -40,7 +40,7 @@ export default function CommissionPanel() {
     { value: inQueue, label: 'In the queue now' },
     { value: count(data?.concluidos), label: 'Commissions completed', plus: true },
     { value: count(data?.clients), label: 'Clients served', plus: true },
-    { value: YEARS_OF_EXPERIENCE, label: 'Years of experience' },
+    { value: YEARS_OF_EXPERIENCE, label: 'Years of experience', fixed: true },
   ]
 
   return (
@@ -61,7 +61,10 @@ export default function CommissionPanel() {
         <ul className="cp-grid">
           {stats.map((s, i) => (
             <Reveal as="li" key={s.label} className="cp-card" delay={i * 90}>
-              {loading
+              {/* valor fixo (anos) sai direto no HTML pré-renderizado, sem esperar o Firestore */}
+              {s.fixed
+                ? <span className="cp-number">{s.value}</span>
+                : loading
                 ? <span className="skeleton cp-number-skel" aria-hidden="true" />
                 : (
                   <span className="cp-number">
