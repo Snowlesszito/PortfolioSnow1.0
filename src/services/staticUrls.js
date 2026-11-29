@@ -54,16 +54,3 @@ export const STATIC_GALLERY_URLS = {
     },
   },
 }
-
-export const STATIC_DECORATION_URLS = {
-  'outros/decoracoes/sentado.png': `${import.meta.env.BASE_URL}site-assets/decorations/sentado.png`,
-  'outros/decoracoes/Perfil_About.png': `${import.meta.env.BASE_URL}site-assets/profile/Perfil-About.png`,
-  'outros/decoracoes/Etapa1.png': `${import.meta.env.BASE_URL}site-assets/decorations/Etapa1.png`,
-  'outros/decoracoes/Etapa2.png': `${import.meta.env.BASE_URL}site-assets/decorations/Etapa2.png`,
-  'outros/decoracoes/Etapa3.png': `${import.meta.env.BASE_URL}site-assets/decorations/Etapa3.png`,
-  'outros/decoracoes/grande.png': `${import.meta.env.BASE_URL}site-assets/decorations/grande.png`,
-  'outros/antesedepois/antes.jpg': `${import.meta.env.BASE_URL}site-assets/before-after/antes.jpg`,
-  'outros/antesedepois/depois.jpg': `${import.meta.env.BASE_URL}site-assets/before-after/depois.jpg`,
-  'outros/antesedepois/pintura.png': `${import.meta.env.BASE_URL}site-assets/decorations/pintura.png`,
-  'banner/Banner.png': `${import.meta.env.BASE_URL}site-assets/banner/Banner.png`,
-}
