@@ -134,6 +134,15 @@ export default function CategoryShowcase() {
   const [tick, setTick] = useState(0)
   const [loaded, setLoaded] = useState(() => new Set())
   const markLoaded = src => setLoaded(prev => (prev.has(src) ? prev : new Set(prev).add(src)))
+  // proporção real (largura / altura) de cada arte, lida quando ela carrega.
+  // A moldura assume essa proporção, então a arte preenche tudo sem corte.
+  const [ratios, setRatios] = useState(() => new Map())
+  const handleLoad = (src, img) => {
+    markLoaded(src)
+    const ratio = img.naturalWidth / img.naturalHeight
+    if (!Number.isFinite(ratio) || ratio <= 0) return
+    setRatios(prev => (prev.get(src) === ratio ? prev : new Map(prev).set(src, ratio)))
+  }
   const rootRef = useRef(null)
   const blockRefs = useRef([])
 
@@ -219,8 +228,13 @@ export default function CategoryShowcase() {
               const srcs = art.src ? [art.src] : pool.filter((_, k) => k % FRAMES === j)
               const current = srcs.length ? stepsFor(tick, j) % srcs.length : 0
               const waiting = srcs.length > 0 && !loaded.has(srcs[current])
+              const ratio = ratios.get(srcs[current])
               return (
-                <figure key={j} className={`cat-art cat-art--${j + 1} cat-fill-${art.fill}`}>
+                <figure
+                  key={j}
+                  className={`cat-art cat-art--${j + 1} cat-fill-${art.fill}`}
+                  style={ratio ? { '--art-ratio': ratio } : undefined}
+                >
                   {/* skeleton enquanto a arte da vez ainda não carregou */}
                   {waiting && <span className="skeleton cat-skeleton" aria-hidden="true" />}
                   {srcs.length
@@ -236,7 +250,7 @@ export default function CategoryShowcase() {
                           ].filter(Boolean).join(' ')}
                           loading="lazy"
                           draggable={false}
-                          onLoad={() => markLoaded(src)}
+                          onLoad={e => handleLoad(src, e.currentTarget)}
                           onError={() => markLoaded(src)}
                         />
                       ))

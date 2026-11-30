@@ -36,36 +36,40 @@
   display: inline-flex;
   align-items: center;
   padding: 0.95rem 1.6rem;
-  border-radius: 0;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .btn-primary {
   background: linear-gradient(180deg, #FFD25A, var(--gold));
   color: var(--navy) !important;
-  box-shadow: 4px 4px 0 var(--navy);
+  box-shadow: var(--clay-btn);
+  border-radius: var(--radius-btn);
 }
 
 .btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-hover);
 }
 
 .btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--navy);
+  transform: translateY(2px);
+  box-shadow: var(--clay-btn-press);
 }
 
 .btn-secondary {
   color: var(--navy) !important;
 }
 
-.btn-secondary:hover {
-  background: var(--navy);
-  color: var(--white) !important;
+/* secundários são transparentes e ficam brancos no hover e no foco */
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--white);
+  color: var(--navy) !important;
+  box-shadow: var(--clay-btn);
 }
 
 /* secundário sobre o azul: borda e texto navy (branco pequeno no azul não passa no AA) */
@@ -75,9 +79,11 @@
   font-weight: 700;
 }
 
-.btn-on-blue:hover {
+.btn-on-blue:hover,
+.btn-on-blue:focus-visible {
   background: var(--white);
   color: var(--navy) !important;
+  box-shadow: var(--clay-btn);
 }
 
 .btn-on-navy {
@@ -85,22 +91,25 @@
   color: var(--white) !important;
 }
 
-.btn-on-navy:hover {
+.btn-on-navy:hover,
+.btn-on-navy:focus-visible {
   background: var(--white);
   color: var(--navy) !important;
+  box-shadow: var(--clay-btn-dark);
 }
 
 /* no rodapé navy, a sombra do botão dourado é ciano para aparecer */
 .home-footer .btn-primary {
-  box-shadow: 4px 4px 0 var(--cyan);
+  box-shadow: var(--clay-btn-dark);
+  border-radius: var(--radius-btn);
 }
 
 .home-footer .btn-primary:hover {
-  box-shadow: 6px 6px 0 var(--cyan);
+  box-shadow: var(--clay-btn-dark-hover);
 }
 
 .home-footer .btn-primary:active {
-  box-shadow: 2px 2px 0 var(--cyan);
+  box-shadow: var(--clay-btn-press);
 }
 
 /* botões de contato com ícone.
@@ -159,11 +168,12 @@
   padding: 0.85rem 1.25rem;
   background: var(--white);
   color: var(--navy);
-  border: 2px solid var(--navy);
-  box-shadow: 4px 4px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-btn);
   font-weight: 700;
   white-space: nowrap;
   animation: toast-in 0.2s ease-out;
+  border-radius: var(--radius-btn);
 }
 
 @keyframes toast-in {
@@ -279,12 +289,12 @@
   font-weight: 800;
   font-size: 1rem;
   padding: 0.8rem 1.35rem;
-  border: 2px solid var(--navy);
-  border-radius: 0;
+  border: var(--clay-border);
   background: var(--white);
   color: var(--navy) !important;
-  box-shadow: 4px 4px 0 var(--navy);
+  box-shadow: var(--clay-btn);
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 /* quadradinho dourado: detalhe de destaque (forma, não texto) */
@@ -293,18 +303,19 @@
   width: 10px;
   height: 10px;
   background: var(--gold);
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   flex: none;
+  border-radius: 4px;
 }
 
 .home-nav-cta:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-hover);
 }
 
 .home-nav-cta:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--navy);
+  transform: translateY(2px);
+  box-shadow: var(--clay-btn-press);
 }
 
 /* ── Conteúdo do hero ── */
@@ -334,9 +345,8 @@
   /* limitado também pela ALTURA da tela (vh): em notebook o título não empurra
      os botões para fora da primeira tela */
   font-size: clamp(2.4rem, min(6vw, 8.6vh), 7rem);
-  line-height: 0.92;
+  line-height: 0.95;
   font-weight: 800;
-  font-variation-settings: 'wdth' 100, 'opsz' 96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -478,7 +488,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.9rem 0.5rem;
-  border-radius: 0;
+  border-radius: var(--radius-btn);
   /* azul escurecido só aqui, para o rótulo branco pequeno ler bem */
   background: rgba(12, 45, 66, 0.32);
   text-decoration: none;
@@ -551,7 +561,6 @@
 .showcase-head h2 {
   font-size: clamp(2.2rem, 4.5vw, 3.6rem);
   font-weight: 800;
-  font-variation-settings: 'wdth' 75;
   line-height: 1;
 }
 
@@ -580,27 +589,22 @@
   gap: clamp(0.75rem, 1.4vw, 1.25rem);
 }
 
-/* cards brancos: borda navy fina + sombra suave */
+/* cards brancos no estilo clay: borda navy + sombra macia */
 .thumb-tile,
 .keyart-tile {
   display: block;
   padding: 6px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--white);
-  border: 1px solid rgba(12, 45, 66, 0.14);
-  box-shadow: 0 6px 18px rgba(12, 45, 66, 0.08);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
   transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.showcase--cyan .keyart-tile {
-  border-color: rgba(12, 45, 66, 0.2);
-  box-shadow: 0 10px 24px rgba(12, 45, 66, 0.14);
 }
 
 .thumb-tile:hover,
 .keyart-tile:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(12, 45, 66, 0.16);
+  box-shadow: var(--clay-card-hover);
 }
 
 .thumb-tile img,
@@ -646,7 +650,6 @@
   color: var(--white);
   font-size: clamp(2.2rem, 4.6vw, 4.2rem);
   font-weight: 800;
-  font-variation-settings: 'wdth' 100;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   line-height: 0.95;
@@ -684,8 +687,8 @@
   object-fit: cover;
   background: var(--white);
   border: 6px solid var(--white);
-  /* sombra dura, ciano como a do botão dourado no rodapé */
-  box-shadow: 10px 10px 0 var(--cyan);
+  /* anel ciano por fora da borda branca + sombra macia (clay) */
+  box-shadow: 0 0 0 3px var(--cyan), 0 22px 40px -12px rgba(0, 0, 0, 0.6);
 }
 
 @media (max-width: 700px) {
@@ -702,7 +705,7 @@
   .footer-avatar img {
     width: 160px;
     border-width: 5px;
-    box-shadow: 6px 6px 0 var(--cyan);
+    box-shadow: 0 0 0 3px var(--cyan), 0 14px 28px -10px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -851,7 +854,7 @@
     padding: 0.6rem 0.85rem;
     font-size: 0.9rem;
     white-space: nowrap;
-    box-shadow: 3px 3px 0 var(--navy);
+    box-shadow: var(--clay-btn);
   }
 
   .home-nav-cta::before {

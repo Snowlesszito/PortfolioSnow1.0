@@ -16,11 +16,10 @@ function toDataUri(path) {
 }
 const profileSrc = existsSync(profilePath) ? toDataUri(profilePath) : null
 
-// Fontes do site, já instanciadas nos eixos usados no hero
-// (Bricolage Grotesque wght 800 / wdth 100 / opsz 96, Instrument Sans 400 e 700).
+// Fontes do site: Bungee nos títulos (só peso 400) e Instrument Sans 400 e 700.
 // Ficam em scripts/fonts/ para o OG sair idêntico ao site em qualquer máquina.
 const bundledFonts = {
-  display: join(__dir, 'fonts/bricolage-site-800.ttf'),
+  display: join(__dir, 'fonts/bungee-400.ttf'),
   body: join(__dir, 'fonts/instrument-site-400.ttf'),
   bodyBold: join(__dir, 'fonts/instrument-site-700.ttf'),
 }
@@ -29,7 +28,7 @@ const hasBundled = Object.values(bundledFonts).every(existsSync)
 let fonts
 if (hasBundled) {
   fonts = [
-    { name: 'Bricolage Grotesque', data: readFileSync(bundledFonts.display), weight: 800, style: 'normal' },
+    { name: 'Bungee', data: readFileSync(bundledFonts.display), weight: 400, style: 'normal' },
     { name: 'Instrument Sans', data: readFileSync(bundledFonts.body), weight: 400, style: 'normal' },
     { name: 'Instrument Sans', data: readFileSync(bundledFonts.bodyBold), weight: 700, style: 'normal' },
   ]
@@ -43,7 +42,7 @@ if (hasBundled) {
     throw new Error(`Open Graph fonts not found: ${fontPath}, ${fontBoldPath}`)
   }
   fonts = [
-    { name: 'Bricolage Grotesque', data: readFileSync(fontBoldPath), weight: 800, style: 'normal' },
+    { name: 'Bungee', data: readFileSync(fontBoldPath), weight: 400, style: 'normal' },
     { name: 'Instrument Sans', data: readFileSync(fontPath), weight: 400, style: 'normal' },
     { name: 'Instrument Sans', data: readFileSync(fontBoldPath), weight: 700, style: 'normal' },
   ]
@@ -82,6 +81,11 @@ const GOLD = '#F5B82E'
 const GOLD_LIGHT = '#FFD25A'
 const NAVY = '#0C2D42'
 const TEXT_SECONDARY = '#24475E'
+
+// Estilo clay do site (src/App.css): borda navy grossa, brilho branco por
+// dentro no topo, sombreado por dentro embaixo e sombra macia por fora
+const CLAY_BORDER = `3px solid ${NAVY}`
+const CLAY_CARD = 'inset 0 5px 0 rgba(255,255,255,0.9), inset 0 -6px 0 rgba(12,45,66,0.08), 0 18px 36px -12px rgba(12,45,66,0.45)'
 
 const stats = [
   { num: '+3',  label: 'YEARS OF\nEXPERIENCE' },
@@ -138,6 +142,7 @@ function paintDot(left, top, size, fill, deg) {
       width: size, height: size,
       background: fill,
       border: `2px solid ${NAVY}`,
+      borderRadius: 4,
       transform: `rotate(${deg}deg)`,
     }
   })
@@ -177,39 +182,39 @@ const image = el('div', {
       gap: '56px',
     }
   },
-    // foto em moldura reta: borda navy e sombra dura, como os cards do site
+    // foto em moldura clay: cantos macios, borda navy grossa e sombra macia
     profileSrc ? el('img', {
       src: profileSrc,
       style: {
         width: 330, height: 330,
-        border: `3px solid ${NAVY}`,
-        borderRadius: 0,
+        border: `4px solid ${NAVY}`,
+        borderRadius: 34,
         objectFit: 'cover',
         flexShrink: 0,
-        boxShadow: `9px 9px 0 ${NAVY}`,
+        boxShadow: '0 24px 44px -14px rgba(12,45,66,0.55)',
       }
     }) : el('div', {
       style: {
         width: 330, height: 330,
-        border: `3px solid ${NAVY}`,
-        borderRadius: 0,
+        border: `4px solid ${NAVY}`,
+        borderRadius: 34,
         background: WHITE,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        color: NAVY, fontSize: 120, fontWeight: 800, fontFamily: 'Bricolage Grotesque',
+        color: NAVY, fontSize: 120, fontFamily: 'Bungee',
         flexShrink: 0,
-        boxShadow: `9px 9px 0 ${NAVY}`,
+        boxShadow: CLAY_CARD,
       }
     }, 'S'),
 
     el('div', { style: { display: 'flex', flexDirection: 'column', gap: 18, flex: 1 } },
       el('div', { style: { display: 'flex', alignItems: 'center', gap: 14 } },
-        el('div', { style: { width: 18, height: 18, background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD})`, border: `2px solid ${NAVY}` } }),
+        el('div', { style: { width: 18, height: 18, background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD})`, border: `2px solid ${NAVY}`, borderRadius: 5 } }),
         el('div', { style: { fontSize: 20, fontWeight: 700, color: WHITE, letterSpacing: '0.14em', whiteSpace: 'nowrap', textShadow: '0 1px 2px rgba(12,45,66,0.35)' } },
           'MINECRAFT THUMBNAILS · KEY ART · 3D RENDERS'
         )
       ),
 
-      el('div', { style: { fontSize: 128, fontWeight: 800, fontFamily: 'Bricolage Grotesque', color: WHITE, lineHeight: 0.95, letterSpacing: '-0.025em', textShadow: '0 3px 0 rgba(12,45,66,0.22)', textTransform: 'uppercase' } },
+      el('div', { style: { fontSize: 104, fontFamily: 'Bungee', color: WHITE, lineHeight: 1, textShadow: '0 4px 0 rgba(12,45,66,0.28)', textTransform: 'uppercase' } },
         'Snowless'
       ),
 
@@ -224,12 +229,12 @@ const image = el('div', {
               display: 'flex', flexDirection: 'column', alignItems: 'center',
               padding: '18px 34px',
               background: WHITE,
-              borderRadius: 0,
-              border: `2px solid ${NAVY}`,
-              boxShadow: `6px 6px 0 ${NAVY}`,
+              borderRadius: 22,
+              border: CLAY_BORDER,
+              boxShadow: CLAY_CARD,
             }
           },
-            el('span', { style: { fontSize: 58, fontWeight: 800, fontFamily: 'Bricolage Grotesque', color: NAVY, lineHeight: 1 } }, s.num),
+            el('span', { style: { fontSize: 50, fontFamily: 'Bungee', color: NAVY, lineHeight: 1 } }, s.num),
             el('span', { style: { fontSize: 15, fontWeight: 700, color: TEXT_SECONDARY, letterSpacing: '0.12em', textAlign: 'center', marginTop: 9, whiteSpace: 'pre' } }, s.label)
           )
         )

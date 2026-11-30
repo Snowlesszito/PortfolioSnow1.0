@@ -68,21 +68,22 @@
   padding: 0.95rem 1.6rem;
   background: linear-gradient(180deg, #FFD25A, var(--gold));
   color: var(--navy);
-  border: 2px solid var(--navy);
-  box-shadow: 4px 4px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-btn);
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .nf-page .nf-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-hover);
 }
 
 .nf-page .nf-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--navy);
+  transform: translateY(2px);
+  box-shadow: var(--clay-btn-press);
 }
 
 .nf-page :focus-visible {

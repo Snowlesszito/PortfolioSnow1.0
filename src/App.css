@@ -23,12 +23,34 @@
   --text-secondary: #24475E;
   --text-inverse: #FBFEFF;
   --accent: #57ACC8;
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  /* títulos: Bungee (só maiúsculas e só peso 400; o peso vem do desenho da fonte) */
+  --font-display: 'Bungee', 'Arial Black', sans-serif;
   --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+
+  /* ── Estilo clay (massinha): cantos macios, borda navy grossa,
+     brilho branco por dentro no topo, sombreado por dentro embaixo e
+     sombra macia por fora. Use estas variáveis em vez de sombra solta. ── */
+  --radius-btn: 14px;
+  --radius-card: 22px;
+  --radius-chip: 10px;
+  --clay-border: 2.5px solid var(--navy);
+  --clay-gloss: inset 0 3px 0 rgba(255, 255, 255, 0.55), inset 0 -4px 0 rgba(12, 45, 66, 0.16);
+  --clay-btn: var(--clay-gloss), 0 8px 18px -4px rgba(12, 45, 66, 0.38);
+  --clay-btn-hover: var(--clay-gloss), 0 14px 26px -6px rgba(12, 45, 66, 0.42);
+  --clay-btn-press: inset 0 4px 8px rgba(12, 45, 66, 0.3);
+  /* sobre o navy a sombra azulada some: usa preto */
+  --clay-btn-dark: var(--clay-gloss), 0 8px 20px -4px rgba(0, 0, 0, 0.55);
+  --clay-btn-dark-hover: var(--clay-gloss), 0 14px 28px -6px rgba(0, 0, 0, 0.6);
+  --clay-card: inset 0 5px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 0 rgba(12, 45, 66, 0.08), 0 18px 36px -12px rgba(12, 45, 66, 0.34);
+  --clay-card-hover: inset 0 5px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 0 rgba(12, 45, 66, 0.08), 0 26px 44px -14px rgba(12, 45, 66, 0.4);
+  --clay-card-dark: inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -6px 0 rgba(0, 0, 0, 0.25), 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+  --clay-chip: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(12, 45, 66, 0.18), 0 4px 10px -2px rgba(12, 45, 66, 0.32);
 }
 
 html {
   min-height: 100%;
+  /* a Bungee só tem peso 400: nada de negrito falso nos font-weight 800 */
+  font-synthesis-weight: none;
   background: #FBFEFF;
 }
 
@@ -61,13 +83,11 @@ body::after {
 }
 
 
-/* Títulos do site inteiro com a mesma fonte do hero: Bricolage Grotesque,
-   extra bold e na largura máxima. */
+/* Títulos do site inteiro com a fonte do hero: Bungee, chapada e quadrada */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: 'wdth' 100;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -442,8 +462,9 @@ button, input, textarea, select {
   padding: 0.85rem 1.2rem;
   background: var(--white);
   color: var(--navy);
-  border: 2px solid var(--navy);
-  box-shadow: 4px 4px 0 var(--navy);
+  border: var(--clay-border);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--clay-btn);
   font-weight: 800;
   text-decoration: none;
   translate: 0 -200%;

@@ -34,14 +34,14 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.2rem;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   color: var(--navy);
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 3px 3px 0 var(--navy);
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .ph .ph-back span {
@@ -51,8 +51,8 @@
 .ph .ph-back:hover {
   background: var(--white);
   color: var(--navy);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn);
 }
 
 .ph-inner {

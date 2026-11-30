@@ -93,11 +93,10 @@
 .cat-showcase .cat-title {
   margin-top: 0.4rem;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.4vw, 7.5rem);
+  font-size: clamp(2.3rem, 5vw, 6rem); /* medido para a Bungee: "Thumbnail" cabe na coluna */
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.02em;
-  font-variation-settings: 'wdth' 100;
   text-transform: uppercase;
   color: var(--ink);
   text-shadow: var(--ink-shadow);
@@ -106,7 +105,7 @@
 
 /* palavra mais longa: um degrau menor para não invadir as artes */
 .cat-showcase .cat-block--promotional .cat-title {
-  font-size: clamp(2.4rem, 4.2vw, 5rem); /* cabe na coluna de 1100px a 1920px */
+  font-size: clamp(1.9rem, 3.6vw, 4.4rem); /* cabe na coluna de 1100px a 1920px */
 }
 
 .cat-showcase .cat-subtitle {
@@ -133,21 +132,21 @@
   text-decoration: none;
   color: var(--navy);
   background: linear-gradient(180deg, #FFD25A, var(--gold));
-  border: 2px solid var(--navy);
-  border-radius: 0;
-  box-shadow: 6px 6px 0 var(--shadow);
+  border: var(--clay-border);
+  box-shadow: var(--clay-btn);
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 /* hover blocky: sobe e a sombra dura cresce, sem brilho */
 .cat-showcase .cat-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--shadow);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-hover);
 }
 
 .cat-showcase .cat-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 3px 3px 0 var(--shadow);
+  transform: translateY(3px);
+  box-shadow: var(--clay-btn-press);
 }
 
 .cat-showcase .cat-btn:focus-visible,
@@ -167,6 +166,9 @@
   position: relative;
   width: min(100%, calc(var(--cat-room) * var(--cat-ratio)));
   justify-self: center;
+  /* as molduras medem em cqw (% da largura do palco) para largura, altura e
+     margens usarem a mesma base */
+  container-type: inline-size;
 }
 
 /* --cat-ratio = largura / altura do palco */
@@ -188,15 +190,37 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  /* a proporção (aspect-ratio) vale para a área de dentro da borda: assim a
+     arte 16:9 (1920×1080) preenche a moldura sem sobra. Com border-box a borda
+     de 5px comia a altura e a área virava ~1.81 */
+  box-sizing: content-box;
   border: 5px solid var(--edge);
-  box-shadow: 12px 12px 0 var(--shadow);
+  box-shadow: var(--clay-card);
   opacity: 0;
   translate: 0 28px;
+
+  /* ── Moldura que se ajusta à arte ──
+     --w: largura da moldura em % do palco; --frame-ratio: proporção do espaço
+     reservado. --art-ratio vem do JSX quando a arte da vez carrega.
+     A moldura assume a proporção da arte sem passar do espaço reservado:
+     arte mais estreita deixa a moldura mais estreita, arte mais larga deixa a
+     moldura mais baixa, sempre centralizada nesse espaço. */
+  --r: var(--art-ratio, var(--frame-ratio));
+  --k: min(1, var(--r) / var(--frame-ratio));
+  width: calc(var(--w) * var(--k) * 1cqw);
+  height: calc(var(--w) * var(--k) * 1cqw / var(--r));
+  margin-inline: calc(var(--w) * (1 - var(--k)) * 0.5cqw);
+  margin-top: calc(var(--w) * max(0, 1 / var(--frame-ratio) - 1 / var(--r)) * 0.5cqw);
+
   transition:
     opacity 0.6s ease,
     translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 0.6s ease,
     box-shadow 0.6s ease;
+  border-radius: var(--radius-card);
 }
 
 .cat-block.is-seen .cat-art {
@@ -212,8 +236,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  /* a arte inteira, sem corte (a moldura já tem a proporção da arte) */
-  object-fit: contain;
+  /* a moldura tem a proporção da arte da vez; o cover só segura a troca
+     enquanto a moldura ainda está mudando de tamanho */
+  object-fit: cover;
   display: block;
   opacity: 0;
   transition: opacity 1.4s ease;
@@ -249,28 +274,28 @@
 }
 
 /* Thumbnail: 16:9 */
-.cat-block--thumbnail .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--thumbnail .cat-art--1 { width: 74%; top: 2%;  right: 4%; }
-.cat-block--thumbnail .cat-art--2 { width: 44%; top: 50%; left: 0;   z-index: 2; }
-.cat-block--thumbnail .cat-art--3 { width: 60%; top: 56%; right: 0;  z-index: 3; }
+.cat-block--thumbnail .cat-art { --frame-ratio: 1.7778; }
+.cat-block--thumbnail .cat-art--1 { --w: 74; top: 2%;  right: 4%; }
+.cat-block--thumbnail .cat-art--2 { --w: 44; top: 50%; left: 0;   z-index: 2; }
+.cat-block--thumbnail .cat-art--3 { --w: 60; top: 56%; right: 0;  z-index: 3; }
 
 /* Key art: 16:9 grandes (as key arts reais são horizontais) */
-.cat-block--keyart .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--keyart .cat-art--1 { width: 80%; top: 0;   left: 0; }
-.cat-block--keyart .cat-art--2 { width: 66%; top: 33%; right: 0; z-index: 2; }
-.cat-block--keyart .cat-art--3 { width: 58%; top: 61%; left: 4%; z-index: 3; }
+.cat-block--keyart .cat-art { --frame-ratio: 1.7778; }
+.cat-block--keyart .cat-art--1 { --w: 80; top: 0;   left: 0; }
+.cat-block--keyart .cat-art--2 { --w: 66; top: 33%; right: 0; z-index: 2; }
+.cat-block--keyart .cat-art--3 { --w: 58; top: 61%; left: 4%; z-index: 3; }
 
 /* Promotional: uma arte bem grande + duas menores */
-.cat-block--promotional .cat-art { aspect-ratio: 16 / 9; }
-.cat-block--promotional .cat-art--1 { width: 92%; top: 0;   left: 0; }
-.cat-block--promotional .cat-art--2 { width: 52%; top: 44%; right: 0; z-index: 2; }
-.cat-block--promotional .cat-art--3 { width: 48%; top: 63%; left: 6%; z-index: 3; }
+.cat-block--promotional .cat-art { --frame-ratio: 1.7778; }
+.cat-block--promotional .cat-art--1 { --w: 92; top: 0;   left: 0; }
+.cat-block--promotional .cat-art--2 { --w: 52; top: 44%; right: 0; z-index: 2; }
+.cat-block--promotional .cat-art--3 { --w: 48; top: 63%; left: 6%; z-index: 3; }
 
 /* Perfil: quadrado */
-.cat-block--profile .cat-art { aspect-ratio: 1; }
-.cat-block--profile .cat-art--1 { width: 44%; top: 0;   left: 6%; }
-.cat-block--profile .cat-art--2 { width: 44%; top: 18%; left: 52%; z-index: 2; }
-.cat-block--profile .cat-art--3 { width: 44%; top: 52%; left: 27%; z-index: 3; }
+.cat-block--profile .cat-art { --frame-ratio: 1; }
+.cat-block--profile .cat-art--1 { --w: 44; top: 0;   left: 6%; }
+.cat-block--profile .cat-art--2 { --w: 44; top: 18%; left: 52%; z-index: 2; }
+.cat-block--profile .cat-art--3 { --w: 44; top: 52%; left: 27%; z-index: 3; }
 
 /* ── Pontos de navegação ── */
 .cat-dots {
@@ -297,10 +322,10 @@
   height: 18px;
   padding: 0;
   border: 2.5px solid var(--ink);
-  border-radius: 0;
   background: transparent;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.6s;
+  border-radius: 4px;
 }
 
 .cat-dots button:hover {
@@ -353,6 +378,7 @@
   .cat-block .cat-art {
     position: relative;
     inset: auto;
+    margin-top: 0; /* empilhadas: sem o ajuste vertical do palco */
   }
 
   .cat-block .cat-art + .cat-art {
@@ -362,10 +388,10 @@
   .cat-block .cat-art:nth-child(odd)  { align-self: flex-start; }
   .cat-block .cat-art:nth-child(even) { align-self: flex-end; }
 
-  .cat-block--thumbnail .cat-art { width: 92%; }
-  .cat-block--keyart .cat-art    { width: 94%; }
-  .cat-block--promotional .cat-art { width: 94%; }
-  .cat-block--profile .cat-art   { width: 72%; }
+  .cat-block--thumbnail .cat-art   { --w: 92; }
+  .cat-block--keyart .cat-art      { --w: 94; }
+  .cat-block--promotional .cat-art { --w: 94; }
+  .cat-block--profile .cat-art     { --w: 72; }
 }
 
 /* ── Entrada do texto de cada bloco (junto com as artes) ──

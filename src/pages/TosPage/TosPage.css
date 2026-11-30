@@ -23,8 +23,9 @@
 .tos-section {
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--white);
-  border: 2px solid var(--navy);
-  box-shadow: 6px 6px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
+  border-radius: var(--radius-card);
 }
 
 .tos-page .tos-section-title {
@@ -45,10 +46,11 @@
   width: 2.4rem;
   height: 2.4rem;
   background: var(--gold);
-  border: 2px solid var(--navy);
-  box-shadow: 3px 3px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-chip);
   font-size: 1rem;
   color: var(--navy);
+  border-radius: var(--radius-chip);
 }
 
 .tos-list {
@@ -78,6 +80,7 @@
   height: 8px;
   background: var(--cyan);
   border: 1.5px solid var(--navy);
+  border-radius: 4px;
 }
 
 /* ── Faixa final para assinar ── */
@@ -119,31 +122,35 @@
   display: inline-flex;
   align-items: center;
   padding: 0.95rem 1.6rem;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .tos-page .tos-btn--primary {
   background: linear-gradient(180deg, #FFD25A, var(--gold));
   color: var(--navy);
-  box-shadow: 4px 4px 0 var(--cyan);
+  box-shadow: var(--clay-btn-dark);
+  border-radius: var(--radius-btn);
 }
 
 .tos-page .tos-btn--primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-dark-hover);
 }
 
 .tos-page .tos-btn--secondary {
   border-color: var(--white);
   color: var(--white);
+  border-radius: var(--radius-btn);
 }
 
 .tos-page .tos-btn--secondary:hover {
   background: var(--white);
   color: var(--navy);
+  box-shadow: var(--clay-btn);
 }
 
 .tos-btn:focus-visible {

@@ -9,8 +9,9 @@
   padding: clamp(1.5rem, 3vw, 2.5rem);
   background: var(--navy);
   color: var(--white);
-  border: 2px solid var(--navy);
-  box-shadow: 8px 8px 0 var(--cyan);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card-dark);
+  border-radius: var(--radius-card);
 }
 
 .gcta-copy { max-width: 60ch; }
@@ -45,24 +46,27 @@
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .gcta .gcta-btn:hover {
   background: var(--white);
   color: var(--navy);
+  box-shadow: var(--clay-btn);
 }
 
 .gcta .gcta-btn--primary {
   background: linear-gradient(180deg, #FFD25A, var(--gold));
   border-color: var(--navy);
   color: var(--navy);
-  box-shadow: 4px 4px 0 var(--cyan);
+  box-shadow: var(--clay-btn-dark);
+  border-radius: var(--radius-btn);
 }
 
 .gcta .gcta-btn--primary:hover {
   background: linear-gradient(180deg, #FFD25A, var(--gold));
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-dark-hover);
 }
 
 .gcta .gcta-btn:focus-visible {
@@ -101,12 +105,13 @@
   min-height: 44px;
   padding: 0.75rem 1.2rem;
   background: var(--white);
-  border: 2px solid var(--navy);
-  box-shadow: 3px 3px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-btn);
   color: var(--navy);
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-btn);
 }
 
 .gnav .gnav-link span {
@@ -114,8 +119,8 @@
 }
 
 .gnav .gnav-link:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-btn-hover);
 }
 
 .gnav .gnav-link:focus-visible {

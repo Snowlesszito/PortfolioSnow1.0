@@ -48,8 +48,9 @@
   margin-bottom: clamp(1rem, 1.8vw, 1.5rem);
   padding: 1.25rem;
   background: var(--white);
-  border: 2px solid var(--navy);
-  box-shadow: 6px 6px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
+  border-radius: var(--radius-card);
 }
 
 .rv-top {
@@ -62,8 +63,9 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   object-fit: cover;
+  border-radius: var(--radius-chip);
 }
 
 .rv-avatar--initial {
@@ -132,10 +134,11 @@
 
 .rv-section .rv-tags li {
   padding: 0.2rem 0.55rem;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--navy);
+  border-radius: var(--radius-chip);
 }
 
 .rv-section .rv-tags .rv-tags-more {

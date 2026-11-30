@@ -28,12 +28,13 @@
   padding: 0;
   overflow: hidden;
   background: #D5E8EF; /* o skeleton da imagem cobre este fundo enquanto carrega */
-  border: 2px solid var(--navy);
-  box-shadow: 5px 5px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
   cursor: zoom-in;
   opacity: 0;
   animation: gallery-item-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-card);
 }
 
 /* Profiles são quadradas */
@@ -42,13 +43,13 @@
 }
 
 .gallery-item:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0 var(--navy);
+  transform: translateY(-3px);
+  box-shadow: var(--clay-card-hover);
 }
 
 .gallery-item:active {
-  transform: translate(2px, 2px);
-  box-shadow: 3px 3px 0 var(--navy);
+  transform: translateY(2px);
+  box-shadow: var(--clay-card);
 }
 
 .gallery-item:focus-visible {
@@ -99,7 +100,8 @@
   max-height: 85vh;
   object-fit: contain;
   border: 3px solid var(--white);
-  box-shadow: 10px 10px 0 var(--cyan);
+  box-shadow: var(--clay-card-dark);
+  border-radius: var(--radius-card);
 }
 
 .gallery-lightbox-close {
@@ -112,17 +114,18 @@
   place-items: center;
   background: var(--white);
   color: var(--navy);
-  border: 2px solid var(--navy);
-  box-shadow: 3px 3px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-chip);
   font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-chip);
 }
 
 .gallery-lightbox-close:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-chip);
 }
 
 .gallery-lightbox-close:focus-visible {

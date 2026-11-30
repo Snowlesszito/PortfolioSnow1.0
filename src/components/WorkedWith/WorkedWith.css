@@ -44,8 +44,9 @@
   gap: 1rem;
   padding: 1.1rem;
   background: var(--white);
-  border: 2px solid var(--navy);
-  box-shadow: 6px 6px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
+  border-radius: var(--radius-card);
 }
 
 .ww-section .ww-channel {
@@ -61,8 +62,9 @@
   flex: none;
   width: 56px;
   height: 56px;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   overflow: hidden;
+  border-radius: var(--radius-chip);
 }
 
 .ww-avatar img {
@@ -121,14 +123,15 @@
 .ww-thumb {
   display: block;
   aspect-ratio: 16 / 9;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: var(--radius-chip);
 }
 
 .ww-thumb:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--clay-chip);
 }
 
 .ww-thumb img {
@@ -149,7 +152,8 @@
 
 .ww-tag {
   padding: 0.15rem 0.55rem;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
+  border-radius: var(--radius-chip);
 }
 
 .ww-section :focus-visible {

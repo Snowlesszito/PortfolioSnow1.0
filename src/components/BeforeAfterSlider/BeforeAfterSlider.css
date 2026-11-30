@@ -42,12 +42,13 @@
   max-width: min(560px, calc(78vh * 0.8)); /* cabe inteiro na tela */
   justify-self: center;
   aspect-ratio: 16 / 9; /* sobrescrito pelo ASPECT do componente */
-  border: 3px solid var(--navy);
-  box-shadow: 10px 10px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-card);
   background: var(--white);
   overflow: hidden;
   user-select: none;
   touch-action: pan-y;
+  border-radius: var(--radius-card);
 }
 
 .bas-skeleton {
@@ -109,11 +110,12 @@
   top: 1rem;
   z-index: 2;
   padding: 0.35rem 0.75rem;
-  border: 2px solid var(--navy);
+  border: var(--clay-border);
   font-weight: 800;
   font-size: 0.95rem;
   text-transform: uppercase;
   pointer-events: none;
+  border-radius: var(--radius-chip);
 }
 
 .bas-section .bas-tag--before { left: 1rem; background: var(--white); color: var(--navy); }
@@ -143,10 +145,11 @@
   display: grid;
   place-items: center;
   background: var(--gold);
-  border: 3px solid var(--navy);
-  box-shadow: 3px 3px 0 var(--navy);
+  border: var(--clay-border);
+  box-shadow: var(--clay-chip);
   transform-origin: center bottom;
   transition: scale 0.15s;
+  border-radius: var(--radius-chip);
 }
 
 .bas-knob svg {
