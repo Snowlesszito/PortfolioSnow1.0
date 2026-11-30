@@ -110,13 +110,14 @@ function PixelNumber({ value }) {
 
 const pad = n => String(n).padStart(2, '0')
 
-const toSrcs = items => items
-  .map(item => item?.src)
-  .filter(Boolean)
+// guarda src + label: o label entra no alt de cada arte (inclusive as ocultas)
+const toPreviews = items => items
+  .filter(item => item?.src)
+  .map(item => ({ src: item.src, label: item.label }))
   .slice(0, FRAMES * MAX_PER_FRAME)
 
 const staticPreviews = Object.fromEntries(
-  CATEGORIES.map(cat => [cat.id, toSrcs(getStaticGalleryItems(cat.gallery))]),
+  CATEGORIES.map(cat => [cat.id, toPreviews(getStaticGalleryItems(cat.gallery))]),
 )
 
 // quantas vezes a moldura `frame` já trocou até o tick atual (trocas escalonadas)
@@ -153,8 +154,8 @@ export default function CategoryShowcase() {
       setPreviews(prev => {
         const next = { ...prev }
         CATEGORIES.forEach((cat, i) => {
-          const srcs = toSrcs(results[i])
-          if (srcs.length) next[cat.id] = srcs
+          const items = toPreviews(results[i])
+          if (items.length) next[cat.id] = items
         })
         return next
       })
@@ -225,7 +226,10 @@ export default function CategoryShowcase() {
           <div className="cat-stage">
             {cat.arts.map((art, j) => {
               const pool = previews[cat.id] ?? []
-              const srcs = art.src ? [art.src] : pool.filter((_, k) => k % FRAMES === j)
+              // a moldura j mostra as artes j, j+3, j+6… da galeria
+              const items = art.src ? [{ src: art.src }] : pool.filter((_, k) => k % FRAMES === j)
+              const srcs = items.map(item => item.src)
+              const altOf = k => art.alt || artAlt(cat.gallery, items[k], art.src ? j : j + k * FRAMES)
               const current = srcs.length ? stepsFor(tick, j) % srcs.length : 0
               const waiting = srcs.length > 0 && !loaded.has(srcs[current])
               const ratio = ratios.get(srcs[current])
@@ -242,7 +246,7 @@ export default function CategoryShowcase() {
                         <img
                           key={src}
                           src={src}
-                          alt={k === current ? (art.alt || artAlt(cat.gallery, null, j)) : ''}
+                          alt={altOf(k)}
                           aria-hidden={k === current ? undefined : 'true'}
                           className={[
                             k === current ? 'is-current' : '',

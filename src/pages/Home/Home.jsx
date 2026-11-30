@@ -68,12 +68,20 @@ const ICONS = {
   x: <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />,
   // maleta com botão de play: ícone próprio para o YTJobs (não é o logo oficial)
   ytjobs: <path fillRule="evenodd" d="M9 2h6a1 1 0 0 1 1 1v3h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4Zm0 7v7l6-3.5-6-3.5Z" />,
+  // logo do VGen (símbolo de vgen.co/img/logo-icon-black-outline.svg, sem o contorno),
+  // centralizado no quadro 24×24 e numa cor só, como os outros ícones
+  vgen: (
+    <g transform="translate(12 12) scale(1.15) translate(-15.85 -14.95)">
+      <path fillRule="evenodd" d="M16.317 9.048a5.47 5.47 0 0 1 7.725.405l.26.287.002.004c1.175 1.268 1.897 2.791 1.863 3.913v.003c-.007.274-.084.55-.239.802l-.019.03-.044.071-.166.258c-.143.219-.35.528-.61.897a33 33 0 0 1-2.123 2.72c-.863.989-1.897 2.029-3.014 2.834-1.088.784-2.438 1.478-3.899 1.478-1.444 0-2.833-.681-3.975-1.448-1.179-.79-2.305-1.817-3.264-2.798a38 38 0 0 1-3.325-3.919l-.02-.028c-.143-.224-.234-.383-.283-.69A1.598 1.598 0 0 1 7.1 12.054c.48.106.76.353.967.632l.001.001.01.014.04.055.167.223a35 35 0 0 0 2.82 3.287c.88.9 1.833 1.757 2.757 2.377.962.645 1.7.905 2.191.905.363 0 .842-.145 1.424-.481l.406-.235-.355-.306a4 4 0 0 1-.322-.315l-1.294-1.438a5.47 5.47 0 0 1 .405-7.725m6.07 4.945a30 30 0 0 1-1.832 2.339l-.017.019-.233.266-2.006-1.98-.007-.006a2.268 2.268 0 1 1 3.37-3.035l.26.287c.25.279.465.588.572.933.11.355.099.732-.073 1.12l-.014.03z" />
+    </g>
+  ),
 }
 
 // reveal: só o ícone; no hover o texto aparece ao lado. Sem reveal: ícone + nome sempre.
 const CONTACTS = [
   { id: 'x', label: 'X / Twitter', href: 'https://x.com/Snowlesszito', reveal: '@Snowlesszito' },
   { id: 'ytjobs', label: 'YTJobs', href: 'https://ytjobs.co/talent/profile/414383?r=152' },
+  { id: 'vgen', label: 'VGen', href: 'https://vgen.co/Snowlesszito' },
 ]
 
 function Home() {
@@ -158,7 +166,7 @@ function Home() {
                 alt="" className="hero-avatar" width="72" height="72" fetchPriority="high"
               />
               <p>
-                Hey! I&apos;m Snowless, a Minecraft thumbnail artist and 3D key artist with 3 years
+                Hey! I&apos;m Snowless, a Minecraft thumbmaker (thumbnail artist) and 3D key artist with 3 years
                 of experience, making Blender renders for YouTubers and Marketplace developers.
               </p>
             </div>

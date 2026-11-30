@@ -107,7 +107,7 @@ function ChannelCard({ channel, index }) {
                 aria-label={`Watch ${name} video ${i + 1} on YouTube`}>
                 <SkeletonImage
                   src={`https://img.youtube.com/vi/${videoIdOf(w.videoUrl)}/mqdefault.jpg`}
-                  alt=""
+                  alt={`Minecraft thumbnail for ${name}, by Snowless`}
                   loading="lazy"
                   draggable={false}
                 />

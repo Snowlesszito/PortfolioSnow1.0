@@ -42,6 +42,7 @@ const person = {
   sameAs: [
     'https://x.com/Snowlesszito',
     'https://ytjobs.co/talent/profile/414383',
+    'https://vgen.co/Snowlesszito',
   ],
 }
 
@@ -100,7 +101,7 @@ export const ROUTES = [
     file: 'index.html',
     title: 'Snowless | Minecraft Thumbnail & Key Art Artist',
     description:
-      'Minecraft YouTube thumbnails, 3D renders and key art made in Blender by Snowless, with 3 years of experience creating for YouTubers and Marketplace developers.',
+      'Minecraft thumbmaker and key artist with 3 years of experience: YouTube thumbnails, 3D renders and key art made in Blender by Snowless for YouTubers and Marketplace developers.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
