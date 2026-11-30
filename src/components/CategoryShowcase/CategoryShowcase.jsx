@@ -10,7 +10,7 @@ import { artAlt } from '../../seo/artAlt'
  * alternando entre elas com um fade leve: a moldura 1 mostra as artes 1, 4, 7…,
  * a moldura 2 mostra 2, 5, 8… e a 3 mostra 3, 6, 9….
  * Para fixar uma arte numa moldura (sem alternar), troque `src: null` pela URL:
- *   { src: 'https://i.postimg.cc/xxxx/T1.jpg', alt: 'Cobblemon thumbnail', fill: 'white' }
+ *   { src: 'https://cdna.artstation.com/p/assets/images/images/.../large/snowless-t1.jpg', alt: 'Cobblemon thumbnail', fill: 'white' }
  * Se não houver imagem, aparece um bloco colorido (`fill`) no lugar.
  */
 const CATEGORIES = [

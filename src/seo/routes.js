@@ -98,7 +98,7 @@ export const ROUTES = [
   {
     path: '/',
     file: 'index.html',
-    title: 'Snowless | Thumbmaker & Key Artist',
+    title: 'Snowless | Minecraft Thumbnail & Key Art Artist',
     description:
       'Minecraft YouTube thumbnails, 3D renders and key art made in Blender by Snowless, with 3 years of experience creating for YouTubers and Marketplace developers.',
     jsonLd: {
@@ -113,7 +113,7 @@ export const ROUTES = [
           '@type': 'ProfilePage',
           '@id': `${SITE.url}/#webpage`,
           url: `${SITE.url}/`,
-          name: 'Snowless | Thumbmaker & Key Artist',
+          name: 'Snowless | Minecraft Thumbnail & Key Art Artist',
           inLanguage: 'en',
           isPartOf: { '@id': WEBSITE_ID },
           mainEntity: { '@id': PERSON_ID },
