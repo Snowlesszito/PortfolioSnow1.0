@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#57ACC8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--seo:start-->
+    <title>Commission Terms of Service | Snowless</title>
+    <meta name="description" content="How commissions with Snowless work: references, drafts, up to 3 revisions, 2 to 7 business day delivery, usage rights and payment terms." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://snowlesszito.com/tos" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Snowless" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://snowlesszito.com/tos" />
+    <meta property="og:title" content="Commission Terms of Service | Snowless" />
+    <meta property="og:description" content="How commissions with Snowless work: references, drafts, up to 3 revisions, 2 to 7 business day delivery, usage rights and payment terms." />
+    <meta property="og:image" content="https://snowlesszito.com/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Snowless, Minecraft thumbnail artist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Snowlesszito" />
+    <meta name="twitter:title" content="Commission Terms of Service | Snowless" />
+    <meta name="twitter:description" content="How commissions with Snowless work: references, drafts, up to 3 revisions, 2 to 7 business day delivery, usage rights and payment terms." />
+    <meta name="twitter:image" content="https://snowlesszito.com/og-preview.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://snowlesszito.com/#person","name":"Snowless","alternateName":"Snowlesszito","url":"https://snowlesszito.com/","image":"https://snowlesszito.com/site-assets/profile/avatar-216.webp","jobTitle":"Minecraft Thumbnail Artist and 3D Key Artist","description":"Snowless is a Minecraft artist who creates YouTube thumbnails, 3D renders and key art in Blender for content creators and Minecraft Marketplace developers.","knowsAbout":["Minecraft YouTube thumbnails","Minecraft 3D renders","Blender","Minecraft Marketplace key art","Minecraft profile pictures"],"sameAs":["https://x.com/Snowlesszito","https://ytjobs.co/talent/profile/414383","https://vgen.co/Snowlesszito"]},{"@type":"WebSite","@id":"https://snowlesszito.com/#website","url":"https://snowlesszito.com/","name":"Snowless","description":"Portfolio of Snowless, Minecraft thumbnail artist and 3D key artist.","inLanguage":"en","publisher":{"@id":"https://snowlesszito.com/#person"}},{"@type":"WebPage","@id":"https://snowlesszito.com/tos#webpage","url":"https://snowlesszito.com/tos","name":"Commission Terms of Service","inLanguage":"en","isPartOf":{"@id":"https://snowlesszito.com/#website"},"author":{"@id":"https://snowlesszito.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://snowlesszito.com/"},{"@type":"ListItem","position":2,"name":"Commission Terms of Service","item":"https://snowlesszito.com/tos"}]}}]}</script>
+    <!--seo:end-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tela inicial: skeleton no formato do hero (nada de rodinha de loading) */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #57ACC8;
+      padding: 1.4rem clamp(1.25rem, 5vw, 6rem);
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.4s ease;
+    }
+    #loading-screen.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ls-block {
+      position: relative;
+      overflow: hidden;
+      background: rgba(251, 254, 255, 0.22);
+    }
+    .ls-block::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      translate: -100% 0;
+      background: linear-gradient(90deg, transparent, rgba(251, 254, 255, 0.35), transparent);
+      animation: ls-shimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes ls-shimmer { to { translate: 100% 0; } }
+    .ls-nav { display: flex; align-items: center; gap: 1.5rem; }
+    .ls-logo { width: 120px; height: 28px; }
+    .ls-links { margin-left: auto; display: flex; gap: 1.5rem; }
+    .ls-link { width: 80px; height: 16px; }
+    .ls-cta { width: 130px; height: 44px; }
+    .ls-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+    .ls-copy { display: flex; flex-direction: column; gap: 1rem; }
+    .ls-title { height: clamp(44px, 6vw, 96px); }
+    .ls-title:nth-child(1) { width: 85%; }
+    .ls-title:nth-child(2) { width: 95%; }
+    .ls-title:nth-child(3) { width: 70%; }
+    .ls-text { height: 16px; width: 60%; margin-top: 1.5rem; }
+    .ls-text + .ls-text { margin-top: 0; width: 52%; }
+    .ls-buttons { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .ls-btn { width: 150px; height: 52px; }
+    .ls-render {
+      align-self: end;
+      justify-self: center;
+      width: min(100%, 520px);
+      aspect-ratio: 9 / 11;
+      max-height: 75vh;
+      border-radius: 300px 300px 0 0;
+    }
+    @media (max-width: 900px) {
+      .ls-links { display: none; }
+      .ls-main { grid-template-columns: 1fr; }
+      .ls-render { width: 80%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ls-block::after { animation: none; display: none; }
+    }
+  </style>
+    <script type="module" crossorigin src="/assets/index-D5wzYD92.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-HWfGL0ZA.css">
+  </head>
+  <body>
+    <div id="loading-screen" aria-busy="true" aria-label="Loading">
+      <div class="ls-nav">
+        <div class="ls-block ls-logo"></div>
+        <div class="ls-links">
+          <div class="ls-block ls-link"></div><div class="ls-block ls-link"></div>
+          <div class="ls-block ls-link"></div><div class="ls-block ls-link"></div>
+        </div>
+        <div class="ls-block ls-cta"></div>
+      </div>
+      <div class="ls-main">
+        <div class="ls-copy">
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-text"></div>
+          <div class="ls-block ls-text"></div>
+          <div class="ls-buttons"><div class="ls-block ls-btn"></div><div class="ls-block ls-btn"></div></div>
+        </div>
+        <div class="ls-block ls-render"></div>
+      </div>
+    </div>
+    <div id="root"><link rel="preload" as="image" href="/site-assets/banner/logo-nav.png"/><a href="#content" class="skip-link">Skip to content</a><div class="tos-page"><header class="ph"><nav class="ph-bar" aria-label="Site"><a class="ph-logo" aria-label="Snowless, home" href="/" data-discover="true"><img src="/site-assets/banner/logo-nav.png" alt="Snowless" width="678" height="160"/></a><a class="ph-back" href="/" data-discover="true"><span aria-hidden="true">←</span> Back to home</a></nav><div class="ph-inner"><h1 class="reveal reveal--text ph-title" style="--reveal-delay:0ms"><span class="reveal-inner">Terms of Service</span></h1><p class="reveal reveal--up ph-subtitle" style="--reveal-delay:120ms">Please read carefully before placing an order.</p></div><svg class="ph-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70c90-10 150-48 250-44s140 44 240 40 150-50 260-52 150 46 250 48 140-38 230-44 110 18 210 22V120Z"></path></svg></header><main class="tos-main"><ol class="tos-sections"><li class="reveal reveal--up tos-section" style="--reveal-delay:0ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">01</span>Commitment</h2><ul class="tos-list"><li>All requests will be reviewed and must comply with these Terms of Service.</li><li>Jobs are selected manually — the artist chooses the projects they want to work on. Some requests may be refused without justification.</li><li>Upon acceptance, the client will receive an order confirmation and can track progress via direct message.</li><li>The client must provide all necessary information and references before work begins (images, description, style, etc.).</li><li>It is recommended to gather everything in a single file or folder (PDF, Google Docs, or Google Drive).</li><li>The customer grants the artist the non-exclusive right to use their references solely for the execution of the commissioned artwork.</li><li>The artist undertakes to carry out the work in good faith, ensuring originality to the best of their knowledge.</li><li>The artist reserves the right to refuse requests with offensive or illegal content.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:80ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">02</span>Deadlines &amp; Process</h2><ul class="tos-list"><li>Standard delivery time is 2 to 7 business days, varying by complexity and waiting list.</li><li>The customer will receive an initial draft for approval before finalizing payment.</li><li>Progress updates (WIPs) may be requested, as long as they do not disrupt the workflow.</li><li>Final delivery via Google Drive, Discord, Twitter, or email — in PNG or JPG formats.</li><li>Original files (PSD, AI, etc.) are NOT provided.</li><li>If the deadline needs adjustment, the customer will be informed in advance.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">03</span>Content Restrictions</h2><ul class="tos-list"><li>The artist does not undertake work involving:</li><li>Explicit sexual content</li><li>Extreme gore</li><li>Offensive or discriminatory themes</li><li>Misuse of images of real people</li><li>Direct reproduction of other artists styles or works</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">04</span>Revisions &amp; Changes</h2><ul class="tos-list"><li>Up to 3 revisions are allowed during the drafting process at no additional cost.</li><li>After the final artwork is approved, only minor corrections will be accepted free of charge.</li><li>Major changes may incur additional charges, communicated before execution.</li><li>The client may not alter, edit, or redesign the final artwork without the artists permission.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">05</span>Communication</h2><ul class="tos-list"><li>Communication will take place exclusively via Discord, Twitter, and email.</li><li>The artists response time may vary up to 3 business days.</li><li>If the client fails to respond for more than 7 days without notice, the project may be considered abandoned and terminated without refund.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">06</span>Rights of Use</h2><ul class="tos-list"><li>The artist retains all copyright and may display the artwork in portfolios and social media unless confidentiality is requested.</li><li>The client has the right to personal and commercial use of the artwork.</li><li>Total exclusivity or transfer of rights must be agreed upon in advance and in writing.</li><li>Purchase does not grant rights to the source file or editing rights.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">07</span>Payment</h2><ul class="tos-list"><li>Payments accepted via: PayPal (international), Wise (international), or Pix.</li><li>Payment should only be made after the draft has been approved.</li><li>Orders not paid within 48 hours after invoicing may be canceled.</li><li>Prices are set in USD and may vary depending on complexity and deadlines.</li><li>Chargebacks after work has begun are not accepted.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">08</span>Cancellations &amp; Refunds</h2><ul class="tos-list"><li>The customer may cancel before work begins and receive a full refund.</li><li>If cancellation occurs after work has begun, the artist retains 30% of the amount.</li><li>After delivery of the sketch, there will be no refund.</li><li>If the artist is unable to complete the work due to force majeure, the customer receives a full refund.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">09</span>Confidentiality</h2><ul class="tos-list"><li>Personal or contact information exchanged is confidential and will not be shared without authorization.</li><li>The client may request complete confidentiality for an additional fee.</li><li>If no such request is made, the artist may display the artwork within 30 days of delivery.</li></ul></li><li class="reveal reveal--up tos-section" style="--reveal-delay:160ms"><h2 class="tos-section-title"><span class="tos-num" aria-hidden="true">10</span>Acceptance of the Agreement</h2><ul class="tos-list"><li>By placing an order, the customer declares they are aware of and agree to all terms herein.</li><li>This agreement comes into effect from the first communication (message, form, or payment).</li><li>The client is over 18 years old or has a legal guardian who can make this agreement on their behalf.</li></ul></li></ol></main><section class="tos-sign" aria-labelledby="tos-sign-title"><div class="tos-sign-inner"><h2 class="reveal reveal--text" style="--reveal-delay:0ms" id="tos-sign-title"><span class="reveal-inner">Ready to commission?</span></h2><p>Sign the agreement in your language to place your order.</p><div class="tos-sign-buttons"><a href="https://forms.gle/NTSsAXuvMmpjzW1z6" target="_blank" rel="noreferrer" class="tos-btn tos-btn--primary">Sign agreement (EN)</a><a href="https://forms.gle/xEzpdD53bQWxVXAE6" target="_blank" rel="noreferrer" class="tos-btn tos-btn--secondary">Sign agreement (PT-BR)</a></div></div></section></div></div>
+    <script>
+      (function() {
+        var p = new URLSearchParams(window.location.search).get('p');
+        if (p) window.history.replaceState(null, '', p);
+      })();
+    </script>
+  </body>
+</html>

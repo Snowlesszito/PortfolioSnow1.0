@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#57ACC8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--seo:start-->
+    <title>Minecraft Marketplace Key Art Portfolio | Snowless</title>
+    <meta name="description" content="Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D. See the key art portfolio and commission art for your next release." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://snowlesszito.com/keyarts" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Snowless" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://snowlesszito.com/keyarts" />
+    <meta property="og:title" content="Minecraft Marketplace Key Art Portfolio | Snowless" />
+    <meta property="og:description" content="Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D. See the key art portfolio and commission art for your next release." />
+    <meta property="og:image" content="https://snowlesszito.com/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Snowless, Minecraft thumbnail artist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Snowlesszito" />
+    <meta name="twitter:title" content="Minecraft Marketplace Key Art Portfolio | Snowless" />
+    <meta name="twitter:description" content="Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D. See the key art portfolio and commission art for your next release." />
+    <meta name="twitter:image" content="https://snowlesszito.com/og-preview.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://snowlesszito.com/#person","name":"Snowless","alternateName":"Snowlesszito","url":"https://snowlesszito.com/","image":"https://snowlesszito.com/site-assets/profile/avatar-216.webp","jobTitle":"Minecraft Thumbnail Artist and 3D Key Artist","description":"Snowless is a Minecraft artist who creates YouTube thumbnails, 3D renders and key art in Blender for content creators and Minecraft Marketplace developers.","knowsAbout":["Minecraft YouTube thumbnails","Minecraft 3D renders","Blender","Minecraft Marketplace key art","Minecraft profile pictures"],"sameAs":["https://x.com/Snowlesszito","https://ytjobs.co/talent/profile/414383","https://vgen.co/Snowlesszito"]},{"@type":"WebSite","@id":"https://snowlesszito.com/#website","url":"https://snowlesszito.com/","name":"Snowless","description":"Portfolio of Snowless, Minecraft thumbnail artist and 3D key artist.","inLanguage":"en","publisher":{"@id":"https://snowlesszito.com/#person"}},{"@type":"CollectionPage","@id":"https://snowlesszito.com/keyarts#webpage","url":"https://snowlesszito.com/keyarts","name":"Minecraft Marketplace Key Art","description":"Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D. See the key art portfolio and commission art for your next release.","about":"Minecraft Marketplace key art","inLanguage":"en","isPartOf":{"@id":"https://snowlesszito.com/#website"},"author":{"@id":"https://snowlesszito.com/#person"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://snowlesszito.com/"},{"@type":"ListItem","position":2,"name":"Minecraft Marketplace Key Art","item":"https://snowlesszito.com/keyarts"}]}}]}</script>
+    <!--seo:end-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tela inicial: skeleton no formato do hero (nada de rodinha de loading) */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #57ACC8;
+      padding: 1.4rem clamp(1.25rem, 5vw, 6rem);
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.4s ease;
+    }
+    #loading-screen.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ls-block {
+      position: relative;
+      overflow: hidden;
+      background: rgba(251, 254, 255, 0.22);
+    }
+    .ls-block::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      translate: -100% 0;
+      background: linear-gradient(90deg, transparent, rgba(251, 254, 255, 0.35), transparent);
+      animation: ls-shimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes ls-shimmer { to { translate: 100% 0; } }
+    .ls-nav { display: flex; align-items: center; gap: 1.5rem; }
+    .ls-logo { width: 120px; height: 28px; }
+    .ls-links { margin-left: auto; display: flex; gap: 1.5rem; }
+    .ls-link { width: 80px; height: 16px; }
+    .ls-cta { width: 130px; height: 44px; }
+    .ls-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+    .ls-copy { display: flex; flex-direction: column; gap: 1rem; }
+    .ls-title { height: clamp(44px, 6vw, 96px); }
+    .ls-title:nth-child(1) { width: 85%; }
+    .ls-title:nth-child(2) { width: 95%; }
+    .ls-title:nth-child(3) { width: 70%; }
+    .ls-text { height: 16px; width: 60%; margin-top: 1.5rem; }
+    .ls-text + .ls-text { margin-top: 0; width: 52%; }
+    .ls-buttons { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .ls-btn { width: 150px; height: 52px; }
+    .ls-render {
+      align-self: end;
+      justify-self: center;
+      width: min(100%, 520px);
+      aspect-ratio: 9 / 11;
+      max-height: 75vh;
+      border-radius: 300px 300px 0 0;
+    }
+    @media (max-width: 900px) {
+      .ls-links { display: none; }
+      .ls-main { grid-template-columns: 1fr; }
+      .ls-render { width: 80%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ls-block::after { animation: none; display: none; }
+    }
+  </style>
+    <script type="module" crossorigin src="/assets/index-D5wzYD92.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-HWfGL0ZA.css">
+  </head>
+  <body>
+    <div id="loading-screen" aria-busy="true" aria-label="Loading">
+      <div class="ls-nav">
+        <div class="ls-block ls-logo"></div>
+        <div class="ls-links">
+          <div class="ls-block ls-link"></div><div class="ls-block ls-link"></div>
+          <div class="ls-block ls-link"></div><div class="ls-block ls-link"></div>
+        </div>
+        <div class="ls-block ls-cta"></div>
+      </div>
+      <div class="ls-main">
+        <div class="ls-copy">
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-title"></div>
+          <div class="ls-block ls-text"></div>
+          <div class="ls-block ls-text"></div>
+          <div class="ls-buttons"><div class="ls-block ls-btn"></div><div class="ls-block ls-btn"></div></div>
+        </div>
+        <div class="ls-block ls-render"></div>
+      </div>
+    </div>
+    <div id="root"><link rel="preload" as="image" href="/site-assets/banner/logo-nav.png"/><link rel="preload" as="image" href="https://cdnb.artstation.com/p/assets/images/images/102/235/721/large/snowless-key1.jpg?1788824957"/><link rel="preload" as="image" href="https://cdnb.artstation.com/p/assets/images/images/102/235/727/large/snowless-key2.jpg?1788824965"/><link rel="preload" as="image" href="https://cdna.artstation.com/p/assets/images/images/102/235/724/large/snowless-key3.jpg?1788824961"/><a href="#content" class="skip-link">Skip to content</a><div class="gallery-page"><header class="ph"><nav class="ph-bar" aria-label="Site"><a class="ph-logo" aria-label="Snowless, home" href="/" data-discover="true"><img src="/site-assets/banner/logo-nav.png" alt="Snowless" width="678" height="160"/></a><a class="ph-back" href="/" data-discover="true"><span aria-hidden="true">←</span> Back to home</a></nav><div class="ph-inner"><h1 class="reveal reveal--text ph-title" style="--reveal-delay:0ms"><span class="reveal-inner"><span class="ph-eyebrow">Minecraft Marketplace</span> <!-- -->Key Arts</span></h1><p class="reveal reveal--up ph-subtitle" style="--reveal-delay:120ms">Key art for add-ons, skin packs and maps.</p></div><svg class="ph-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70c90-10 150-48 250-44s140 44 240 40 150-50 260-52 150 46 250 48 140-38 230-44 110 18 210 22V120Z"></path></svg></header><main class="gallery-main"><p class="gallery-intro">Key art for Minecraft Marketplace add-ons, skin packs and maps, rendered in 3D to show what your release is about at a glance on the store page.</p><div class="gallery-grid"><button type="button" class="gallery-item" style="animation-delay:0s" aria-label="Open in full size: Minecraft Marketplace key art by Snowless, #1"><span class="skel-img skeleton"><img src="https://cdnb.artstation.com/p/assets/images/images/102/235/721/large/snowless-key1.jpg?1788824957" alt="Minecraft Marketplace key art by Snowless, #1" draggable="false" loading="eager" decoding="async"/></span></button><button type="button" class="gallery-item" style="animation-delay:0.04s" aria-label="Open in full size: Minecraft Marketplace key art by Snowless, #2"><span class="skel-img skeleton"><img src="https://cdnb.artstation.com/p/assets/images/images/102/235/727/large/snowless-key2.jpg?1788824965" alt="Minecraft Marketplace key art by Snowless, #2" draggable="false" loading="eager" decoding="async"/></span></button><button type="button" class="gallery-item" style="animation-delay:0.08s" aria-label="Open in full size: Minecraft Marketplace key art by Snowless, #3"><span class="skel-img skeleton"><img src="https://cdna.artstation.com/p/assets/images/images/102/235/724/large/snowless-key3.jpg?1788824961" alt="Minecraft Marketplace key art by Snowless, #3" draggable="false" loading="eager" decoding="async"/></span></button></div><aside class="gcta" aria-labelledby="gcta-title"><div class="gcta-copy"><h2 id="gcta-title">Want <!-- -->key art for your next release<!-- -->?</h2><p>Send your idea and references on Discord (<strong>ssnowlesss</strong>). You get a draft for approval, up to 3 revisions, and delivery in 2 to 7 business days.</p></div><div class="gcta-actions"><a class="gcta-btn gcta-btn--primary" href="/tos" data-discover="true">Read the commission terms</a><a class="gcta-btn" href="/" data-discover="true">See all categories</a></div></aside><nav class="gnav" aria-labelledby="gnav-title"><h2 id="gnav-title" class="gnav-title">More Minecraft art</h2><ul class="gnav-list"><li><a class="gnav-link" href="/thumbnails" data-discover="true">Thumbnails<!-- --> <span aria-hidden="true">→</span></a></li><li><a class="gnav-link" href="/promotional" data-discover="true">Promotional<!-- --> <span aria-hidden="true">→</span></a></li><li><a class="gnav-link" href="/profiles" data-discover="true">Profile pictures<!-- --> <span aria-hidden="true">→</span></a></li></ul></nav></main></div></div>
+    <script>
+      (function() {
+        var p = new URLSearchParams(window.location.search).get('p');
+        if (p) window.history.replaceState(null, '', p);
+      })();
+    </script>
+  </body>
+</html>
