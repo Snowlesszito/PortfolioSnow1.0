@@ -214,7 +214,8 @@ export default function FinancePanel({ clients = [], refreshKey = 0 }) {
             <span>Cliente</span>
             <input list="fin-clients" placeholder="Nome do cliente" value={form.client} onChange={e => set('client', e.target.value)} />
             <datalist id="fin-clients">
-              {clients.map(c => <option key={c.code ?? c.name} value={c.name} />)}
+              {/* o código (iniciais) se repete entre clientes: não usar como key */}
+              {clients.map((c, i) => <option key={`${c.name}:${i}`} value={c.name} />)}
             </datalist>
           </label>
           <label>

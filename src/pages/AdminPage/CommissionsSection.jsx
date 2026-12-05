@@ -229,8 +229,10 @@ export default function CommissionsSection({ hidden, commissions, setCommissions
             <select value={selectedClient} onChange={e => setSelectedClient(e.target.value)}>
               <option value="">— selecionar cliente —</option>
               {[...(commissions.clients ?? [])].sort((a,b) => (a.name || '').localeCompare(b.name || ''))
-                .map(c => (
-                  <option key={c.code ?? c.name} value={c.name}>{c.name}</option>
+                // o código (iniciais) se repete entre clientes, então não serve de key:
+                // key repetida faz o React duplicar opções quando a lista muda
+                .map((c, i) => (
+                  <option key={`${c.name}:${i}`} value={c.name}>{c.name}</option>
                 ))}
             </select>
           </label>
