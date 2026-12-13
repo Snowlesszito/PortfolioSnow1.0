@@ -7,7 +7,7 @@ const sections = [
     title: '1 — Commitment',
     items: [
       'All requests will be reviewed and must comply with these Terms of Service.',
-      'Jobs are selected manually — the artist chooses the projects they want to work on. Some requests may be refused without justification.',
+      'Jobs are selected manually. The artist chooses the projects they want to work on. Some requests may be refused without justification.',
       'Upon acceptance, the client will receive an order confirmation and can track progress via direct message.',
       'The client must provide all necessary information and references before work begins (images, description, style, etc.).',
       'It is recommended to gather everything in a single file or folder (PDF, Google Docs, or Google Drive).',

@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/tos.html"
+        ],
+        "createdAt": "2026-11-29T20:08:22.543Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/profiles.html"
+        ],
+        "createdAt": "2026-11-29T20:08:22.660Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/promotional.html"
+        ],
+        "createdAt": "2026-11-29T20:08:22.783Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/keyarts.html"
+        ],
+        "createdAt": "2026-11-29T20:08:22.913Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/thumbnails.html"
+        ],
+        "createdAt": "2026-11-29T20:08:23.036Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "seo-work/raw/live-2026-11-29/index.html"
+        ],
+        "createdAt": "2026-11-29T20:08:23.164Z",
+        "reason": "Claude: immutable curl capture of the live site kept as SEO audit evidence, not editable source"
+      }
+    ]
+  }
+}
