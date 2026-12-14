@@ -1,54 +1,7 @@
+import { useEffect, useState } from 'react'
 import './Reviews.css'
 import Reveal from '../Reveal/Reveal'
-
-/*
- * Reviews reais de clientes, copiadas como foram escritas.
- * - avatar: troque `null` pela URL da foto de perfil quando tiver.
- * - name: `null` quando o nome não aparecia no print (mostra "Client").
- * Ordem: da mais recente para a mais antiga.
- */
-const REVIEWS = [
-  { name: 'yokasiri', avatar: null, date: 'Nov 2026', text: '', tags: [] },
-  {
-    name: 'ZighJace', avatar: null, date: 'Oct 2026',
-    text: 'Absolutely will be coming back! I gave what I wanted and they were able to bring what I wanted to life',
-    tags: ['Clear communication', 'Proactive updates', 'Very responsive', 'Attentive to details', 'Amazing skills', 'Professional', 'Great value', 'On time delivery'],
-  },
-  {
-    name: 'Traid', avatar: null, date: 'Sep 2026',
-    text: "One of the best Minecraft Renders I've seen! Definitely a go to if you need a thumbnail done.",
-    tags: ['On time delivery', 'Professional', 'Amazing skills', 'Great value', 'Clear communication', 'Proactive updates', 'Very responsive', 'Above and beyond'],
-  },
-  {
-    name: 'LookieMC', avatar: null, date: 'Sep 2026',
-    text: 'this guy is the shit. SNOWLESS IS THE GOAT!!',
-    tags: ['On time delivery', 'Professional', 'Great value', 'Clear communication', 'Very responsive', 'Proactive updates', 'Above and beyond', 'Attentive to details', 'Amazing skills'],
-  },
-  {
-    name: 'quartzlegacy', avatar: null, date: 'Aug 2026',
-    text: 'I love the results, very much worth the cost!',
-    tags: ['Professional', 'Amazing skills', 'Clear communication', 'Very responsive'],
-  },
-  {
-    name: 'Basic_Fortress', avatar: null, date: 'Jul 2026',
-    text: 'Really chill guy, understanding and very very hard worker',
-    tags: ['Professional', 'Great value', 'Proactive updates', 'Very responsive'],
-  },
-  {
-    name: 'LuckyRNG', avatar: null, date: 'Jun 2026',
-    text: 'Amazing work! Definitely recommend! Such a flexible and create artist!!!',
-    tags: ['On time delivery', 'Professional', 'Amazing skills', 'Great value', 'Clear communication', 'Proactive updates', 'Very responsive', 'Receptive to feedback', 'Attentive to details', 'Above and beyond'],
-  },
-  {
-    name: 'LowQKrylo', avatar: null, date: 'Jun 2026', text: '',
-    tags: ['On time delivery', 'Professional', 'Amazing skills'],
-  },
-  {
-    name: 'iiTzViridian', avatar: null, date: 'Nov 2025',
-    text: 'Very underrated designer, they were able to replicate all my thoughts perfectly and encapsulate the feel I wanted for what I commissioned, expect me to commission more!',
-    tags: ['Professional', 'Amazing skills', 'Great value', 'Clear communication', 'Proactive updates', 'Very responsive', 'Above and beyond', 'Attentive to details', 'Receptive to feedback'],
-  },
-]
+import { DEFAULT_REVIEWS, loadReviews } from '../../services/reviews'
 
 const MAX_TAGS = 4
 
@@ -66,8 +19,9 @@ function Stars() {
 }
 
 function ReviewCard({ review, index }) {
-  const name = review.name ?? 'Client'
-  const extraTags = review.tags.length - MAX_TAGS
+  const name = review.name || 'Client'
+  const tags = review.tags ?? []
+  const extraTags = tags.length - MAX_TAGS
   return (
     <Reveal as="li" className="rv-card" delay={(index % 3) * 90}>
       <div className="rv-top">
@@ -83,9 +37,9 @@ function ReviewCard({ review, index }) {
 
       {review.text && <blockquote className="rv-text">{review.text}</blockquote>}
 
-      {review.tags.length > 0 && (
+      {tags.length > 0 && (
         <ul className="rv-tags" aria-label="Highlights">
-          {review.tags.slice(0, MAX_TAGS).map(t => <li key={t}>{t}</li>)}
+          {tags.slice(0, MAX_TAGS).map(t => <li key={t}>{t}</li>)}
           {extraTags > 0 && <li className="rv-tags-more">+{extraTags}</li>}
         </ul>
       )}
@@ -94,6 +48,19 @@ function ReviewCard({ review, index }) {
 }
 
 export default function Reviews() {
+  // começa com a lista padrão (igual ao HTML do prerender) e troca pela salva
+  const [reviews, setReviews] = useState(DEFAULT_REVIEWS)
+
+  useEffect(() => {
+    let active = true
+    loadReviews()
+      .then(items => { if (active) setReviews(items) })
+      .catch(err => console.warn('[reviews] load failed', err))
+    return () => { active = false }
+  }, [])
+
+  if (reviews.length === 0) return null
+
   return (
     <section className="rv-section" aria-labelledby="rv-title">
       <div className="rv-inner">
@@ -101,7 +68,7 @@ export default function Reviews() {
           <Reveal as="h2" variant="text" id="rv-title">Reviews</Reveal>
         </div>
         <ul className="rv-grid">
-          {REVIEWS.map((r, i) => <ReviewCard key={`${r.date}-${i}`} review={r} index={i} />)}
+          {reviews.map((r, i) => <ReviewCard key={r.id} review={r} index={i} />)}
         </ul>
       </div>
     </section>

@@ -10,6 +10,7 @@ import FinancePanel from './FinancePanel'
 import CommissionsSection from './CommissionsSection'
 import ArtsSection from './ArtsSection'
 import ChannelsSection from './ChannelsSection'
+import ReviewsSection from './ReviewsSection'
 import { INITIAL_COMMISSIONS } from './adminShared'
 
 const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
@@ -20,6 +21,7 @@ const ICONS = {
   finance: 'M1 3h14v10H1zm2 2v6h10V5zm4 1h2v1h1v1H8v1h2v3H9v1H7v-1H6v-1h2V9H6V6h1z',
   arts: 'M1 2h14v12H1zm2 2v6l3-3 2 2 2-3 3 4V4zm8 1h2v2h-2z',
   channels: 'M1 3h14v10H1zm5 3v4l4-2z',
+  reviews: 'M8 1l2 4.5 5 .5-3.8 3.3L12.300 14 8 11.500 3.700 14l1.100-4.700L1 6l5-.5z',
 }
 
 const SECTIONS = [
@@ -27,10 +29,11 @@ const SECTIONS = [
   { id: 'finance', label: 'Finanças' },
   { id: 'arts', label: 'Artes' },
   { id: 'channels', label: 'Canais' },
+  { id: 'reviews', label: 'Reviews' },
 ]
 
 // ─── componente principal ─────────────────────────────────────────────────────
-// Cada aba tem seu componente. Comissões, Artes e Canais ficam montadas o tempo
+// Cada aba tem seu componente. Comissões, Artes, Canais e Reviews ficam montadas o tempo
 // todo (a inativa só fica escondida), para carregar tudo ao abrir o painel e não
 // perder o que está sendo editado ao trocar de aba.
 
@@ -98,6 +101,8 @@ export default function AdminPage() {
         <ArtsSection hidden={section !== 'arts'} />
 
         <ChannelsSection hidden={section !== 'channels'} />
+
+        <ReviewsSection hidden={section !== 'reviews'} />
 
       </main>
     </div>
