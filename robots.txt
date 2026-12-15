@@ -1,0 +1,9 @@
+# Snowless — Minecraft thumbnail artist portfolio (https://snowlesszito.com)
+# All public pages, styles, scripts and images may be crawled.
+# Site map: https://snowlesszito.com/sitemap.xml
+# Plain-text overview for AI assistants: https://snowlesszito.com/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://snowlesszito.com/sitemap.xml
