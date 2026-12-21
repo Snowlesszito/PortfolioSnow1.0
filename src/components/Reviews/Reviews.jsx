@@ -62,7 +62,7 @@ export default function Reviews() {
   if (reviews.length === 0) return null
 
   return (
-    <section className="rv-section" aria-labelledby="rv-title">
+    <section id="reviews" className="rv-section" aria-labelledby="rv-title">
       <div className="rv-inner">
         <div className="rv-head">
           <Reveal as="h2" variant="text" id="rv-title">Reviews</Reveal>

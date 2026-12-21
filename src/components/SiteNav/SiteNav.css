@@ -1,0 +1,169 @@
+/* ── Menu do topo (Home e páginas internas), sobre o azul ── */
+.site-nav {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 1.4rem clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav-brand {
+  display: block;
+  line-height: 0;
+}
+
+/* logo (versão recortada do Banner.png) */
+.site-nav-brand img {
+  display: block;
+  height: clamp(36px, 4vw, 52px);
+  width: auto;
+}
+
+.site-nav-links {
+  margin-left: auto;
+}
+
+.site-nav-links ul {
+  display: flex;
+  gap: 2.25rem;
+  list-style: none;
+}
+
+/* navy sobre o --blue-bg: 4.65:1 (AA) */
+.site-nav .site-nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--navy);
+  transition: border-color 0.2s;
+}
+
+.site-nav .site-nav-links a:hover {
+  border-color: rgba(12, 45, 66, 0.4);
+}
+
+/* ativo: sublinhado navy, discreto */
+.site-nav .site-nav-links a[aria-current] {
+  border-color: var(--navy);
+}
+
+/* "Work with me": o item mais forte do menu, no padrão do botão principal
+   (.cta no App.css: dourado chapado, corte no canto e seta na ponta).
+   Aqui só fica um pouco menor, para caber na barra. */
+.site-nav .site-nav-cta {
+  min-height: 2.9rem;
+  font-size: 1rem;
+}
+
+.site-nav .site-nav-cta .cta-label {
+  padding: 0.7rem 1.1rem;
+}
+
+.site-nav .site-nav-cta .cta-arrow {
+  min-width: 2.6rem;
+  padding: 0 0.7rem;
+}
+
+.site-nav :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* tablet: menu numa linha própria embaixo; alvos de toque de 44px */
+@media (max-width: 900px) {
+  .site-nav {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .site-nav-brand {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-nav-links {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav-links ul {
+    gap: 1.75rem;
+    white-space: nowrap;
+  }
+
+  .site-nav .site-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-nav .site-nav-cta {
+    margin-left: auto;
+  }
+}
+
+/* celular: logo e "Work with me" lado a lado, menu inteiro embaixo */
+@media (max-width: 600px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    padding: 1rem 1.25rem 0.5rem;
+  }
+
+  .site-nav-brand img {
+    height: auto;
+    width: 100%;
+    max-width: 150px;
+  }
+
+  .site-nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow: visible;
+  }
+
+  .site-nav-links ul {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    row-gap: 0;
+  }
+
+  .site-nav .site-nav-links a {
+    font-size: clamp(0.85rem, 3.8vw, 1rem);
+  }
+
+  .site-nav .site-nav-cta {
+    margin-left: 0;
+    min-height: 44px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .site-nav .site-nav-cta .cta-label {
+    padding: 0.55rem 0.8rem;
+  }
+
+  .site-nav .site-nav-cta .cta-arrow {
+    min-width: 2.2rem;
+    padding: 0 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .site-nav-links a {
+    transition: none;
+  }
+}

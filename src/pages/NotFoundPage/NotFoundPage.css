@@ -63,27 +63,9 @@
   color: var(--navy);
 }
 
+/* botão principal: visual em .cta (App.css) */
 .nf-page .nf-btn {
   margin-top: 0.75rem;
-  padding: 0.95rem 1.6rem;
-  background: linear-gradient(180deg, #FFD25A, var(--gold));
-  color: var(--navy);
-  border: var(--clay-border);
-  box-shadow: var(--clay-btn);
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
-  border-radius: var(--radius-btn);
-}
-
-.nf-page .nf-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn-hover);
-}
-
-.nf-page .nf-btn:active {
-  transform: translateY(2px);
-  box-shadow: var(--clay-btn-press);
 }
 
 .nf-page :focus-visible {
@@ -102,5 +84,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nf-code { animation: none; }
-  .nf-page .nf-btn { transition: none; }
 }

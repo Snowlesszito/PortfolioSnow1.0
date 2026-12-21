@@ -1,24 +1,15 @@
-import { Link } from 'react-router-dom'
 import Reveal from '../Reveal/Reveal'
+import SiteNav from '../SiteNav/SiteNav'
 import './PageHeader.css'
-
-const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
 
 /*
  * Cabeçalho das páginas internas, no mesmo tema do hero da home:
- * faixa azul, logo, voltar, título branco gigante e a onda que leva ao branco.
+ * faixa azul, menu do topo, título branco gigante e a onda que leva ao branco.
  */
 export default function PageHeader({ title, eyebrow, subtitle, children }) {
   return (
     <header className="ph">
-      <nav className="ph-bar" aria-label="Site">
-        <Link to="/" className="ph-logo" aria-label="Snowless, home">
-          <img src={LOGO} alt="Snowless" width="678" height="160" />
-        </Link>
-        <Link to="/" className="ph-back">
-          <span aria-hidden="true">←</span> Back to home
-        </Link>
-      </nav>
+      <SiteNav as="div" />
 
       <div className="ph-inner">
         <Reveal as="h1" variant="text" className="ph-title">

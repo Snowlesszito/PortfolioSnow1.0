@@ -218,8 +218,9 @@ export default function CategoryShowcase() {
             <p className="cat-counter">{pad(i + 1)} / {pad(CATEGORIES.length)}</p>
             <h2 id={`cat-title-${cat.id}`} className="cat-title">{cat.title}</h2>
             <p className="cat-subtitle">{cat.subtitle}</p>
-            <Link to={cat.path} className="cat-btn" aria-label={cat.linkLabel}>
-              See all <span aria-hidden="true">→</span>
+            <Link to={cat.path} className="cta cat-btn" aria-label={cat.linkLabel}>
+              <span className="cta-label">See all</span>
+              <span className="cta-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
             </Link>
           </div>
 

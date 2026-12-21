@@ -118,46 +118,4 @@
   gap: 0.85rem;
 }
 
-.tos-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.95rem 1.6rem;
-  border: var(--clay-border);
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
-  border-radius: var(--radius-btn);
-}
-
-.tos-page .tos-btn--primary {
-  background: linear-gradient(180deg, #FFD25A, var(--gold));
-  color: var(--navy);
-  box-shadow: var(--clay-btn-dark);
-  border-radius: var(--radius-btn);
-}
-
-.tos-page .tos-btn--primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn-dark-hover);
-}
-
-.tos-page .tos-btn--secondary {
-  border-color: var(--white);
-  color: var(--white);
-  border-radius: var(--radius-btn);
-}
-
-.tos-page .tos-btn--secondary:hover {
-  background: var(--white);
-  color: var(--navy);
-  box-shadow: var(--clay-btn);
-}
-
-.tos-btn:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tos-btn { transition: none; }
-}
+/* botões: .cta e .cta-ghost--light (App.css) */

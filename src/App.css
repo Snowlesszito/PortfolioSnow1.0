@@ -440,6 +440,121 @@ button, input, textarea, select {
   }
 }
 
+/* ── Botões públicos (fora do menu) ─────────────────────────────────────────
+   .cta: principal. Dourado chapado, reto, com corte diagonal no canto superior
+   direito e a seta numa área própria na ponta, separada por uma linha fina.
+   O corte fica no ::before (clip-path no próprio botão cortaria o foco).
+   .cta-ghost: secundário. Transparente, contorno fino; --light sobre azul/navy.
+   Texto com 1.1875rem e negrito = "texto grande" do WCAG: o branco passa no AA
+   (3:1) também sobre o --blue-bg. :root na cor vence o ".home a { inherit }". */
+.cta,
+.cta-ghost {
+  display: inline-flex;
+  min-height: 3.25rem;
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  /* em tela estreita o texto quebra em vez de vazar */
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.cta {
+  --cta-cut: 14px;
+  position: relative;
+  isolation: isolate;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 6px 10px rgba(12, 45, 66, 0.22));
+  transition: transform 0.15s, filter 0.15s;
+}
+
+:root .cta {
+  color: var(--navy);
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  clip-path: polygon(0 0, calc(100% - var(--cta-cut)) 0, 100% var(--cta-cut), 100% 100%, 0 100%);
+}
+
+/* o rótulo ocupa a sobra: em botão largo (celular) a seta segue na ponta direita */
+.cta-label {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.3rem;
+}
+
+.cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  padding: 0 0.85rem;
+  border-left: 1.5px solid rgba(12, 45, 66, 0.5);
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 10px 14px rgba(12, 45, 66, 0.28));
+}
+
+.cta:active {
+  transform: translateY(1px);
+  filter: none;
+}
+
+.cta-ghost {
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.3rem;
+  background: transparent;
+  border: 1.5px solid var(--navy);
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+:root .cta-ghost {
+  color: var(--navy);
+}
+
+:root .cta-ghost:hover {
+  transform: translateY(-2px);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.cta-ghost--light {
+  border-color: var(--white);
+}
+
+:root .cta-ghost--light {
+  color: var(--white);
+}
+
+:root .cta-ghost--light:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.cta-ghost:active {
+  transform: translateY(1px);
+}
+
 /* ── Acessibilidade ─────────────────────────────────────────────────────── */
 
 /* foco visível padrão do site: contorno dourado de 3px com folga */

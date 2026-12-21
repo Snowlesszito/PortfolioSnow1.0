@@ -39,7 +39,10 @@ export default function NotFoundPage() {
         <Pixel404 />
         <h1 className="nf-title">Page not found</h1>
         <p className="nf-subtitle">This block doesn&apos;t exist. The address may be wrong or the page was moved.</p>
-        <Link to="/" className="nf-btn">Back to home</Link>
+        <Link to="/" className="cta nf-btn">
+          <span className="cta-label">Back to home</span>
+          <span className="cta-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
+        </Link>
       </div>
     </main>
   )

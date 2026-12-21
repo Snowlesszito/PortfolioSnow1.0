@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigationType } from 'react-router-dom'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import './Home.css'
 import CategoryShowcase from '../../components/CategoryShowcase/CategoryShowcase'
 import BeforeAfterSlider from '../../components/BeforeAfterSlider/BeforeAfterSlider'
@@ -8,6 +8,8 @@ import Reveal from '../../components/Reveal/Reveal'
 import WorkedWith from '../../components/WorkedWith/WorkedWith'
 import Reviews from '../../components/Reviews/Reviews'
 import HowToCommission from '../../components/HowToCommission/HowToCommission'
+import SiteNav from '../../components/SiteNav/SiteNav'
+import { followSection } from '../../components/SiteNav/sectionScroll'
 
 // avatar leve (o original tem 2,6 MB e 3840px; aqui ele aparece com 72px)
 const AVATAR_DIR = `${import.meta.env.BASE_URL}site-assets/profile/`
@@ -27,13 +29,6 @@ const PAINT = [
   { x: 20,  h: 125, s: 14, t: 2.7, d: 0.7,  o: 12, c: 'gold' },
   { x: -22, h: 95,  s: 9,  t: 2.0, d: 1.9,  o: -10, c: 'light' },
   { x: 4,   h: 170, s: 10,  t: 3.6, d: 1.1,  o: 2,  c: 'gold' },
-]
-const LOGO = `${import.meta.env.BASE_URL}site-assets/banner/logo-nav.png`
-const NAV = [
-  { label: 'Thumbnails', to: '/thumbnails' },
-  { label: 'Key Arts', to: '/keyarts' },
-  { label: 'Promotional', to: '/promotional' },
-  { label: 'Profiles', to: '/profiles' },
 ]
 
 const DISCORD_USER = 'ssnowlesss'
@@ -88,6 +83,7 @@ function Home() {
   // Posição da Home: guardada ao sair (por qualquer link) e restaurada só no
   // voltar/avançar do navegador (POP). Entrando por link, abre no topo.
   const navType = useNavigationType()
+  const { hash } = useLocation()
   useLayoutEffect(() => {
     const saved = sessionStorage.getItem('homeScrollY')
     sessionStorage.removeItem('homeScrollY')
@@ -107,6 +103,12 @@ function Home() {
     // só na montagem: o tipo de navegação que trouxe a Home
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // chegando por /#secao (menu nas páginas internas): rola até a seção
+  useEffect(() => {
+    if (!hash) return
+    return followSection(decodeURIComponent(hash.slice(1)))
+  }, [hash])
 
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
@@ -133,19 +135,7 @@ function Home() {
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="sunburst" aria-hidden="true" />
 
-        <header className="home-nav">
-          <Link to="/" className="home-brand" aria-label="Snowless, home">
-            <img src={LOGO} alt="Snowless" width="678" height="160" />
-          </Link>
-          <nav aria-label="Main">
-            <ul>
-              {NAV.map(n => (
-                <li key={n.to}><NavLink to={n.to}>{n.label}</NavLink></li>
-              ))}
-            </ul>
-          </nav>
-          <a href="#contact" className="home-nav-cta" onClick={scrollToSection('contact')}>Work with me</a>
-        </header>
+        <SiteNav className="home-nav" />
 
         <div className="hero-inner" id="content" tabIndex={-1}>
           <div className="hero-copy">
@@ -171,8 +161,11 @@ function Home() {
               </p>
             </div>
             <div className="hero-actions">
-              <a href="#categories" className="btn btn-primary" onClick={scrollToSection('categories')}>See my work</a>
-              <Link to="/tos" className="btn btn-on-blue">Commission terms</Link>
+              <a href="#categories" className="cta" onClick={scrollToSection('categories')}>
+                <span className="cta-label">See my work</span>
+                <span className="cta-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
+              </a>
+              <Link to="/tos" className="cta-ghost cta-ghost--light">Commission terms</Link>
             </div>
           </div>
 
@@ -248,7 +241,7 @@ function Home() {
             <li>
               <button
                 type="button"
-                className="btn btn-primary btn-reveal"
+                className="cta cta--solo btn-reveal"
                 onClick={copyDiscord}
                 aria-label={`Copy Discord user ${DISCORD_USER}`}
               >
@@ -264,7 +257,7 @@ function Home() {
                   href={c.href}
                   target="_blank"
                   rel="noreferrer"
-                  className={`btn btn-on-navy btn-with-icon${c.reveal ? ' btn-reveal' : ''}`}
+                  className={`cta-ghost cta-ghost--light btn-with-icon${c.reveal ? ' btn-reveal' : ''}`}
                   aria-label={c.reveal ? `${c.label} ${c.reveal}` : undefined}
                 >
                   <svg className="btn-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[c.id]}</svg>

@@ -44,7 +44,7 @@ export default function CommissionPanel() {
   ]
 
   return (
-    <section className="cp-section" aria-labelledby="cp-title" aria-busy={loading}>
+    <section id="commission-status" className="cp-section" aria-labelledby="cp-title" aria-busy={loading}>
       <div className="cp-inner">
         <div className="cp-head">
           <Reveal as="h2" variant="text" id="cp-title">Commission status</Reveal>

@@ -26,8 +26,11 @@ export default function GalleryCta({ what, current }) {
         </p>
       </div>
       <div className="gcta-actions">
-        <Link to="/tos" className="gcta-btn gcta-btn--primary">Read the commission terms</Link>
-        <Link to="/" className="gcta-btn">See all categories</Link>
+        <Link to="/tos" className="cta">
+          <span className="cta-label">Read the commission terms</span>
+          <span className="cta-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
+        </Link>
+        <Link to="/" className="cta-ghost cta-ghost--light">See all categories</Link>
       </div>
     </aside>
 

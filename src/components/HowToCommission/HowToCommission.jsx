@@ -37,7 +37,7 @@ export default function HowToCommission() {
           ))}
         </ol>
 
-        <Link to="/tos" className="htc-link">Read the full commission terms</Link>
+        <Link to="/tos" className="cta-ghost cta-ghost--light htc-link">Read the full commission terms</Link>
       </div>
     </section>
   )

@@ -29,87 +29,22 @@
   outline-offset: 3px;
 }
 
-/* ── Botões (1 dourado por tela) ──
-   Retos e blocky: nada de pílula, nada de brilho no hover.
-   O hover sobe o botão e aumenta a sombra dura. */
-.btn {
-  display: inline-flex;
+/* Botões: as variantes .cta (principal) e .cta-ghost (secundário) ficam no App.css.
+   Discord no rodapé: principal só com ícone (copiar não leva a outra página, sem seta) */
+.cta--solo {
   align-items: center;
-  padding: 0.95rem 1.6rem;
-  border: var(--clay-border);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
-  border-radius: var(--radius-btn);
 }
 
-.btn-primary {
-  background: linear-gradient(180deg, #FFD25A, var(--gold));
-  color: var(--navy) !important;
-  box-shadow: var(--clay-btn);
-  border-radius: var(--radius-btn);
+/* contatos do rodapé são controles pequenos: mantêm o tamanho de texto normal */
+.home-contacts .cta,
+.home-contacts .cta-ghost {
+  font-size: 1rem;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn-hover);
-}
-
-.btn-primary:active {
-  transform: translateY(2px);
-  box-shadow: var(--clay-btn-press);
-}
-
-.btn-secondary {
-  color: var(--navy) !important;
-}
-
-/* secundários são transparentes e ficam brancos no hover e no foco */
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
-  background: var(--white);
-  color: var(--navy) !important;
-  box-shadow: var(--clay-btn);
-}
-
-/* secundário sobre o azul: borda e texto navy (branco pequeno no azul não passa no AA) */
-.btn-on-blue {
-  border-color: var(--navy);
-  color: var(--navy) !important;
-  font-weight: 700;
-}
-
-.btn-on-blue:hover,
-.btn-on-blue:focus-visible {
-  background: var(--white);
-  color: var(--navy) !important;
-  box-shadow: var(--clay-btn);
-}
-
-.btn-on-navy {
-  border-color: var(--white);
-  color: var(--white) !important;
-}
-
-.btn-on-navy:hover,
-.btn-on-navy:focus-visible {
-  background: var(--white);
-  color: var(--navy) !important;
-  box-shadow: var(--clay-btn-dark);
-}
-
-/* no rodapé navy, a sombra do botão dourado é ciano para aparecer */
-.home-footer .btn-primary {
-  box-shadow: var(--clay-btn-dark);
-  border-radius: var(--radius-btn);
-}
-
-.home-footer .btn-primary:hover {
-  box-shadow: var(--clay-btn-dark-hover);
-}
-
-.home-footer .btn-primary:active {
-  box-shadow: var(--clay-btn-press);
+/* .cta zera o padding (fica no .cta-label); o Discord não tem label */
+.home-contacts .cta--solo,
+.home-contacts .btn-reveal {
+  padding: 0.95rem 1.1rem;
 }
 
 /* botões de contato com ícone.
@@ -231,92 +166,7 @@
   to { rotate: 360deg; }
 }
 
-/* ── Nav ── */
-.home-nav {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  padding: 1.4rem clamp(1.25rem, 4vw, 4rem);
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.home-brand {
-  display: block;
-  line-height: 0;
-}
-
-/* logo (versão recortada do Banner.png) */
-.home-brand img {
-  display: block;
-  height: clamp(36px, 4vw, 52px);
-  width: auto;
-}
-
-.home-nav nav {
-  margin-left: auto;
-}
-
-.home-nav ul {
-  display: flex;
-  gap: 1.75rem;
-  list-style: none;
-}
-
-.home-nav nav a {
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
-  color: var(--navy);
-  transition: border-color 0.2s;
-}
-
-.home-nav nav a:hover,
-.home-nav nav a[aria-current='page'] {
-  border-color: var(--navy);
-}
-
-/* "Work with me": bloco branco sólido com sombra dura, o item mais forte do menu
-   (o dourado fica reservado para o "See my work", 1 por tela) */
-.home-nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 1rem;
-  padding: 0.8rem 1.35rem;
-  border: var(--clay-border);
-  background: var(--white);
-  color: var(--navy) !important;
-  box-shadow: var(--clay-btn);
-  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
-  border-radius: var(--radius-btn);
-}
-
-/* quadradinho dourado: detalhe de destaque (forma, não texto) */
-.home-nav-cta::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  background: var(--gold);
-  border: var(--clay-border);
-  flex: none;
-  border-radius: 4px;
-}
-
-.home-nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn-hover);
-}
-
-.home-nav-cta:active {
-  transform: translateY(2px);
-  box-shadow: var(--clay-btn-press);
-}
+/* ── Nav: estilos em components/SiteNav/SiteNav.css ── */
 
 /* ── Conteúdo do hero ── */
 .hero-inner {
@@ -739,28 +589,6 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .home-nav {
-    flex-wrap: wrap;
-    row-gap: 0.75rem;
-  }
-
-  .home-nav nav {
-    order: 3;
-    flex-basis: 100%;
-    margin-left: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .home-nav ul {
-    gap: 1.25rem;
-    white-space: nowrap;
-  }
-
-  .home-nav-cta {
-    margin-left: auto;
-  }
-
   .hero-inner {
     grid-template-columns: 1fr;
     padding-top: 2rem;
@@ -795,73 +623,14 @@
 
 /* celular: alvos de toque de pelo menos 44px */
 @media (max-width: 900px) {
-  .home-brand {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .home-nav nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
   .home-footer small a {
     display: inline-block;
     padding-block: 0.9rem;
   }
 }
 
-/* celular: logo e "Work with me" lado a lado numa linha só, menu inteiro
-   embaixo (sem item cortado na borda) e o hero mais compacto */
+/* celular: hero mais compacto (o menu fica em SiteNav.css) */
 @media (max-width: 600px) {
-  .home-nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 0.75rem;
-    row-gap: 0.5rem;
-    padding: 1rem 1.25rem 0.5rem;
-  }
-
-  .home-brand img {
-    height: auto;
-    width: 100%;
-    max-width: 150px;
-  }
-
-  .home-nav nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    overflow: visible;
-  }
-
-  .home-nav ul {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 0.75rem;
-    row-gap: 0;
-  }
-
-  .home-nav nav a {
-    font-size: clamp(0.85rem, 3.8vw, 1rem);
-  }
-
-  .home-nav-cta {
-    margin-left: 0;
-    gap: 0.45rem;
-    padding: 0.6rem 0.85rem;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    box-shadow: var(--clay-btn);
-  }
-
-  .home-nav-cta::before {
-    width: 8px;
-    height: 8px;
-  }
-
   .hero-inner {
     padding-top: 1.25rem;
     gap: 1rem;
@@ -890,11 +659,16 @@
   }
 
   /* os dois botões dividem a largura e ficam do mesmo tamanho */
-  .hero-actions .btn {
+  .hero-actions .cta,
+  .hero-actions .cta-ghost {
     flex: 1 1 auto;
     justify-content: center;
-    padding-inline: 1.1rem;
     white-space: nowrap;
+  }
+
+  /* no .cta o espaço interno fica no rótulo (a seta encosta na ponta) */
+  .hero-actions .cta-ghost {
+    padding-inline: 1.1rem;
   }
 
   /* a tinta dourada sobe menos, para não passar por cima dos botões */
@@ -922,8 +696,8 @@
 
   .thumb-tile,
   .keyart-tile,
-  .btn,
-  .home-nav-cta {
+  .cta,
+  .cta-ghost {
     transition: none;
   }
 }

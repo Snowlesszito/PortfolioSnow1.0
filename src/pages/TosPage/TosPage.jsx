@@ -132,10 +132,11 @@ function TosPage() {
           <Reveal as="h2" variant="text" id="tos-sign-title">Ready to commission?</Reveal>
           <p>Sign the agreement in your language to place your order.</p>
           <div className="tos-sign-buttons">
-            <a href="https://forms.gle/NTSsAXuvMmpjzW1z6" target="_blank" rel="noreferrer" className="tos-btn tos-btn--primary">
-              Sign agreement (EN)
+            <a href="https://forms.gle/NTSsAXuvMmpjzW1z6" target="_blank" rel="noreferrer" className="cta">
+              <span className="cta-label">Sign agreement (EN)</span>
+              <span className="cta-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
             </a>
-            <a href="https://forms.gle/xEzpdD53bQWxVXAE6" target="_blank" rel="noreferrer" className="tos-btn tos-btn--secondary">
+            <a href="https://forms.gle/xEzpdD53bQWxVXAE6" target="_blank" rel="noreferrer" className="cta-ghost cta-ghost--light">
               Sign agreement (PT-BR)
             </a>
           </div>

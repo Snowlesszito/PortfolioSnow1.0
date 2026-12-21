@@ -118,38 +118,11 @@
   transition: color 0.6s ease;
 }
 
-/* ── Botão blocky (único dourado da tela) ── */
+/* ── Botão principal da categoria (visual em .cta, no App.css) ── */
 .cat-showcase .cat-btn {
   margin-top: 2.25rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 1rem 1.8rem;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--navy);
-  background: linear-gradient(180deg, #FFD25A, var(--gold));
-  border: var(--clay-border);
-  box-shadow: var(--clay-btn);
-  transition: transform 0.15s, box-shadow 0.15s;
-  border-radius: var(--radius-btn);
 }
 
-/* hover blocky: sobe e a sombra dura cresce, sem brilho */
-.cat-showcase .cat-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn-hover);
-}
-
-.cat-showcase .cat-btn:active {
-  transform: translateY(3px);
-  box-shadow: var(--clay-btn-press);
-}
-
-.cat-showcase .cat-btn:focus-visible,
 .cat-showcase .cat-dots button:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;

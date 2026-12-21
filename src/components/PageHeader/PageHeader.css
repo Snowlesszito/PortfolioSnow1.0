@@ -10,51 +10,6 @@
   overflow: hidden;
 }
 
-.ph-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem clamp(1.25rem, 4vw, 4rem);
-}
-
-.ph-logo {
-  display: block;
-  line-height: 0;
-}
-
-.ph-logo img {
-  height: clamp(36px, 4vw, 52px);
-  width: auto;
-}
-
-/* secundário sobre o azul: borda e texto navy (contraste AA) */
-.ph .ph-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.2rem;
-  border: var(--clay-border);
-  color: var(--navy);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
-  border-radius: var(--radius-btn);
-}
-
-.ph .ph-back span {
-  color: inherit; /* a seta segue a cor do botão (a regra global de span é mais clara) */
-}
-
-.ph .ph-back:hover {
-  background: var(--white);
-  color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn);
-}
-
 .ph-inner {
   max-width: 1400px;
   margin: 0 auto;
@@ -119,15 +74,3 @@
   outline-offset: 3px;
 }
 
-/* celular: alvo de toque de 44px no logo */
-@media (max-width: 900px) {
-  .ph-logo {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ph .ph-back { transition: none; }
-}

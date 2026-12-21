@@ -76,34 +76,11 @@
   color: var(--navy);
 }
 
+/* botão secundário claro (visual em .cta-ghost--light, no App.css) */
 .htc-section .htc-link {
-  display: inline-flex;
   margin-top: 2rem;
-  padding: 0.9rem 1.4rem;
-  border: var(--clay-border);
-  color: var(--navy);
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
-  border-radius: var(--radius-btn);
-}
-
-.htc-section .htc-link:hover {
-  background: var(--white);
-  color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: var(--clay-btn);
-}
-
-.htc-section .htc-link:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
 }
 
 @media (max-width: 820px) {
   .htc-steps { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .htc-section .htc-link { transition: none; }
 }
