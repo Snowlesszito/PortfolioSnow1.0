@@ -33,7 +33,7 @@ const PAINT = [
 
 const DISCORD_USER = 'ssnowlesss'
 
-const HERO_TITLE = 'Where good ideas get crafted into covers.'
+const HERO_TITLE = 'Where good ideas get crafted into artwork.'
 
 // Copia texto para a área de transferência, com fallback para navegadores sem a API.
 async function copyText(text) {
